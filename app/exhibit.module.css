@@ -101,8 +101,18 @@
 
 .video[data-film^="distributed"] { object-position: center; }
 
+.video::cue {
+  color: white;
+  background-color: #0b1012;
+  font-size: clamp(14px, 1.45vw, 22px);
+}
+
 .shade {
   background: linear-gradient(180deg, #0a101559, transparent 28%, transparent 53%, #080e11eb 100%);
+}
+
+.stage:has(.withCaptions) .shade {
+  background: linear-gradient(180deg, #0a101559, transparent 28%, transparent 53%, #080e11d4 84%, transparent 96%);
 }
 
 .stageContent {
