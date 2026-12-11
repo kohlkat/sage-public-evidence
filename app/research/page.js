@@ -6,7 +6,7 @@ import {
   publicSurfaceSummary,
 } from "../../lib/public-results";
 import { siteUrl } from "../../lib/site";
-import { MorphologyEvolution } from "../adaptation-sections";
+import { MorphologyStudy } from "../morphology-study";
 import { ArrowIcon, SiteFooter, SiteHeader } from "../site-chrome";
 import styles from "./research.module.css";
 
@@ -274,7 +274,7 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <MorphologyEvolution compact />
+      <MorphologyStudy />
 
       <section className={styles.poseStudy} id="relative-pose-study">
         <div className={styles.poseStudyHeading}>

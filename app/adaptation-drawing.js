@@ -162,22 +162,22 @@ export function candidateAt(seconds) {
   };
 }
 
-function drawCutter(ctx, width, height, model, seconds) {
+function drawCutter(ctx, width, height, model, rotate, depth = 0.33) {
   const scale = Math.min(width / 450, height / 330);
-  const rotate = seconds * 0.64 + 0.38;
   const centerX = width * 0.5;
   const centerY = height * 0.365;
   const radius = 47;
   const angleSteps = model.flutes * 14;
   const lengthSteps = 26;
   const tilt = -0.31;
+  const projectedLength = Math.sqrt(1 - depth ** 2);
 
   function project(axial, y, z) {
-    const u = axial * 0.944 - z * 0.33;
+    const u = axial * projectedLength - z * depth;
     return [
       centerX + (u * Math.cos(tilt) - y * Math.sin(tilt)) * scale,
       centerY + (u * Math.sin(tilt) + y * Math.cos(tilt)) * scale,
-      axial * 0.33 + z * 0.944,
+      axial * depth + z * projectedLength,
     ];
   }
 
@@ -274,7 +274,7 @@ function drawCutter(ctx, width, height, model, seconds) {
   ctx.lineWidth = 1;
 }
 
-function drawLayout(ctx, width, height, model) {
+function drawLayout(ctx, width, height, model, showValues = true) {
   const y = height - 66;
   const center = width / 2;
   const half = Math.min(145, width * 0.36);
@@ -307,7 +307,8 @@ function drawLayout(ctx, width, height, model) {
     ctx.lineTo(bearing + spring / 2, y);
     ctx.stroke();
   }
-  text(ctx, "INTERNAL LAYOUT", center - half - 16, y - 35);
+  text(ctx, showValues ? "INTERNAL LAYOUT" : "DRIVE LAYOUT", center - half - 16, y - 35, "#b1c0c0");
+  if (!showValues) return;
   text(ctx, `SPACING ${model.spacing.toFixed(2)}×`, center - half - 16, y + 42, "#85d9d1");
   ctx.save();
   ctx.textAlign = "right";
@@ -325,6 +326,12 @@ export function drawMorphology(ctx, width, height, seconds) {
     line(ctx, 0, y, width, y, "#1a272c");
   }
   const model = candidateAt(seconds);
-  drawCutter(ctx, width, height, model, seconds);
+  drawCutter(ctx, width, height, model, seconds * 0.64 + 0.38);
   drawLayout(ctx, width, height, model);
+}
+
+export function drawCutterStudy(ctx, width, height, model, rollDegrees) {
+  ctx.clearRect(0, 0, width, height);
+  drawCutter(ctx, width, height, model, rollDegrees * Math.PI / 180 + 0.38, -0.48);
+  drawLayout(ctx, width, height + 32, model, false);
 }

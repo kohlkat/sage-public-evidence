@@ -11,7 +11,7 @@ import {
 } from "../../lib/public-results";
 import { siteUrl } from "../../lib/site";
 import { ArrowIcon, SiteFooter, SiteHeader } from "../site-chrome";
-import { MorphologyEvolution } from "../adaptation-sections";
+import { MorphologyStudy } from "../morphology-study";
 import SimulationExplorer from "./simulation-explorer";
 import styles from "./simulation.module.css";
 
@@ -266,7 +266,7 @@ export default function SimulationPage() {
         </div>
       </section>
 
-      <MorphologyEvolution compact />
+      <MorphologyStudy />
 
       <section className={styles.methodSection} id="fusion-twin">
         <div className={styles.sectionHeading}>

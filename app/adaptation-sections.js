@@ -1,7 +1,3 @@
-import {
-  morphologyDocumentDownload,
-  morphologyIntake,
-} from "../lib/morphology-intake";
 import styles from "./adaptation.module.css";
 import { LatentField } from "./latent-field";
 
@@ -132,83 +128,6 @@ export function UnsupervisedAdaptation() {
               </figcaption>
             </figure>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function MorphologyEvolution({ compact = false }) {
-  const runs = morphologyIntake.published_runs;
-
-  return (
-    <section className={styles.morph} id="morphology" aria-labelledby="morphology-heading">
-      <div className={styles.morphInner}>
-        <div className={styles.heading}>
-          <div>
-            <div className="section-kicker">Morphological evolution</div>
-            <h2 id="morphology-heading">Let the tool and the layout change shape.</h2>
-          </div>
-          <p>
-            Embodiment search treats flute geometry and internal layout as
-            variables, the way a robotic arm can change stance. Omniverse and
-            Isaac Sim are the intended place to review those overlays. Nothing
-            here is a physical tool, a customer part, or permission to cut.
-          </p>
-        </div>
-        <div className={styles.morphGrid}>
-          <figure className={styles.flute}>
-            <svg viewBox="0 0 220 220" role="img" aria-label="Schematic end mill with a helical flute. Public search-space illustration, not a proprietary tool model.">
-              <circle cx="110" cy="110" r="78" />
-              <circle cx="110" cy="110" r="34" />
-              <path d="M110 32c28 24 28 52 0 78s-28 54 0 78" />
-              <path d="M110 32c-28 24-28 52 0 78s28 54 0 78" />
-              <path d="M48 70c36 8 52 28 62 40" />
-              <path d="M172 150c-36-8-52-28-62-40" />
-            </svg>
-            <figcaption>SIMULATED search space · not a measured cutter</figcaption>
-          </figure>
-          <ul className={styles.params}>
-            {morphologyIntake.parameters.map((parameter) => (
-              <li key={parameter.id}>
-                <span>{parameter.label}</span>
-                <strong>
-                  {parameter.low}–{parameter.high}
-                  <small>{parameter.unit}</small>
-                </strong>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={styles.intake}>
-          <div>
-            <span>Higher-fidelity flute runs</span>
-            <h3>
-              {runs.length === 0
-                ? "No reviewed morphology run is published yet."
-                : `${runs.length} reviewed SIMULATED run${runs.length === 1 ? "" : "s"}.`}
-            </h3>
-            <p>{morphologyIntake.summary}</p>
-            {!compact && (
-              <p>
-                A private operator environment can hold a Vast.ai key. This
-                site never sees that key. When a run is reviewed, add a new
-                media file and a row in the intake record. Do not overwrite
-                the captures already on this page.
-              </p>
-            )}
-          </div>
-          <div className={styles.intakeLinks}>
-            <a href={morphologyDocumentDownload} download>
-              Download the intake contract
-            </a>
-            <a href="/simulation/#morphology">Open it beside the simulation evidence</a>
-            {runs.map((run) => (
-              <a key={run.media} href={run.media}>
-                {run.title || run.media}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </section>

@@ -6,8 +6,7 @@
     #071115;
 }
 
-.inner,
-.morphInner {
+.inner {
   width: min(1380px, calc(100% - 64px));
   margin: 0 auto;
   padding: 108px 0 96px;
@@ -32,17 +31,11 @@
 
 .heading p,
 .note,
-.filmHead p,
-.intake p {
+.filmHead p {
   margin: 0;
   color: rgba(255, 255, 255, 0.68);
   font-size: 16px;
   line-height: 1.7;
-}
-
-.morph .heading p,
-.intake p {
-  color: var(--slate);
 }
 
 .stage {
@@ -80,7 +73,6 @@
 }
 
 .latent figcaption,
-.flute figcaption,
 .films figcaption {
   display: flex;
   flex-direction: column;
@@ -89,9 +81,7 @@
 }
 
 .latent figcaption strong,
-.films figcaption strong,
-.intake span,
-.flute figcaption {
+.films figcaption strong {
   color: var(--cyan);
   font-size: 10px;
   font-weight: 760;
@@ -132,8 +122,7 @@
 }
 
 .steps h3,
-.filmHead h3,
-.intake h3 {
+.filmHead h3 {
   margin: 0 0 8px;
   font-size: 18px;
   font-weight: 650;
@@ -170,8 +159,7 @@
   max-width: 520px;
 }
 
-.filmHead a,
-.intake a {
+.filmHead a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -198,132 +186,18 @@
   object-fit: cover;
 }
 
-.morph {
-  background:
-    linear-gradient(180deg, rgba(25, 215, 208, 0.05), transparent 12rem),
-    var(--paper);
-}
-
-.morphGrid {
-  display: grid;
-  grid-template-columns: minmax(240px, 360px) 1fr;
-  gap: 22px;
-  align-items: stretch;
-}
-
-.flute {
-  margin: 0;
-  border: 1px solid var(--line);
-  background: white;
-}
-
-.flute svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.flute circle,
-.flute path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.4;
-}
-
-.flute path {
-  stroke: var(--cyan-dark);
-  stroke-dasharray: 8 6;
-  animation: flute-spin 14s linear infinite;
-}
-
-.params {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.params li {
-  display: flex;
-  min-height: 112px;
-  padding: 16px;
-  flex-direction: column;
-  justify-content: space-between;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.72);
-}
-
-.params span {
-  color: var(--slate);
-  font-size: 12px;
-  font-weight: 680;
-}
-
-.params strong {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 28px;
-  font-weight: 560;
-  letter-spacing: -0.04em;
-}
-
-.params small {
-  color: var(--slate);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.intake {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 28px;
-  margin-top: 22px;
-  padding: 28px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: white;
-}
-
-.intake p + p {
-  margin-top: 12px;
-}
-
-.intakeLinks {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.intakeLinks a {
-  color: var(--lime);
-}
-
 @keyframes latent-pulse {
   0%,
   100% { opacity: 0.45; }
   50% { opacity: 1; }
 }
 
-@keyframes flute-spin {
-  to { stroke-dashoffset: -120; }
-}
-
 @media (max-width: 980px) {
   .heading,
   .stage,
-  .morphGrid,
-  .intake,
   .filmHead,
   .films,
-  .steps,
-  .params {
+  .steps {
     grid-template-columns: 1fr;
   }
 
@@ -333,20 +207,14 @@
 }
 
 @media (max-width: 720px) {
-  .inner,
-  .morphInner {
+  .inner {
     width: min(1380px, calc(100% - 36px));
     padding: 78px 0;
-  }
-
-  .params {
-    grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .latent circle,
-  .flute path {
+  .latent circle {
     animation: none;
   }
 
