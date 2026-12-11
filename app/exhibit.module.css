@@ -137,6 +137,8 @@
   gap: 22px;
 }
 
+.withCaptions { transform: translateY(-60px); }
+
 .stageTitle h1 {
   margin: 0;
   font-size: clamp(29px, 4.7vw, 74px);

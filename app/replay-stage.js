@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./exhibit.module.css";
 
 function replay(version, title) {
@@ -9,6 +9,7 @@ function replay(version, title) {
     src: `/media/sage-simulation-replay-${version}.mp4`,
     poster: `/media/sage-simulation-replay-poster-${version}.jpg`,
     captions: `/media/sage-simulation-replay-captions-${version}.vtt`,
+    record: `/media/sage-isaac-capture-manifest-${version}.json`,
   };
 }
 
@@ -21,6 +22,7 @@ function distributed(version, detail) {
     src: `/media/sage-distributed-learning-${version}.mp4`,
     poster: `/media/sage-distributed-learning-poster-${version}.jpg`,
     captions: `/media/sage-distributed-learning-captions-${version}.vtt`,
+    record: `/media/sage-distributed-learning-manifest-${version}.json`,
   };
 }
 
@@ -43,6 +45,12 @@ export function ReplayStage() {
   const [failed, setFailed] = useState(false);
   const stageRef = useRef(null);
   const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    setPlaying(!video.paused);
+    setFailed(Boolean(video.error));
+  }, [film]);
 
   function togglePlayback() {
     const video = videoRef.current;
@@ -98,7 +106,7 @@ export function ReplayStage() {
         <div className={styles.shade} aria-hidden="true" />
         <div className={styles.stageContent}>
           <div className={styles.stageLabel}><span>SIMULATED</span> {film.renderer}</div>
-          <div className={styles.stageBottom}>
+          <div className={`${styles.stageBottom} ${captions ? styles.withCaptions : ""}`}>
             <div className={styles.stageTitle}>
               <h1>Machining intelligence</h1>
               <p>Software-Aware G-code Extension</p>
@@ -138,7 +146,7 @@ export function ReplayStage() {
           <div className={styles.filmArchive}>
             <button type="button" onClick={() => selectFilm(showcase)}>Teaching replay v5 <span aria-hidden="true">↗</span></button>
             <button type="button" onClick={() => selectFilm(archive)}>Replay v4 <span aria-hidden="true">↗</span></button>
-            <a href="/media/sage-isaac-capture-manifest-v5.json" download>Capture record <span aria-hidden="true">↓</span></a>
+            <a href={film.record} download>Capture record <span aria-hidden="true">↓</span></a>
             <a href="/distributed/">Distributed studies <span aria-hidden="true">↗</span></a>
           </div>
           <p>Backdrop <a href="https://commons.wikimedia.org/wiki/File:360-degree_Panorama_of_Machine_Shop_at_NOIRLab_(360Pano_Machine_room_2-CC).jpg">NOIRLab/NSF/AURA/T. Slovinský</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
