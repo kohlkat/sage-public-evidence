@@ -3,6 +3,7 @@ import { publicFusionSummary, publicSimulationSummary } from "../lib/public-resu
 import { SageMark } from "./site-chrome";
 import { ReplayStage } from "./replay-stage";
 import { AdaptationStage } from "./adaptation-stage";
+import { FactoryStage } from "./factory-stage";
 import styles from "./exhibit.module.css";
 
 const structuredData = {
@@ -95,7 +96,7 @@ export default function Home() {
           <span>SAGE<span className={styles.suite}>SUITE</span></span>
         </a>
         <nav aria-label="Main navigation" className={styles.nav}>
-          <a href="#adaptation">Adaptation</a>
+          <a href="#factory">Factory</a>
           <a href="/evidence/">Evidence</a>
           <a href="/research/">Research</a>
           <a href="#downloads">Downloads</a>
@@ -103,7 +104,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <ReplayStage />
+      <ReplayStage><FactoryStage /></ReplayStage>
       <AdaptationStage />
 
       <section className={styles.record} id="downloads" aria-labelledby="records-heading">
@@ -147,7 +148,12 @@ export default function Home() {
         </div>
         <div>
           <a href="/simulation/">Simulation explorer</a>
+          <a href="#adaptation">Unsupervised adaptation</a>
           <a href="/privacy/">Privacy &amp; access</a>
+        </div>
+        <div className={styles.factoryCredits}>
+          <a href="https://polyhaven.com/license">Warehouse assets · Poly Haven CC0</a>
+          <a href="https://www.mcmaster.com/products/conveyor-bearings/">Component catalog reference · McMaster-Carr</a>
         </div>
       </footer>
     </main>

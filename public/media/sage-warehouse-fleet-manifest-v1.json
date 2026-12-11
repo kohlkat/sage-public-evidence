@@ -1,0 +1,157 @@
+{
+  "schema_version": "sage-proposed-warehouse-capture/v1",
+  "evidence_class": "SIMULATED",
+  "authority": "non-actuating",
+  "status": "proposed teaching visualization",
+  "capture": {
+    "evidence_class": "SIMULATED",
+    "runtime": "Blender 4.5.17 LTS",
+    "renderer": "Cycles OptiX",
+    "graphics_device": "NVIDIA GeForce RTX 5090",
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ],
+    "file_count": 720,
+    "stage_frames": [
+      0,
+      719
+    ],
+    "render_seconds": 833.16,
+    "visibility_objects": 294,
+    "verified_forearm_deformation_m": 0.1658
+  },
+  "duration_seconds": 30,
+  "scene": {
+    "fps": 24,
+    "frames": 720,
+    "meters_per_unit": 1,
+    "conveyor_top_m": 0.95,
+    "cell_pitch_m": 9,
+    "synthetic_cell_count": 6,
+    "belt_releases": [
+      {
+        "frame": 44,
+        "cell": 4,
+        "position_m": [
+          -9.38,
+          -0.3500000000000001,
+          1.01
+        ]
+      },
+      {
+        "frame": 144,
+        "cell": 6,
+        "position_m": [
+          8.62,
+          -0.3500000000000001,
+          1.01
+        ]
+      },
+      {
+        "frame": 226,
+        "cell": 1,
+        "position_m": [
+          -8.62,
+          0.3500000000000001,
+          1.01
+        ]
+      },
+      {
+        "frame": 308,
+        "cell": 3,
+        "position_m": [
+          9.38,
+          0.3500000000000001,
+          1.01
+        ]
+      },
+      {
+        "frame": 404,
+        "cell": 2,
+        "position_m": [
+          0.38,
+          0.3500000000000001,
+          1.01
+        ]
+      },
+      {
+        "frame": 548,
+        "cell": 5,
+        "position_m": [
+          -0.38,
+          -0.3500000000000001,
+          1.01
+        ]
+      },
+      {
+        "frame": 620,
+        "cell": 4,
+        "position_m": [
+          -9.38,
+          -0.3500000000000001,
+          1.01
+        ]
+      }
+    ],
+    "evidence_class": "SIMULATED",
+    "scene_kind": "proposed kinematic warehouse teaching scene",
+    "learning": "illustrative synthetic feature flow; no training or deployment",
+    "schematic_online_groups": {
+      "synthetic_windows": 360,
+      "group_counts": [
+        197,
+        80,
+        83
+      ]
+    },
+    "authority": "non-actuating"
+  },
+  "source_artifact_sha256": "01820c9af3d9680f83dc421b13bb2bc507d0ccdca60a8cb9348b0321c527c0b4",
+  "background_assets": [
+    {
+      "role": "Warehouse floor",
+      "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "license": "CC0 1.0",
+      "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c"
+    },
+    {
+      "role": "Warehouse walls",
+      "source": "https://polyhaven.com/a/concrete",
+      "license": "CC0 1.0",
+      "sha256": "046c0e2aebe31e6043a6bc074e779f6a345f1d823d0ca1c69446c5cabadefa8a"
+    },
+    {
+      "role": "Diamond-plate surfaces",
+      "source": "https://polyhaven.com/a/metal_plate",
+      "license": "CC0 1.0",
+      "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5"
+    },
+    {
+      "role": "Industrial storage cart",
+      "source": "https://polyhaven.com/a/industrial_storage_cart",
+      "license": "CC0 1.0",
+      "sha256": "323040680c40bf744803cfa2f4257536f40404651267b7d71dfebbb3484cc370"
+    }
+  ],
+  "industrial_component_catalog_reference": "https://www.mcmaster.com/products/conveyor-bearings/",
+  "boundary": "Authored kinematics and synthetic feature windows. No measured cuts, validated hardware configuration, or trained manufacturing model.",
+  "files": {
+    "video": {
+      "path": "/media/sage-warehouse-fleet-v1.mp4",
+      "bytes": 11399656,
+      "sha256": "5427e393d832ce297b32bba6e06ff680d8579cf4a26cd630ac960dcd5fa1787d"
+    },
+    "poster": {
+      "path": "/media/sage-warehouse-fleet-poster-v1.jpg",
+      "bytes": 187109,
+      "sha256": "00d59c906a958ca513f119223e2c37c4684af60e02fc84644d59414995cdc449"
+    },
+    "captions": {
+      "path": "/media/sage-warehouse-fleet-captions-v1.vtt",
+      "bytes": 818,
+      "sha256": "1e1ccbc54b9327e5b0fd6c37fd1e016ff51275580b1a15dce07f8eb2e7489478"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.800
+Proposed warehouse rendered on an NVIDIA RTX GPU. Six generic CNC and robot workcells share a two-lane conveyor.
+
+00:00:03.800 --> 00:00:07.900
+A virtual cutter traces a circular teaching feature. The virtual CNC and robot cells run staggered cycles.
+
+00:00:07.900 --> 00:00:13.400
+The virtual arm docks the spindle, moves to the adjacent tool holder, and couples a gripper.
+
+00:00:13.400 --> 00:00:18.300
+The gripper lifts the machined teaching part from its fixture and releases it to the shared conveyor.
+
+00:00:18.300 --> 00:00:23.000
+An illustrative link cutaway shows the proposed shell, motor layout and bearing changes.
+
+00:00:23.000 --> 00:00:30.000
+Animated traces show synthetic feature windows flowing from proposed cell edge NPUs to a shared SAGE sensor-fusion rack.

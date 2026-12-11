@@ -58,6 +58,9 @@ export default function DistributedPage() {
             physical-machine commands.
           </p>
           <div className={styles.heroActions}>
+            <a className="button button-secondary" href="/#factory">
+              Watch the proposed warehouse line
+            </a>
             <a
               className="button button-primary"
               href="/data/sage-public-distributed-learning-v3.json"

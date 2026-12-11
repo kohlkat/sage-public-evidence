@@ -38,7 +38,7 @@ function PlayIcon() {
   return <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m6 3 11 7-11 7z" /></svg>;
 }
 
-export function ReplayStage() {
+export function ReplayStage({ children }) {
   const [film, setFilm] = useState(showcase);
   const [playing, setPlaying] = useState(false);
   const [captions, setCaptions] = useState(false);
@@ -113,11 +113,12 @@ export function ReplayStage() {
             </div>
             <div className={styles.filmInfo}>
               <p>{film.title}</p>
-              <a href="#films">Simulation films <span aria-hidden="true">↓</span></a>
+              <a href="#factory">Factory line <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
       </section>
+      {children}
       <section className={styles.filmstrip} id="films" aria-labelledby="films-heading">
         <div className={styles.sectionHeading}>
           <div>

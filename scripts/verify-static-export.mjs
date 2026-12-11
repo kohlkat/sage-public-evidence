@@ -54,6 +54,10 @@ const requiredFiles = [
   "media/sage-distributed-learning-captions-v3.vtt",
   "media/sage-distributed-learning-manifest-v3.json",
   "media/sage-isaac-distributed-capture-manifest-v3.json",
+  "media/sage-warehouse-fleet-v1.mp4",
+  "media/sage-warehouse-fleet-poster-v1.jpg",
+  "media/sage-warehouse-fleet-captions-v1.vtt",
+  "media/sage-warehouse-fleet-manifest-v1.json",
   "media/third-party/noirlab-machine-shop-360-4096.jpg",
   "media/third-party/noirlab-machine-shop-credit.md",
   "sitemap.xml",
@@ -224,6 +228,34 @@ assert(
     home.includes("Physical machine authority is closed today."),
   "Homepage is missing a simulation, schematic, or physical authority disclosure.",
 );
+const warehouse = JSON.parse(read("media/sage-warehouse-fleet-manifest-v1.json"));
+assert(
+  warehouse.evidence_class === "SIMULATED" &&
+    warehouse.authority === "non-actuating" &&
+    warehouse.status === "proposed teaching visualization" &&
+    home.includes('id="factory"') &&
+    home.includes("PROPOSED · SIMULATED"),
+  "Warehouse needs its proposed, simulated, non-actuating disclosure.",
+);
+const warehouseVideo = home.match(/<video\b[^>]*\baria-label="SIMULATED warehouse with six robot and CNC workcells"[^>]*>/)?.[0] ?? "";
+assert(
+  warehouseVideo.includes('poster="/media/sage-warehouse-fleet-poster-v1.jpg"') &&
+    !/\scontrols(?:=|\s|>)/i.test(warehouseVideo),
+  "Warehouse must show the reviewed poster with hidden player controls.",
+);
+for (const [kind, name] of Object.entries({
+  video: "sage-warehouse-fleet-v1.mp4",
+  poster: "sage-warehouse-fleet-poster-v1.jpg",
+  captions: "sage-warehouse-fleet-captions-v1.vtt",
+})) {
+  const expected = warehouse.files[kind];
+  const bytes = fs.readFileSync(path.join(outputDirectory, "media", name));
+  assert(
+    expected.path === `/media/${name}` && expected.bytes === bytes.length &&
+      expected.sha256 === crypto.createHash("sha256").update(bytes).digest("hex"),
+    `Warehouse ${kind} differs from its capture record.`,
+  );
+}
 assert(
   evidence.includes("Five assurance kernels") &&
     evidence.includes("Verified NVIDIA simulation campaign") &&
