@@ -2,9 +2,9 @@ import "./globals.css";
 import GoogleAnalytics from "./google-analytics";
 import { siteOrigin } from "../lib/site";
 
-const siteTitle = "SAGE Suite | Defensible Machining Decisions";
+const siteTitle = "SAGE Suite | Unsupervised Adaptation for Machining Decisions";
 const siteDescription =
-  "Compare difficult CNC process plans before machine time is committed. SAGE returns ranked, simulation-backed alternatives with evidence, limits, and independent checks for qualified human review.";
+  "SAGE learns from raw sensor streams and simulation: latent density, clustering, and unsupervised geometry search. Results stay SIMULATED, and physical machine authority remains closed.";
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 const contentSecurityPolicy = [

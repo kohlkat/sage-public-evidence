@@ -6,6 +6,7 @@ import {
   publicSurfaceSummary,
 } from "../../lib/public-results";
 import { siteUrl } from "../../lib/site";
+import { MorphologyEvolution } from "../adaptation-sections";
 import { ArrowIcon, SiteFooter, SiteHeader } from "../site-chrome";
 import styles from "./research.module.css";
 
@@ -60,6 +61,12 @@ const researchTracks = [
     title: "Evidence exchange and review",
     body:
       "Bind alternatives, assumptions, applicability, uncertainty, independent checks, and human disposition in a portable non-actuating record.",
+  },
+  {
+    number: "06",
+    title: "Unsupervised latent adaptation",
+    body:
+      "Learn from raw sensor windows without synthetic labels: reconstruction, masked prediction, latent density, online clustering, and next-step prediction. Search flute geometry and internal layout only inside simulation, and keep physical authority closed.",
   },
 ];
 
@@ -266,6 +273,8 @@ export default function ResearchPage() {
           </a>
         </div>
       </section>
+
+      <MorphologyEvolution compact />
 
       <section className={styles.poseStudy} id="relative-pose-study">
         <div className={styles.poseStudyHeading}>

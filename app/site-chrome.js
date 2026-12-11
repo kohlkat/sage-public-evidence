@@ -44,8 +44,9 @@ export function SiteHeader() {
       </a>
       <nav className="desktop-nav" aria-label="Main navigation">
         <a href="/#product">Product</a>
+        <a href="/#adaptation">Adaptation</a>
         <a href="/#how-it-works">How it works</a>
-        <a href="/#simulation">Simulation evidence</a>
+        <a href="/#simulation">Simulation</a>
         <a href="/distributed/">Distributed</a>
         <a href="/research/">Research</a>
         <a href="/evidence/">Evidence</a>
@@ -59,6 +60,7 @@ export function SiteHeader() {
           <a href="/#top">Home</a>
           <a href="/#product">What SAGE does</a>
           <a href="/#how-it-works">How it works</a>
+          <a href="/#adaptation">Adaptation</a>
           <a href="/#simulation">Simulation evidence</a>
           <a href="/distributed/">Distributed studies</a>
           <a href="/research/">Research</a>
@@ -85,12 +87,13 @@ export function SiteFooter() {
         </span>
       </div>
       <p>
-        SAGE means Software-Aware G-code Extension. It adds reviewable planning
-        context around machining programs while qualified people retain every
-        approval and machine decision.
+        SAGE means Software-Aware G-code Extension. It learns from raw sensor
+        streams and simulation, then keeps every approval and machine decision
+        with a qualified person. Physical authority stays closed today.
       </p>
       <div className="footer-links">
         <a href="/#product">Product</a>
+        <a href="/#adaptation">Adaptation</a>
         <a href="/#pilot">Pilot</a>
         <a href="/research/">Research</a>
         <a href="/evidence/">Evidence</a>

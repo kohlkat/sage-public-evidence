@@ -4,12 +4,16 @@ This repository is a public disclosure surface.
 
 ## Product framing
 
-- Lead with the manufacturer problem, the reviewable SAGE deliverable, the
-  workflow, and a concrete pilot path.
+- Lead with continuous unsupervised adaptation on raw sensor streams and
+  simulation, then the reviewable deliverable, the workflow, and a concrete
+  pilot path.
 - Write for a first-time reader. Define technical terms and move deep evidence
   detail to the evidence or research routes.
 - Present SAGE Suite as one product. Do not expose local operator-environment
   architecture as a separate customer product.
+- The closed physical gate is the current operational constraint while latent
+  density improves. Do not describe that constraint as the finished purpose of
+  SAGE, and do not promise autonomous machine authority.
 
 ## Disclosure boundary
 

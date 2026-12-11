@@ -307,7 +307,9 @@
   overflow: hidden;
   color: var(--white);
   background: var(--ink);
-  box-shadow: 0 28px 70px rgba(4, 15, 19, 0.14);
+  box-shadow:
+    0 28px 70px rgba(4, 15, 19, 0.18),
+    0 0 0 1px rgba(25, 215, 208, 0.28);
 }
 
 .videoBadge {

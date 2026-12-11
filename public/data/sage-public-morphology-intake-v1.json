@@ -1,0 +1,26 @@
+{
+  "schema": "sage-public-morphology-intake/v1",
+  "evidence_class": "SIMULATED",
+  "physical_authority": "closed",
+  "status": "awaiting_reviewed_runs",
+  "summary": "Public contract for unsupervised flute and internal-layout search. No higher-fidelity run is published yet.",
+  "parameters": [
+    {"id": "flute_count", "label": "Flute count", "low": 2, "high": 8, "unit": "flutes"},
+    {"id": "helix_angle_deg", "label": "Helix angle", "low": 20, "high": 45, "unit": "deg"},
+    {"id": "rake_angle_deg", "label": "Rake angle", "low": 5, "high": 15, "unit": "deg"},
+    {"id": "core_diameter_ratio", "label": "Core diameter ratio", "low": 0.4, "high": 0.7, "unit": "ratio"},
+    {"id": "edge_radius_um", "label": "Edge radius", "low": 5, "high": 30, "unit": "µm"},
+    {"id": "motor_spacing_scale", "label": "Motor spacing scale", "low": 0.85, "high": 1.15, "unit": "scale"},
+    {"id": "bearing_stiffness_scale", "label": "Bearing stiffness scale", "low": 0.8, "high": 1.2, "unit": "scale"},
+    {"id": "coolant_channel_diameter_scale", "label": "Coolant channel scale", "low": 0.9, "high": 1.1, "unit": "scale"},
+    {"id": "mass_redistribution_bias", "label": "Mass redistribution", "low": -0.1, "high": 0.1, "unit": "bias"}
+  ],
+  "published_runs": [],
+  "protected_media": [
+    "sage-simulation-replay-v4.mp4",
+    "sage-simulation-replay-v5.mp4",
+    "sage-distributed-learning-v1.mp4",
+    "sage-distributed-learning-v2.mp4",
+    "sage-distributed-learning-v3.mp4"
+  ]
+}

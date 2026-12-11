@@ -236,6 +236,7 @@ nav a:hover {
   width: 420px;
   height: 420px;
   background: radial-gradient(circle, rgba(25, 215, 208, 0.13), transparent 67%);
+  animation: sage-drift 18s ease-in-out infinite;
 }
 
 .ambient-two {
@@ -288,6 +289,7 @@ nav a:hover {
   border: 2px solid var(--cyan-dark);
   border-radius: 50%;
   box-shadow: 0 0 0 4px rgba(25, 215, 208, 0.11);
+  animation: sage-pulse 2.8s ease-in-out infinite;
 }
 
 h1,
@@ -1829,5 +1831,19 @@ footer p {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@keyframes sage-drift {
+  50% {
+    transform: translate3d(16px, -12px, 0);
+  }
+}
+
+@keyframes sage-pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(25, 215, 208, 0.05);
   }
 }

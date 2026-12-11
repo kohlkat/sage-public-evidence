@@ -10,6 +10,7 @@ import {
 import PilotReadiness from "./pilot-readiness";
 import RelativePoseStudy from "./relative-pose-study";
 import SimulationPreview, { ReplayHero } from "./simulation-preview";
+import { MorphologyEvolution, UnsupervisedAdaptation } from "./adaptation-sections";
 import { ArrowIcon, SiteFooter, SiteHeader } from "./site-chrome";
 import { Reveal, WorkflowSteps } from "./site-motion";
 
@@ -95,7 +96,7 @@ const platformCapabilities = [
     number: "03",
     title: "Decision support, not machine control",
     body:
-      "Engineering rules, bounded search, and learned ranking help a person compare choices; they never receive machine authority.",
+      "Engineering rules, bounded search, and learned density can rank choices for a person. They never receive machine authority. Density and novelty are not an e-stop.",
   },
   {
     number: "04",
@@ -107,9 +108,9 @@ const platformCapabilities = [
 
 const principles = [
   {
-    label: "Gate closed",
+    label: "Gate closed today",
     text:
-      "The workflow ends at qualified human review. Software does not approve or actuate itself.",
+      "Physical machine authority stays closed while SAGE learns. Qualified people still approve every recommendation. A better density model is not permission to actuate.",
   },
   {
     label: "Evidence attached",
@@ -194,6 +195,9 @@ const structuredData = {
         "Explicit simulated and observed evidence labels",
         "Aggregate NVIDIA Isaac Sim campaign evidence",
         "Modeled surface-integrity context",
+        "Unsupervised adaptation on raw sensor windows",
+        "Latent density, clustering, and next-step prediction",
+        "Simulated flute and internal-layout search",
         "Qualified human approval",
       ],
     },
@@ -230,14 +234,16 @@ export default function Home() {
             <ReplayHero />
           </div>
           <p className="hero-lead">
-            G-code is the instruction language that tells a CNC machine how to move.
-            SAGE adds the job context that file leaves out, compares candidate
-            plans in SIMULATED trials, and returns evidence, tradeoffs, and
-            limits for qualified human review. It does not command equipment.
+            SAGE is built to keep adapting from raw sensor streams and
+            SIMULATED trials: latent codes, density, and geometry that can
+            change shape in software. G-code is the instruction language that
+            tells a CNC machine how to move. SAGE adds the job context that
+            file leaves out and returns evidence, tradeoffs, and limits for
+            qualified human review. It does not command equipment.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#how-it-works">
-              See how SAGE works
+            <a className="button button-primary" href="#adaptation">
+              See unsupervised adaptation
               <ArrowIcon />
             </a>
             <a className="button button-secondary" href="#pilot">
@@ -245,13 +251,16 @@ export default function Home() {
             </a>
           </div>
           <div className="boundary-strip">
-            <span>One job model</span>
-            <span>Ranked alternatives</span>
+            <span>Raw sensor windows</span>
+            <span>Latent density</span>
             <span>Evidence-linked review</span>
             <span>Non-actuating</span>
           </div>
         </div>
       </section>
+
+      <UnsupervisedAdaptation />
+      <MorphologyEvolution />
 
       <section className="start-section" id="product">
         <div className="section-heading">

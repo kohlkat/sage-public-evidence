@@ -5,6 +5,7 @@
 /public/data/sage-public-nvidia-simulation-v1.json text eol=lf
 /public/data/sage-public-nvidia-surface-integrity-v1.json text eol=lf
 /public/data/sage-public-fusion-worldsim-v1.json text eol=lf
+/public/data/sage-public-morphology-intake-v1.json text eol=lf
 /public/data/SHA256SUMS.txt text eol=lf
 /public/media/*.jpg binary
 /public/media/*.mp4 binary

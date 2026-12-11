@@ -16,11 +16,40 @@ npm run dev
 
 ## Product journey
 
-The homepage begins with the promise, “Make every difficult cut a decision you
-can defend.” It then shows the customer outcome: a structured job model, ranked
-process-plan alternatives, and an evidence-linked review packet. Simulation,
-open-data research, and the five public-safe assurance checks support that
-product story rather than replacing it.
+The homepage still opens on a decision a manufacturer can defend, then leads
+with the direction SAGE is actually built toward: continuous unsupervised
+adaptation on raw sensor windows and simulation. That story covers latent
+reconstruction, masked prediction, energy-based density, online clustering,
+and next-step prediction, plus unsupervised search of flute geometry and
+internal layout scales. The closed physical gate remains visible as today's
+operational limit, not as the permanent product definition.
+
+Simulation, open-data research, and the five public-safe assurance checks
+still support that story. Every published campaign number stays labeled
+SIMULATED. The site does not claim physical actuation, measured surface
+quality, or a finished density model.
+
+## Higher-fidelity morphology results
+
+Paid GPU work, including Vast.ai, stays outside this repository. Put
+`VAST_AI_API_KEY` only in a private operator environment. Never commit it,
+never prefix it with `NEXT_PUBLIC`, and do not expect the public site to
+launch instances. `npm run check:morphology` only reports whether the
+variable is present and checks the intake file.
+
+When a run is reviewed and public-safe:
+
+1. Add a new versioned MP4 under `public/media/`. Do not overwrite
+   `sage-simulation-replay-v4.mp4`, `sage-simulation-replay-v5.mp4`, or the
+   distributed-learning clips.
+2. Add any aggregate JSON under `public/data/` with `evidence_class`
+   `SIMULATED` and no private weights, customer geometry, or raw proprietary
+   CAD.
+3. Append a `published_runs` entry to
+   `public/data/sage-public-morphology-intake-v1.json` with `media`, optional
+   `data`, `evidence_class`, and `physical_authority: "closed"`.
+4. Run `npm run verify`. The home, simulation, and research pages render
+   whatever that intake file lists.
 
 ## Shadow pilot path
 
