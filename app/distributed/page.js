@@ -106,8 +106,12 @@ export default function DistributedPage() {
         </p>
         <div style={{ marginTop: 28, borderRadius: 16, overflow: "hidden" }}>
           <video
-            controls
+            autoPlay
+            loop
+            muted
             playsInline
+            disablePictureInPicture
+            disableRemotePlayback
             preload="metadata"
             poster="/media/sage-distributed-learning-poster-v3.jpg"
             width={1280}

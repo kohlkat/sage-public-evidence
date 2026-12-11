@@ -205,75 +205,24 @@ assert(
     simulation.includes("sage-public-simulation-v1.csv"),
   "Expected public simulation Dataset JSON-LD is missing.",
 );
+const replay = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? "";
+for (const attribute of ["autoplay", "loop", "muted", "playsinline"]) {
+  assert(new RegExp(`\\s${attribute}(?:=|\\s|>)`, "i").test(replay), `Homepage replay is missing ${attribute}.`);
+}
+assert(!/^<video[^>]*\scontrols(?:=|\s|>)/i.test(replay), "Homepage replay exposes native controls.");
 assert(
-  home.includes('href="/evidence/"') &&
-    home.includes('href="/research/"') &&
-    home.includes("Software-Aware G-code Extension") &&
-    home.includes('aria-label="Navigation menu"') &&
-    home.includes('aria-label="Mobile navigation"') &&
-    home.includes("Simulation evidence") &&
-    home.includes("What your team receives") &&
-    home.includes("Five focused checks") &&
-    home.includes("Make every difficult cut") &&
-    home.includes("a decision you can defend") &&
-    home.includes("A decision packet, not a black-box prediction") &&
-    home.includes("2,542") &&
-    home.includes("46.7") &&
-    home.includes("2.64") &&
-    home.includes("Modeled finish context") &&
-    home.includes("659") &&
-    home.includes("NVIDIA Isaac Sim") &&
-    home.includes("CNC + robot teaching showcase (SIMULATED)") &&
-    home.includes("SIMULATED / NVIDIA Isaac Sim") &&
-    home.includes("three virtual CNC paths") &&
-    home.includes("three virtual robot paths") &&
-    home.includes("Simulated contact means") &&
-    home.includes("No physical footage or machine control") &&
-    home.includes("recorded worker runs") &&
-    home.includes("study comparison line, not a physical") &&
-    home.includes("each independent check's outcome and reason") &&
-    home.includes("force-aware relative pose") &&
-    home.includes("seventh-axis linear rail") &&
-    home.includes("two-axis tilt-rotary positioner") &&
-    home.includes("Force-aware relative pose for robotic machining") &&
-    home.includes("Proposed · not current replay") &&
-    home.includes("Proposed study sequence") &&
-    home.includes("Hold the job constant") &&
-    home.includes("Explain or decline") &&
-    home.includes("not a live ROS command path") &&
-    home.includes("Offline pilot · non-actuating") &&
-    home.includes("Prove the decision workflow before touching the machine") &&
-    home.includes("Scope one representative job") &&
-    home.includes("Compare offline") &&
-    home.includes("Independent-check outcome log and pilot report") &&
-    home.includes("No cross-customer training") &&
-    home.includes("Any physical trial is a separate protocol") &&
-    home.includes("do not attach controlled production files") &&
-    home.includes("A secure intake route is agreed after data-use terms") &&
-    home.includes("Inspect the capture manifest") &&
-    home.includes(
-      'href="/media/sage-isaac-capture-manifest-v5.json"',
-    ) &&
-    home.includes('aria-label="SIMULATED CNC and robot teaching replay"') &&
-    home.includes("Public-safe 120-second NVIDIA Isaac Sim replay") &&
-    home.includes("NOIRLab/NSF/AURA/T. Slovinský") &&
-    home.includes("creativecommons.org/licenses/by/4.0/") &&
-    home.includes('src="/media/sage-simulation-replay-v5.mp4"') &&
-    home.includes('kind="captions"') &&
-    home.includes('src="/media/sage-simulation-replay-captions-v5.vtt"') &&
-    home.includes(
-      "The public replay did not run simulated research-camera capture, camera-built 3D reconstruction (Gaussian splatting), or the neural scene branch.",
-    ),
-  "Homepage does not provide the product journey, mobile navigation, acronym definition, aggregate simulation evidence, relative-pose plan, research path, or five-check overview.",
+  replay.includes('src="/media/sage-simulation-replay-v5.mp4"') &&
+    replay.includes('src="/media/sage-simulation-replay-captions-v5.vtt"'),
+  "Homepage must use the reviewed v5 replay and captions.",
 );
+for (const href of ["/evidence/", "/research/", "/pilot/", "/distributed/", "#downloads"]) {
+  assert(home.includes(`href="${href}"`), `Homepage link missing: ${href}.`);
+}
 assert(
-  home.indexOf('src="/media/sage-simulation-replay-v5.mp4"') <
-    home.indexOf("What your team receives"),
-  "Homepage simulation replay must remain in the above-fold hero before product detail.",
-);
-assert(
-  !home.includes("current v4 video"),
-  "Homepage must not describe a superseded replay as the current v4 video.",
+  home.includes("SIMULATED") &&
+    home.includes("SCHEMATIC") &&
+    home.includes("Physical machine authority is closed today."),
+  "Homepage is missing a simulation, schematic, or physical authority disclosure.",
 );
 assert(
   evidence.includes("Five assurance kernels") &&

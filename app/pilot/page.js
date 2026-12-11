@@ -9,7 +9,7 @@ export const metadata = {
 export default function PilotPage() {
   return (
     <main className="legal-page">
-      <header className="legal-header"><a href="/">SAGE SUITE</a><a href="/#pilot">Pilot overview</a></header>
+      <header className="legal-header"><a href="/">SAGE SUITE</a><a href="/evidence/">Evidence guide</a></header>
       <article className="legal-content">
         <div className="section-kicker">Offline pilot · scope worksheet</div>
         <h1>One question.<br />A reviewable next step.</h1>

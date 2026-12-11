@@ -1,4 +1,4 @@
-function SageMark() {
+export function SageMark() {
   return (
     <svg
       aria-hidden="true"
@@ -43,10 +43,8 @@ export function SiteHeader() {
         </span>
       </a>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <a href="/#product">Product</a>
         <a href="/#adaptation">Adaptation</a>
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#simulation">Simulation</a>
+        <a href="/simulation/">Simulation</a>
         <a href="/distributed/">Distributed</a>
         <a href="/research/">Research</a>
         <a href="/evidence/">Evidence</a>
@@ -58,17 +56,15 @@ export function SiteHeader() {
         </summary>
         <nav aria-label="Mobile navigation">
           <a href="/#top">Home</a>
-          <a href="/#product">What SAGE does</a>
-          <a href="/#how-it-works">How it works</a>
           <a href="/#adaptation">Adaptation</a>
-          <a href="/#simulation">Simulation evidence</a>
+          <a href="/simulation/">Simulation evidence</a>
           <a href="/distributed/">Distributed studies</a>
           <a href="/research/">Research</a>
           <a href="/evidence/">Evidence</a>
-          <a href="/#pilot">Discuss a pilot</a>
+          <a href="/pilot/">Discuss a pilot</a>
         </nav>
       </details>
-      <a className="header-cta" href="/#pilot">
+      <a className="header-cta" href="/pilot/">
         Pilot SAGE
         <ArrowIcon />
       </a>
@@ -92,9 +88,8 @@ export function SiteFooter() {
         with a qualified person. Physical authority stays closed today.
       </p>
       <div className="footer-links">
-        <a href="/#product">Product</a>
         <a href="/#adaptation">Adaptation</a>
-        <a href="/#pilot">Pilot</a>
+        <a href="/pilot/">Pilot</a>
         <a href="/research/">Research</a>
         <a href="/evidence/">Evidence</a>
         <a href="/simulation/">Simulation</a>

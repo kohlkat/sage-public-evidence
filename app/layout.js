@@ -4,7 +4,7 @@ import { siteOrigin } from "../lib/site";
 
 const siteTitle = "SAGE Suite | Unsupervised Adaptation for Machining Decisions";
 const siteDescription =
-  "SAGE learns from raw sensor streams and simulation: latent density, clustering, and unsupervised geometry search. Results stay SIMULATED, and physical machine authority remains closed.";
+  "Watch SIMULATED machining replays, explore schematic latent density and cutter search, and inspect the reviewed SAGE campaign evidence.";
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 const contentSecurityPolicy = [
