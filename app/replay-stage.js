@@ -108,12 +108,12 @@ export function ReplayStage({ children }) {
           <div className={styles.stageLabel}><span>SIMULATED</span> {film.renderer}</div>
           <div className={`${styles.stageBottom} ${captions ? styles.withCaptions : ""}`}>
             <div className={styles.stageTitle}>
-              <h1>Machining intelligence</h1>
-              <p>Software-Aware G-code Extension</p>
+              <h1>Compare before cutting</h1>
+              <p>Simulation-backed machining decisions</p>
             </div>
             <div className={styles.filmInfo}>
               <p>{film.title}</p>
-              <a href="#factory">Factory line <span aria-hidden="true">↓</span></a>
+              <a href="#factory">Factory workflow <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>

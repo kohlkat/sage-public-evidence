@@ -1,9 +1,11 @@
 import { siteUrl } from "../lib/site";
 import { publicFusionSummary, publicSimulationSummary } from "../lib/public-results";
+import teachingTrace from "../public/data/sage-public-simulation-v1.json";
 import { SageMark } from "./site-chrome";
 import { ReplayStage } from "./replay-stage";
 import { AdaptationStage } from "./adaptation-stage";
 import { FactoryStage } from "./factory-stage";
+import { PlanComparison } from "./plan-comparison";
 import styles from "./exhibit.module.css";
 
 const structuredData = {
@@ -104,7 +106,21 @@ export default function Home() {
         </nav>
       </header>
 
-      <ReplayStage><FactoryStage /></ReplayStage>
+      <ReplayStage>
+        <FactoryStage>
+          <PlanComparison
+            trace={teachingTrace.observations.map(({ time_s, stage, vibration_proxy_g_rms }) => ({
+              time: time_s,
+              injectedDisturbance: stage === "disturbance",
+              vibration: vibration_proxy_g_rms,
+            }))}
+            programCount={publicSimulationSummary.programCount}
+            medianReduction={publicSimulationSummary.medianReductionPercent}
+            lowerReduction={publicSimulationSummary.p10ReductionPercent}
+            upperReduction={publicSimulationSummary.p90ReductionPercent}
+          />
+        </FactoryStage>
+      </ReplayStage>
       <AdaptationStage />
 
       <section className={styles.record} id="downloads" aria-labelledby="records-heading">

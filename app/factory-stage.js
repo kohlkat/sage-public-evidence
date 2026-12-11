@@ -13,7 +13,7 @@ const chapters = [
   ["Sensor fusion", 23],
 ];
 
-export function FactoryStage() {
+export function FactoryStage({ children }) {
   const stage = useRef(null);
   const video = useRef(null);
   const requestedTime = useRef(null);
@@ -127,6 +127,7 @@ export function FactoryStage() {
         <div><strong>SAGE sensor fusion</strong><span>Cross-cell comparison</span></div>
       </div>
       <p className={styles.factoryNote}>Illustrative machining and sensor flow, rendered on Vast RTX.</p>
+      {children}
     </section>
   );
 }
