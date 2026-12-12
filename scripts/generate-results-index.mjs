@@ -34,7 +34,7 @@ const runs = [
     validation:"/records/sage-live-factory-validation-v1.json"},
   {id:"unified-validation", title:"Unified plant and learning validation", kind:"matched synthetic controls on a Vast host",
     study:"/simulation/#unified-validation", record:"/records/sage-live-factory-validation-v1.json", plant:audit.execution.plant,
-    audit:audit.execution.audit, device:audit.execution.device, trials:audit.trialCount, seeds:audit.seedCount,
+    audit:audit.execution.audit, provider:"Vast.ai", changeThresholdAbsolute:1e-7, auditImplementation:"scripts/check-live-factory-cuda.py", device:audit.execution.device, trials:audit.trialCount, seeds:audit.seedCount,
     forecasts:audit.sixCellForecasts, donorWeights:audit.donorWeightsCompared, cohorts:audit.cohorts},
   {id:"online-morphology", title:"Online sensor groups and morphology selection", kind:"saved synthetic observation",
     study:"/?film=factory#live-factory", record:"/records/sage-live-factory-sample-v1.json", sampledAt:sample.sampledAt,

@@ -71,10 +71,10 @@ function ValidationResult() {
     return Math.abs(pct).toFixed(2) + "% " + (pct < 0 ? "lower" : "higher");
   };
   return <Section id="unified-validation" title="Unified run validation">
-    <p className={view.stamp}>Vast · {host.plant} plant · {host.audit.replace("cuda","CUDA")} audit · {host.device}</p>
+    <p className={view.stamp}>{runs["unified-validation"].provider} · {host.plant} plant · {host.audit.replace("cuda","CUDA")} audit · {host.device}</p>
     <Facts items={[["Paired seeds",report.seedCount],["Closed-loop trajectories",fmt(report.trialCount)],["Cell forecasts checked",fmt(report.sixCellForecasts)]]}/>
     <p>Within the integrated runs, peer-assisted forecast RMSE was <strong>{integratedEffect("shared")} with shared drift</strong> and <strong>{integratedEffect("independent")} with independent drift</strong> against the same cell’s local estimate.</p>
-    <p>The plant ran {fmt(report.framesPerTrial)} frames per trial. Across matched seeds, disabling peer learning changed {fmt(change.localOnly.forecast.rowsChanged)} issued forecasts. Disabling geometry feedback changed the latest delivered load on {fmt(change.morphologyOff.load.rowsChanged)} cell-frames. Both comparisons count absolute differences above 10⁻⁷.</p>
+    <p>The plant ran {fmt(report.framesPerTrial)} frames per trial. Across matched seeds, disabling peer learning changed {fmt(change.localOnly.forecast.rowsChanged)} issued forecasts. Disabling geometry feedback changed the latest delivered load on {fmt(change.morphologyOff.load.rowsChanged)} cell-frames. Both comparisons count absolute differences above {runs["unified-validation"].changeThresholdAbsolute.toExponential(0)}.</p>
     <details className={view.detail}><summary>Six scored cohorts and audit scope</summary>
       <Table caption="Vibration RMSE in g RMS · packets delivered by the final tick" headings={["Drift / control","Matched","Local","Issued"]}
         rows={report.cohorts.map(row => [row.disturbance + " / " + controlName[row.control],fmt(row.matched),precision(row.localRmse),precision(row.adaptiveRmse)])}/>

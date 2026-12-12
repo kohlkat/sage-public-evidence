@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { createLiveFactory, restoreLiveFactory } from "../lib/live-factory.mjs";
-import handler from "../pages/api/factory/state.js";
+import handler, {runtimeRevision} from "../pages/api/factory/state.js";
 
 // An actual publisher and independent readers use the handler's in-process
 // development store. Deployed stores return the same serialized checkpoint.
@@ -15,17 +15,21 @@ async function call(method, body, token) {
   await handler({ method, headers: token ? { authorization: "Bearer " + token } : {}, body }, response);
   return response;
 }
+function freshCheckpoint() {
+  const young = createLiveFactory(); young.step(10); return young.serialize();
+}
 const start = Date.UTC(2026, 0, 1);
 const realNow = Date.now;
 let now = start;
 try {
   Date.now = () => now;
   const engine = createLiveFactory(); engine.step(300);
-  const packet = {schema: "sage-public-factory-checkpoint/v1", sessionStartedAt: start - 60_000,
+  const packet = {schema: "sage-public-factory-checkpoint/v1", runtimeRevision, sessionStartedAt: start - 60_000,
     at: start, engine: engine.serialize()};
   assert.equal((await call("GET")).code, 503);
   assert.equal((await call("POST", packet, "wrong")).code, 401);
   assert.equal((await call("POST", {...packet, engine: "{}"}, secret)).code, 400);
+  assert.equal((await call("POST", {...packet, runtimeRevision: "old"}, secret)).code, 400);
   assert.equal((await call("POST", packet, secret)).code, 204);
   now += 5_000;
   const expected = restoreLiveFactory(packet.engine).step(120);
@@ -36,6 +40,9 @@ try {
   assert.equal("engine" in first.body, false);
   assert.deepEqual((await call("GET")).body, first.body);
   assert.equal((await call("PUT")).code, 405);
+  assert.equal((await call("POST", {...packet, at: start - 30_000, engine: freshCheckpoint()}, secret)).code, 409);
+  now = start + 179_500;
+  assert.equal((await call("GET")).headers["Vercel-CDN-Cache-Control"], undefined);
   now += 181_000;
   assert.equal((await call("GET")).code, 503);
   assert.equal((await call("POST", packet, secret)).code, 400);

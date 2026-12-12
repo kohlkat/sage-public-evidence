@@ -1600,6 +1600,9 @@ assert(liveSample.evidenceClass === "SIMULATED" && liveSample.physicalAuthority 
   liveSample.snapshot.cells.length === 6 && liveSample.snapshot.cells.every(cell => cell.peerUpdates && cell.contributionCount) &&
   liveSample.snapshot.fleetMorphology.samples === liveSample.snapshot.delivered,
   "Published live sample must show all six cells participating in the same learned state.");
+const engineRevision = sha256(Object.keys(liveSample.sourceSha256).sort().map(key => liveSample.sourceSha256[key]).join(""));
+assert(fs.readFileSync("pages/api/factory/state.js", "utf8").includes(`export const runtimeRevision = "${engineRevision}"`),
+  "Factory relay revision differs from the sampled engine.");
 for (const [file, hash] of Object.entries(liveSample.sourceSha256)) {
   assert(sha256(fs.readFileSync(file)) === hash, "Unexpected live runtime revision: " + file);
 }

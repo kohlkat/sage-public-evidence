@@ -4,8 +4,15 @@ import { restoreLiveFactory } from "../../../lib/live-factory.mjs";
 
 export const config = { api: { bodyParser: { sizeLimit: "384kb" } } };
 
-const cacheKey = "public-factory-checkpoint-v1";
-const regionCache = () => getCache({ namespace: "sage-public-evidence-live-v1" });
+export const runtimeRevision = "e8b3d47290f101df51fe5560ab2c2bb4b177539622e40d7c402fa9f745529460";
+// One producer publishes no more than once per 15 seconds, including retries.
+// Independent time slots keep a delayed write from replacing a newer receipt.
+const slotMs = 10_000;
+const slotKey = at => "checkpoint:" + Math.floor(at / slotMs);
+const localSlots = new Map();
+const store = () => process.env.VERCEL
+  ? getCache({ namespace: "sage-public-evidence-" + runtimeRevision })
+  : { get: key => localSlots.get(key), set: (key, value) => localSlots.set(key, value) };
 const maxAgeMs = 180_000;
 const digest = value => createHash("sha256").update(value).digest();
 let latest = null;
@@ -17,7 +24,7 @@ function admitted(request) {
 }
 
 function normalize(body, now) {
-  if (body?.schema !== "sage-public-factory-checkpoint/v1" ||
+  if (body?.schema !== "sage-public-factory-checkpoint/v1" || body.runtimeRevision !== runtimeRevision ||
       !Number.isSafeInteger(body.sessionStartedAt) || !Number.isSafeInteger(body.at) ||
       body.sessionStartedAt <= 0 || body.sessionStartedAt > body.at || body.at > now + 3000 ||
       now - body.at > maxAgeMs || typeof body.engine !== "string" || body.engine.length > 360_000) {
@@ -26,7 +33,7 @@ function normalize(body, now) {
   const snapshot = restoreLiveFactory(body.engine).snapshot();
   if (snapshot.evidenceClass !== "SIMULATED" || snapshot.mode !== "peer" || snapshot.fps !== 24 ||
       snapshot.cells.length !== 6 || snapshot.frame < 0) throw new Error("Invalid simulation state");
-  return { sessionStartedAt: body.sessionStartedAt, at: body.at, engine: body.engine };
+  return { sessionStartedAt: body.sessionStartedAt, at: body.at, frame: snapshot.frame, engine: body.engine };
 }
 
 export default async function handler(req, res) {
@@ -37,7 +44,16 @@ export default async function handler(req, res) {
     try { next = normalize(req.body, Date.now()); }
     catch { return res.status(400).json({ error: "Invalid simulation checkpoint" }); }
     try {
-      if (process.env.VERCEL) await regionCache().set(cacheKey, next, { ttl: 600, name: "Six-cell synthetic factory" });
+      const cache = store();
+      const key = slotKey(next.at);
+      const existing = await cache.get(key);
+      if (existing && (existing.at !== next.at || existing.engine !== next.engine)) return res.status(409).end();
+      if (latest && (next.sessionStartedAt < latest.sessionStartedAt ||
+          (next.sessionStartedAt === latest.sessionStartedAt && next.frame < latest.frame))) return res.status(409).end();
+      if (!existing) await cache.set(key, next, { ttl: 240, name: "Synthetic factory checkpoint" });
+      if (!process.env.VERCEL) {
+        for (const [slot, value] of localSlots) if (next.at - value.at > maxAgeMs) localSlots.delete(slot);
+      }
       latest = next;
       refreshedAt = Date.now();
       return res.status(204).end();
@@ -49,9 +65,17 @@ export default async function handler(req, res) {
   }
   const now = Date.now();
   try {
-    if (process.env.VERCEL && (!latest || now - refreshedAt >= 30_000)) {
-      const stored = await regionCache().get(cacheKey);
-      if (stored && (!latest || stored.at >= latest.at)) latest = stored;
+    if (!latest || (now - latest.at >= 90_000 && now - refreshedAt >= 10_000)) {
+      const cache = store();
+      for (let at = now + 3000; at >= now - maxAgeMs - slotMs; at -= slotMs) {
+        if (latest && Math.floor(at / slotMs) <= Math.floor(latest.at / slotMs)) break;
+        const stored = await cache.get(slotKey(at));
+        if (stored && (!latest || stored.sessionStartedAt > latest.sessionStartedAt ||
+            (stored.sessionStartedAt === latest.sessionStartedAt && stored.frame >= latest.frame))) {
+          latest = stored;
+          break;
+        }
+      }
       refreshedAt = now;
     }
     if (!latest || now - latest.at > maxAgeMs) {
@@ -63,12 +87,13 @@ export default async function handler(req, res) {
     const model = restoreLiveFactory(latest.engine);
     const delta = Math.max(0, Math.floor((now - latest.at) * 24 / 1000));
     const snapshot = model.step(delta);
-    res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=4");
+    const ttl = Math.min(4, Math.floor((maxAgeMs - (now - latest.at)) / 1000));
+    if (ttl > 0) res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=" + ttl);
     if (req.method === "HEAD") return res.status(200).end();
     return res.status(200).json({
       schema: "sage-live-factory/v1", evidenceClass: "SIMULATED", physicalAuthority: "NONE",
       sessionStartedAt: new Date(latest.sessionStartedAt).toISOString(),
-      checkpointAt: new Date(latest.at).toISOString(), sampledAt: new Date(latest.at + delta * 1000 / 24).toISOString(),
+      runtimeRevision, checkpointAt: new Date(latest.at).toISOString(), sampledAt: new Date(latest.at + delta * 1000 / 24).toISOString(),
       snapshot,
     });
   } catch { return res.status(503).json({ error: "Factory state temporarily unavailable" }); }
