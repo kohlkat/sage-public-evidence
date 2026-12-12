@@ -4,7 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { drawArmMeshFallback, mountArmMesh } from "./arm-transfer-mesh";
 import styles from "./cell-load-study.module.css";
 
-const recordUrl = "/data/sage-public-cell-load-path-v1.json";
+type Grid = 12 | 16;
+const gridRecords: Record<Grid, string> = {
+  12: "/data/sage-public-cell-load-path-12mm-v1.json",
+  16: "/data/sage-public-cell-load-path-v1.json",
+};
+const refinementUrl = "/data/sage-public-arm-grid-refinement-v1.json";
 type Vec = [number, number, number];
 type CellId = number | string;
 type Cell = { id: CellId; kind: string };
@@ -29,6 +34,8 @@ type Receipt = {
   operation: string; cutId: string; cycle: number; forceN: Vec; spindleA: number; vibrationG: number;
 };
 type Study = {
+  schema: string; evidenceClass: string; physicalAuthority: string; observedSampleCount: number;
+  grid: { step_mm: Grid }; solver: { element_count: number }; sensorSha256: string;
   fps: number; frameCount: number; cells: Cell[]; receipts: Receipt[]; designs: Design[];
   plateView?: PlateView;
   jointInterfaces?: Record<JointName, JointInterface>;
@@ -39,6 +46,15 @@ type Study = {
     cell: CellId; sourceFrame: number; edgeFrame: number; fusionFrame: number; decisionFrame: number;
     evaluations: { designId: string; displacementUm: number }[]; selectedDesignId: string; baselineDesignId: string;
   };
+};
+type GridResult = {
+  gridStepMm: number; elementCount: number; selectedDesignId: string;
+  candidates: { designId: string; displacementUm: number }[];
+  laterLoads: { packetCount: number; selectedWins: number; selectedLosses: number; ties: number };
+};
+type Refinement = {
+  schema: string; evidenceClass: string; physicalAuthority: string; observedSampleCount: number; sensorSha256: string;
+  heldOutPacket: { cell: CellId; sourceFrame: number; fusionFrame: number }; rows: GridResult[];
 };
 
 const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -53,6 +69,12 @@ const sameCell = (a: CellId, b: CellId) => String(a) === String(b);
 const number = (value: number, decimals: number) => value.toFixed(decimals);
 
 function meshBounds(study: Study) {
+  if (study.plateView) {
+    const { center, pxPerMm, width, height } = study.plateView;
+    const x = dot(center, right), y = dot(center, up);
+    const halfWidth = width / (2 * pxPerMm), halfHeight = height / (2 * pxPerMm);
+    return { left: x - halfWidth, right: x + halfWidth, top: y + halfHeight, bottom: y - halfHeight };
+  }
   const bounds = { left: Infinity, right: -Infinity, top: -Infinity, bottom: Infinity };
   function include(vertex: Vec) {
     const x = dot(vertex, right), y = dot(vertex, up);
@@ -264,11 +286,10 @@ function JointSection({ joint: selectedJoint, nominalJoint, stageState, datum, c
   </div>;
 }
 
-function SignalTrace({ rows, frameCount, frame, field, name, units, color }: {
-  rows: Receipt[]; frameCount: number; frame: number; field: "spindleA" | "vibrationG"; name: string; units: string; color: string;
+function SignalTrace({ rows, receipt, frameCount, frame, field, name, units, color }: {
+  rows: Receipt[]; receipt?: Receipt; frameCount: number; frame: number; field: "spindleA" | "vibrationG"; name: string; units: string; color: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const last = rows[rows.length - 1];
   const range = useMemo(() => {
     let low = Infinity, high = -Infinity;
     for (const r of rows) { low = Math.min(low, r[field]); high = Math.max(high, r[field]); }
@@ -309,7 +330,7 @@ function SignalTrace({ rows, frameCount, frame, field, name, units, color }: {
     return () => observer.disconnect();
   }, [rows, frameCount, field, color, range]);
   return <div className={styles.signal}>
-    <div><span>{name}</span><strong>{last ? number(last[field], field === "spindleA" ? 2 : 3) : "—"} <small>{units}</small></strong></div>
+    <div><span>{name}</span><strong>{receipt ? number(receipt[field], field === "spindleA" ? 2 : 3) : "—"} <small>{units}</small></strong></div>
     <div className={styles.signalPlot}>
       <canvas ref={ref} aria-hidden="true" />
       <i style={{ left: (100 * frame / Math.max(1, frameCount - 1)) + "%" }} />
@@ -318,15 +339,18 @@ function SignalTrace({ rows, frameCount, frame, field, name, units, color }: {
   </div>;
 }
 
-function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; frame: number; onSeek: (frame: number) => void }) {
+type PacketNavigation = { frame: number; packetId?: string | null; onSeek: (frame: number, packetId?: string) => void };
+const receiptId = (r: {cell: CellId; sourceFrame: number}) => `${r.cell}:${r.sourceFrame}`;
+
+function LoadInstrument({ study, frame: rawFrame, packetId, onSeek, visible }: PacketNavigation & { study: Study; visible: boolean }) {
   const { decision } = study;
   const frame = Math.max(0, Math.min(study.frameCount - 1, Math.floor(rawFrame)));
   const [chosenCell, setCellId] = useState<string | null>(null);
   const earliestCell = useMemo(() => study.receipts.reduce<Receipt | undefined>((first, r) =>
     !first || r.fusionFrame < first.fusionFrame ? r : first, undefined)?.cell ?? decision.cell, [study, decision.cell]);
-  const cellId = chosenCell ?? String(frame < decision.decisionFrame ? earliestCell : decision.cell);
+  const pinned = packetId ? study.receipts.find(row => receiptId(row) === packetId && row.fusionFrame <= frame) : undefined;
+  const cellId = pinned ? String(pinned.cell) : chosenCell ?? String(frame < decision.decisionFrame ? earliestCell : decision.cell);
   const [section, setSection] = useState(false);
-  const [chosenJoint, setJointId] = useState<JointName | null>(null);
   const initialJoint = useMemo(() => {
     let name: JointName = "elbow", widestDifference = 0;
     for (const axis of jointNames) {
@@ -339,7 +363,7 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
     }
     return name;
   }, [study]);
-  const jointId = chosenJoint ?? initialJoint;
+  const [jointId, setJointId] = useState<JointName>(initialJoint);
   const [manualDesign, setManualDesign] = useState<string | null>(null);
   const [searchStep, setSearchStep] = useState<number | null>(null);
   const [playingSearch, setPlayingSearch] = useState(false);
@@ -350,15 +374,12 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
     update(); motion.addEventListener("change", update);
     return () => motion.removeEventListener("change", update);
   }, []);
-  const [pinned, setPinned] = useState<{ cell: CellId; source: number; at: number } | null>(null);
   const bounds = useMemo(() => meshBounds(study), [study]);
   const allRows = useMemo(() => study.receipts.filter(r => sameCell(r.cell, cellId)).sort((a, b) => a.fusionFrame - b.fusionFrame || a.sourceFrame - b.sourceFrame), [study, cellId]);
   const receiptCount = allRows.findIndex(row => row.fusionFrame > frame);
-  const pinnedIndex = pinned && sameCell(pinned.cell, cellId) && frame === pinned.at
-    ? allRows.findIndex(r => r.sourceFrame === pinned.source && r.fusionFrame <= frame) : -1;
-  const end = pinnedIndex >= 0 ? pinnedIndex + 1 : receiptCount < 0 ? allRows.length : receiptCount;
+  const end = receiptCount < 0 ? allRows.length : receiptCount;
   const received = useMemo(() => allRows.slice(0, end), [allRows, end]);
-  const receipt = received[received.length - 1];
+  const receipt = pinned ?? received[received.length - 1];
   const cell = study.cells.find(c => sameCell(c.id, cellId));
   const baseline = study.designs.find(d => d.id === decision.baselineDesignId)!;
   const selected = study.designs.find(d => d.id === decision.selectedDesignId)!;
@@ -390,11 +411,11 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
     }
   }, [stages, section, study.plateView]);
   useEffect(() => {
-    if (!playingSearch) return;
+    if (!playingSearch || !visible) return;
     if (index >= stages.length - 1) { setPlayingSearch(false); return; }
     const timer = window.setTimeout(() => setSearchStep(index + 1), 950);
     return () => window.clearTimeout(timer);
-  }, [playingSearch, index, stages.length]);
+  }, [playingSearch, visible, index, stages.length]);
   const force = sameCell(cellId, decision.cell) ? receipt?.forceN : undefined;
   const mesh = section ? stage.sectionMesh : stage.mesh;
   const joint = design.joints?.find(j => j.id === jointId);
@@ -405,15 +426,13 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
   const errors = study.benchmark?.score.rmse;
   function seekDecision() {
     setCellId(String(decision.cell));
-    setPinned({ cell: decision.cell, source: decision.sourceFrame, at: decision.decisionFrame });
-    followFilm(); onSeek(decision.decisionFrame);
+    followFilm(); onSeek(decision.decisionFrame, receiptId(decision));
   }
   function followFilm() {
     setPlayingSearch(false); setSearchStep(null); setManualDesign(null);
   }
   function seekPacket(packet: Receipt) {
-    setPinned({ cell: packet.cell, source: packet.sourceFrame, at: packet.fusionFrame });
-    onSeek(packet.fusionFrame);
+    onSeek(packet.fusionFrame, receiptId(packet));
   }
   function toggleSearch() {
     if (playingSearch) { setPlayingSearch(false); return; }
@@ -421,11 +440,7 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
     setSearchStep(index === stages.length - 1 ? 0 : index);
     setPlayingSearch(true);
   }
-  return <section className={styles.instrument} id="cell-load-study" aria-labelledby="cell-load-study-title">
-    <header className={styles.heading}>
-      <div><span className={styles.kicker}>Factory replay <i /> Simulated</span><h2 id="cell-load-study-title">Structure under load</h2></div>
-      <div className={styles.provenance}><span>Six simulated cells · original film timing</span><a href={recordUrl} download>Study data ↓</a></div>
-    </header>
+  return <div hidden={!visible}>
     <div className={styles.body}>
       <div className={styles.drawing}>
         <div className={styles.drawingBar}>
@@ -435,7 +450,7 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
             <button type="button" aria-pressed={section} onClick={() => setSection(true)}>{datum ? "Structural section" : "Midplane"}</button>
           </div>
         </div>
-        <ModelPlate mesh={mesh} bounds={bounds} hardpoints={study.hardpoints} label={design.label + (section ? ", midplane section" : ", solid surface")} force={force}
+        <ModelPlate key={study.grid.step_mm} mesh={mesh} bounds={bounds} hardpoints={study.hardpoints} label={design.label + (section ? ", midplane section" : ", solid surface")} force={force}
           capture={stage.plates?.[section ? "section" : "solid"]} plateView={study.plateView} joint={section && joint && datum ? jointId : undefined} />
         <div className={styles.drawingFoot}><span>{section ? "Internal material · midplane" : "External surface"} · {mesh.faces.length.toLocaleString("en-US")} triangles</span>
           {force && Math.hypot(...force) > 0 && <span className={styles.forceKey}>Flange force direction</span>}
@@ -455,13 +470,13 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
       </div>
       <div className={styles.telemetry}>
         <div className={styles.telemetryHead}><h3>Packet telemetry</h3>
-          <select aria-label="Telemetry cell" value={cellId} onChange={e => setCellId(e.target.value)}>
+          <select aria-label="Telemetry cell" value={cellId} onChange={e => { setCellId(e.target.value); onSeek(frame); }}>
             {study.cells.map(cell => <option key={cell.id} value={String(cell.id)}>{cellName(cell.id)} · {cell.kind}</option>)}
           </select>
         </div>
         <div className={styles.packetLine}><strong>{receipt ? operationName(receipt.operation) : "Awaiting first admission"}</strong><span>Film F{frame}</span></div>
-        <SignalTrace name="Spindle current" units="A" field="spindleA" color="#a5e7d2" rows={received} frame={frame} frameCount={study.frameCount} />
-        <SignalTrace name="Head vibration" units="g RMS" field="vibrationG" color="#e6b574" rows={received} frame={frame} frameCount={study.frameCount} />
+        <SignalTrace name="Spindle current" units="A" field="spindleA" color="#a5e7d2" rows={received} receipt={receipt} frame={frame} frameCount={study.frameCount} />
+        <SignalTrace name="Head vibration" units="g RMS" field="vibrationG" color="#e6b574" rows={received} receipt={receipt} frame={frame} frameCount={study.frameCount} />
         <div className={styles.forceTitle}>{cell?.kind.toLowerCase() === "robot" ? "Arm-frame force" : "Simulated force"} <span>N</span></div>
         <dl className={styles.loads}>{["X", "Y", "Z"].map((axis, i) => <div key={axis}><dt>{axis}</dt><dd>{receipt ? number(receipt.forceN[i], 1) : "—"}</dd></div>)}</dl>
         {receipt && <div className={styles.times}><span>Source F{receipt.sourceFrame}</span><span>Edge F{receipt.edgeFrame}</span><span>Fusion F{receipt.fusionFrame}</span><span>{received.length} admitted {received.length === 1 ? "sample" : "samples"}</span></div>}
@@ -493,29 +508,123 @@ function LoadInstrument({ study, frame: rawFrame, onSeek }: { study: Study; fram
       </details>}
     </div>}
     <a className={styles.researchLink} href="/research/#arm-joint-search">Proposed motor and bearing package ↗</a>
-  </section>;
+  </div>;
 }
 
-export function CellLoadStudy({ frame, onSeek }: { frame: number; onSeek: (frame: number) => void }) {
-  const [study, setStudy] = useState<Study | null>(null);
+function validRefinement(data: Refinement) {
+  const packet = data.heldOutPacket;
+  return data.schema === "sage-public-arm-grid-refinement/v1" && data.evidenceClass === "SIMULATED" &&
+    data.physicalAuthority === "non-actuating" && data.observedSampleCount === 0 &&
+    packet && Number.isInteger(packet.sourceFrame) && Number.isInteger(packet.fusionFrame) &&
+    Array.isArray(data.rows) && data.rows.length === 3 && [12, 16, 24].every(step => {
+      const row = data.rows.find(r => r.gridStepMm === step);
+      if (!row || !Number.isInteger(row.elementCount) || row.elementCount <= 0) return false;
+      const later = row.laterLoads;
+      return row.candidates.length === 2 && ["baseline", "alternate"].every(id =>
+        row.candidates.some(c => c.designId === id && Number.isFinite(c.displacementUm) && c.displacementUm >= 0)) &&
+        row.candidates.some(c => c.designId === row.selectedDesignId) &&
+        [later.selectedWins, later.selectedLosses, later.ties, later.packetCount].every(n => Number.isInteger(n) && n >= 0) &&
+        later.packetCount === later.selectedWins + later.selectedLosses + later.ties;
+    });
+}
+
+function GridComparison({ grid, study }: { grid: Grid; study?: Study }) {
+  const [opened, setOpened] = useState(false);
+  const [data, setData] = useState<Refinement | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
+    if (!opened || data) return;
     const controller = new AbortController();
     async function load() {
-      const response = await fetch(recordUrl, { signal: controller.signal });
-      if (!response.ok) throw new Error("Study unavailable");
-      const data: Study = await response.json();
-      const { baselineDesignId, selectedDesignId } = data.decision;
-      if (!(data.frameCount > 0 && data.fps > 0 && data.cells.length && Array.isArray(data.receipts) &&
-        hardpointNames.every(k => data.hardpoints[k]?.length === 3) &&
-        data.designs.length && data.designs.every(d => Array.isArray(d.searchStages) && Number.isFinite(d.metrics.iteration) && d.mesh.faces.length && d.sectionMesh.faces.length) &&
-        [baselineDesignId, selectedDesignId].every(id => data.designs.some(d => d.id === id) &&
-          data.decision.evaluations.some(e => e.designId === id && Number.isFinite(e.displacementUm))))) throw new Error("Incomplete study");
-      if (!controller.signal.aborted) setStudy(data);
+      const response = await fetch(refinementUrl, { signal: controller.signal });
+      if (!response.ok) throw new Error("Comparison unavailable");
+      const result: Refinement = await response.json();
+      if (!validRefinement(result)) throw new Error("Incomplete grid comparison");
+      if (!controller.signal.aborted) setData(result);
     }
+    setFailed(false);
     load().catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
-  }, []);
-  if (failed) return <p id="cell-load-study" className={styles.unavailable}>Cell load study unavailable. <a href={recordUrl}>Open study data</a></p>;
-  return study ? <LoadInstrument study={study} frame={frame} onSeek={onSeek} /> : null;
+  }, [opened, data]);
+  const mismatch = data && study && (data.sensorSha256 !== study.sensorSha256 ||
+    !sameCell(data.heldOutPacket.cell, study.decision.cell) || data.heldOutPacket.sourceFrame !== study.decision.sourceFrame ||
+    data.heldOutPacket.fusionFrame !== study.decision.fusionFrame);
+  return <details className={styles.refinement} onToggle={e => setOpened(e.currentTarget.open)}>
+    <summary>Compare grid results</summary>
+    {failed || mismatch ? <p role="status">Grid comparison unavailable. <a href={refinementUrl}>Open comparison data</a></p>
+      : !data ? <p role="status">Loading recorded results…</p>
+      : <>
+        <table>
+          <caption>Held-out {cellName(data.heldOutPacket.cell)} · source F{data.heldOutPacket.sourceFrame} · fusion F{data.heldOutPacket.fusionFrame}</caption>
+          <thead><tr><th scope="col">Grid</th><th scope="col">Baseline<br />µm</th><th scope="col">Alternate<br />µm</th><th scope="col">Later wins<br />/ loads</th></tr></thead>
+          <tbody>{[...data.rows].sort((a, b) => a.gridStepMm - b.gridStepMm).map(row => <tr key={row.gridStepMm} data-current={row.gridStepMm === grid}>
+            <th scope="row">{row.gridStepMm} mm<small>{row.elementCount.toLocaleString("en-US")} elements</small></th>
+            {["baseline", "alternate"].map(id => <td key={id}>{number(row.candidates.find(c => c.designId === id)!.displacementUm, 2)}</td>)}
+            <td>{row.laterLoads.selectedWins} / {row.laterLoads.packetCount}<small>{row.selectedDesignId} selected</small></td>
+          </tr>)}</tbody>
+        </table>
+        <p>Displacement is at the flange. Later wins count loads where the selected shape deflected less.</p>
+        <p>Smoothing spans 1.5 grid cells, so its physical radius changes with grid spacing. Agreement tests ranking sensitivity. Physical strength remains unvalidated.</p>
+        <a href={refinementUrl} download>Grid comparison data ↓</a>
+      </>}
+  </details>;
+}
+
+async function fetchStudy(grid: Grid, signal: AbortSignal) {
+  const response = await fetch(gridRecords[grid], { signal });
+  if (!response.ok) throw new Error("Study unavailable");
+  const data: Study = await response.json();
+  const { baselineDesignId, selectedDesignId } = data.decision;
+  if (!(data.schema === "sage-public-cell-load-path/v1" && data.grid.step_mm === grid &&
+    data.evidenceClass === "SIMULATED" && data.physicalAuthority === "non-actuating" && data.observedSampleCount === 0 &&
+    data.solver.element_count > 0 && data.frameCount > 0 && data.fps > 0 && data.cells.length && Array.isArray(data.receipts) &&
+    hardpointNames.every(k => data.hardpoints[k]?.length === 3) &&
+    data.designs.length && data.designs.every(d => Array.isArray(d.searchStages) && Number.isFinite(d.metrics.iteration) && d.mesh.faces.length && d.sectionMesh.faces.length) &&
+    [baselineDesignId, selectedDesignId].every(id => data.designs.some(d => d.id === id) &&
+      data.decision.evaluations.some(e => e.designId === id && Number.isFinite(e.displacementUm))))) throw new Error("Incomplete study");
+  return data;
+}
+
+type StudyNavigation = PacketNavigation & { grid?: Grid; onGridChange?: (grid: Grid) => void };
+
+export function CellLoadStudy({ frame, packetId, onSeek, grid: requested, onGridChange }: StudyNavigation) {
+  const [localGrid, setLocalGrid] = useState<Grid>(12);
+  const grid = requested ?? localGrid;
+  const [studies, setStudies] = useState<Partial<Record<Grid, Study>>>({});
+  const [failedGrid, setFailedGrid] = useState<Grid | null>(null);
+  const current = studies[grid];
+  const other = grid === 12 ? 16 : 12;
+  // Keep the user's view controls mounted while the requested mesh is loading.
+  const mounted = current ?? studies[other];
+  useEffect(() => {
+    if (current) return;
+    const controller = new AbortController();
+    setFailedGrid(null);
+    fetchStudy(grid, controller.signal).then(study => {
+      if (!controller.signal.aborted) setStudies(previous => ({ ...previous, [grid]: study }));
+    }).catch(() => { if (!controller.signal.aborted) setFailedGrid(grid); });
+    return () => controller.abort();
+  }, [grid, current]);
+  function choose(next: Grid) {
+    setLocalGrid(next);
+    onGridChange?.(next);
+  }
+  return <section className={styles.instrument} id="cell-load-study" aria-labelledby="cell-load-study-title">
+    <header className={styles.heading}>
+      <div><span className={styles.kicker}>Factory replay <i /> Simulated</span><h2 id="cell-load-study-title">Structure under load</h2></div>
+      <div className={styles.provenance}><span>Six simulated cells · original film timing</span><a href={gridRecords[grid]} download>Study data ↓</a></div>
+    </header>
+    <div className={styles.gridBar}>
+      <label>Grid spacing <select value={grid} onChange={e => choose(Number(e.target.value) as Grid)}>
+        <option value={12}>12 mm</option><option value={16}>16 mm</option>
+      </select></label>
+      {current && <span>{current.solver.element_count.toLocaleString("en-US")} elements</span>}
+    </div>
+    {!current && <div className={styles.gridStatus} role="status">
+      {failedGrid === grid ? <><strong>{grid} mm study unavailable.</strong> <a href={gridRecords[grid]}>Open {grid} mm data</a>
+        <button type="button" onClick={() => choose(other)}>View {other} mm grid</button></> : <>Loading {grid} mm study…</>}
+    </div>}
+    {mounted && <LoadInstrument study={mounted} visible={Boolean(current)} frame={frame} packetId={packetId} onSeek={onSeek} />}
+    <GridComparison grid={grid} study={current} />
+  </section>;
 }

@@ -1,0 +1,63 @@
+.instrument {
+ --muted:#a2b4b0; --line:#344744; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+ box-sizing:border-box; width:100%; min-width:0; margin:0; padding:clamp(16px,3vw,38px);
+ background:#0d1717; color:#edf5ef; border-block:1px solid #52645f; font-variant-numeric:tabular-nums;
+}
+.header,.inspector,.transportHeading { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.kicker { margin:0 0 6px; color:#93c7bb; font:10px/1.3 var(--mono); letter-spacing:.14em; }
+.header h2 { margin:0; font-size:clamp(27px,4vw,48px); line-height:1.03; letter-spacing:-.045em; font-weight:550; }
+.counter,.axisTitle,.xTitle,.inspector small,.controls button { font:12px/1.4 var(--mono); }
+.counter { color:var(--muted); text-align:right; }
+.counter b,.axisTitle b,.xTitle b { color:#edf5ef; }
+.counter span { padding-inline:2px; }
+.axisTitle,.xTitle { color:var(--muted); }
+.axisTitle { margin:14px 0 7px; }
+.xTitle { margin-top:25px; text-align:right; }
+.graph { display:grid; grid-template-columns:38px minmax(0,1fr); height:clamp(220px,28vw,386px); }
+.yTicks,.plot { position:relative; }
+.yTicks span,.xTicks span { position:absolute; color:#b7c7c2; font:10px/1 var(--mono); }
+.yTicks span { right:7px; transform:translateY(-50%); }
+.xTicks span { bottom:-16px; transform:translateX(-50%); }
+.plot { background:linear-gradient(160deg,#142422,#0c1615); border-left:1px solid #667e76; border-bottom:1px solid #667e76; }
+.plot > svg { display:block; cursor:crosshair; overflow:hidden; }
+.grid { stroke:#37504a; stroke-width:1; stroke-dasharray:2 4; }
+.empty { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); width:max-content; max-width:90%; text-align:center; color:var(--muted); font:12px var(--mono); }
+.inspector { margin-top:17px; border-top:1px solid var(--line); padding-top:13px; }
+.inspector > div:first-child { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 12px; }
+.inspector strong { color:#f0f4ed; }
+.inspector span { color:#cee4dc; font:13px/1.5 var(--mono); }
+.inspector small { color:var(--muted); }
+.controls { display:flex; flex:none; gap:4px; }
+.controls button { border:1px solid #536761; background:transparent; color:#e1ede4; cursor:pointer; }
+.controls button { width:36px; height:36px; font-size:17px; }
+.instrument button:disabled { opacity:.45; cursor:default; }
+.instrument button:enabled:hover,.instrument button:focus-visible { background:#c7dcd3; color:#101b18; }
+.transport { margin-top:16px; border-block:1px solid var(--line); padding:9px 0; }
+.transportHeading { gap:5px; flex-wrap:wrap; margin-bottom:7px; }
+.transportHeading span { font-size:13px; color:#dfc7a8; }
+.transportHeading i { display:inline-block; width:7px; height:7px; margin-right:8px; border:1px solid #ffc17c; transform:rotate(45deg); }
+.transportHeading small { color:#b1c3bc; font:11px/1.3 var(--mono); }
+.stops { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.stops button {
+ position:relative; display:grid; align-content:start; gap:4px; min-height:48px;
+ border:0; padding:13px 3px 0 0; text-align:left; background:transparent;
+ color:#a4b4ae; cursor:pointer; font:11px/1.2 var(--mono);
+}
+.stops button b { font-size:13px; }
+.stops button[data-reached=true] { color:#f4ce9f; }
+.stops button::before { content:""; position:absolute; top:2px; left:0; width:6px; height:6px; border:1px solid #70817b; border-radius:50%; }
+.stops button[data-reached=true]::before { border-color:#edbe85; background:#edbe85; }
+.stops button:not(:last-child)::after { content:""; position:absolute; top:5px; left:10px; right:-9px; border-top:1px solid #4d5f58; }
+.stops button[data-transit=true]::after { border-color:#ffc17c; border-width:2px; }
+.instrument .stops button:hover,.instrument .stops button:focus-visible { background:transparent; color:white; text-decoration:underline; text-underline-offset:3px; }
+.instrument figcaption { color:var(--muted); margin:12px 0 0; max-width:84ch; font-size:12px; line-height:1.5; }
+@media (max-width:540px) {
+ .header { flex-wrap:wrap; gap:8px; }
+ .counter { font-size:11px; }
+ .inspector { align-items:flex-start; }
+ .inspector small { width:100%; font-size:10px; }
+ .stops { gap:8px; }
+ .stops button { font-size:10px; }
+ .stops button:not(:last-child)::after { right:-5px; }
+ .graph { grid-template-columns:33px minmax(0,1fr); }
+}

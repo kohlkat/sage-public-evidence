@@ -39,6 +39,9 @@ const requiredFiles = [
   "data/sage-public-factory-fusion-v1.json",
   "data/sage-public-cell-cut-sensors-v1.json",
   "data/sage-public-cell-load-path-v1.json",
+  "data/sage-public-cell-load-path-12mm-v1.json",
+  "data/sage-public-arm-grid-refinement-v1.json",
+  "data/sage-public-record-checksums-v1.txt",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -257,6 +260,13 @@ assert(
     home.includes("Physical machine authority is closed today."),
   "Homepage is missing a simulation, schematic, or physical authority disclosure.",
 );
+for (const station of ["#cell-signal-field", "#cell-load-study", "#adaptation"]) {
+  assert(new RegExp(`<a[^>]+href="[^"]*${station}"`).test(home), `Missing direct studio link: ${station}`);
+}
+assert(home.includes('href="/?film=factory&amp;frame=223#cell-signal-field"'), "Opening film must lead to the admitted factory packet.");
+for (const version of ["v1", "v2", "v3"]) {
+  assert(home.includes(`data-record="distributed-${version}"`), `Missing distributed film on the film strip: ${version}`);
+}
 const warehouse = JSON.parse(read("media/sage-warehouse-fleet-manifest-v1.json"));
 assert(
   warehouse.evidence_class === "SIMULATED" &&
@@ -1152,6 +1162,10 @@ assert(
     simulationDocument.generator_sha256 === sha256(generatorBytes),
   "Public simulation embedded hashes are stale.",
 );
+
+const recordFiles = fs.readdirSync(sourceDataDirectory).filter(name => /\.(csv|json)$/.test(name)).sort();
+const recordHashes = recordFiles.map(name => sha256(fs.readFileSync(path.join(sourceDataDirectory, name))) + "  " + name);
+assert(read("data/sage-public-record-checksums-v1.txt") === recordHashes.join("\n") + "\n", "Download manifest must cover every published JSON and CSV record.");
 
 const checksumLines = fs
   .readFileSync(path.join(sourceDataDirectory, "SHA256SUMS.txt"), "utf8")

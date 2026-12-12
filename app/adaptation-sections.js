@@ -92,7 +92,7 @@ export function UnsupervisedAdaptation() {
         <div className={styles.filmHead}>
           <h3>Reviewed simulation footage</h3>
           <p>
-            The hero plays the current 120-second CNC and robot teaching
+            The opening film shows a 120-second CNC and robot teaching
             replay. These three distributed-learning captures stay in the
             public record beside it. All of them are SIMULATED and
             non-actuating. An earlier showcase remains at{" "}
@@ -106,7 +106,9 @@ export function UnsupervisedAdaptation() {
           {films.map((film) => (
             <figure key={film.src}>
               <video
-                controls
+                autoPlay
+                disablePictureInPicture
+                disableRemotePlayback
                 loop
                 muted
                 playsInline

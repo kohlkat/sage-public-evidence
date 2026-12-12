@@ -64,7 +64,8 @@ export function ReplayHero() {
       <span className={styles.videoBadge}>SIMULATED / NVIDIA Isaac Sim</span>
       <video
         autoPlay
-        controls
+        disablePictureInPicture
+        disableRemotePlayback
         loop
         muted
         playsInline

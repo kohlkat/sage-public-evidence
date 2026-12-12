@@ -27,6 +27,25 @@
 .heading a { display: inline-flex; align-items: center; min-height: 42px; }
 .provenance { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
 .provenance span { color: var(--mutedText); font-size: 12px; }
+.gridBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px clamp(12px, 1.8vw, 22px); color: #1c393e; background: #d4e1de; border-bottom: 1px solid #acbdbb; }
+.gridBar label { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 650; }
+.gridBar select { min-height: 36px; padding: 0 6px; color: #1c393e; background: #edf3f0; border: 1px solid #839d9b; }
+.gridBar > span { font: 550 11px/1.4 var(--monoFace); color: #3e5b60; }
+.gridStatus { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 20px clamp(14px, 2vw, 26px); color: var(--mutedText); font-size: 13px; }
+.gridStatus button { min-height: 40px; background: transparent; border: 1px solid #66827d; color: var(--mint); padding: 6px 10px; }
+.gridStatus a, .refinement a { color: var(--mint); text-underline-offset: 3px; }
+.refinement { padding: 0 clamp(14px, 2vw, 26px); border-top: 1px solid var(--stroke); font-size: 13px; }
+.refinement summary { padding: 13px 0; color: var(--mint); cursor: pointer; }
+.refinement table { width: min(100%, 650px); border-collapse: collapse; }
+.refinement caption { padding-bottom: 8px; color: var(--mutedText); text-align: left; }
+.refinement th, .refinement td { padding: 6px 4px; border-top: 1px solid var(--stroke); text-align: right; font: 500 12px/1.3 var(--monoFace); }
+.refinement th:first-child { text-align: left; }
+.refinement thead th, .refinement small { color: var(--mutedText); }
+.refinement small { display: block; font: 500 10px/1.4 var(--monoFace); }
+.refinement tr[data-current="true"] { background: #243932; }
+.refinement p { margin: 8px 0; max-width: 77ch; color: var(--mutedText); line-height: 1.45; }
+.refinement > a { display: inline-block; padding: 5px 0 13px; }
+.refinement summary:focus-visible { outline: 2px solid #f1bd77; outline-offset: 2px; }
 .body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .85fr); }
 .drawing, .telemetry { min-width: 0; }
 .drawing { display: flex; flex-direction: column; background: #dee8e6; }
@@ -39,9 +58,9 @@
 .switch button[aria-pressed="true"] { color: #f2f7f5; background: #314d53; }
 .plate {
   position: relative;
-  flex: 1;
+  flex: none;
   isolation: isolate;
-  min-height: clamp(268px, 28vw, 396px);
+  height: clamp(268px, 28vw, 396px);
   overflow: hidden;
   background: linear-gradient(#839a9c23 1px, transparent 1px) 0 0 / 30px 30px,
     linear-gradient(90deg, #839a9c23 1px, transparent 1px) 0 0 / 30px 30px, #dfe8e6;
@@ -142,7 +161,7 @@
 @media(max-width: 740px) {
   .body { grid-template-columns: minmax(0,1fr); }
   .telemetry { border-left: 0; border-top: 1px solid var(--stroke); }
-  .plate { min-height: clamp(245px, 58vw, 345px); }
+  .plate { height: clamp(245px, 58vw, 345px); }
   .heading { padding-block: 13px; }
   .signalPlot { height: 38px; }
   .candidateButtons { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); width: 100%; }

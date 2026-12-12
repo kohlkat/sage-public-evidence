@@ -17,7 +17,7 @@ type Run = { partId: string; frames: Frame[]; inspection: { admitted: number; ex
 const custody = { fixture: "Fixture", gripper: "Gripper", conveyor: "Conveyor" };
 const inspection = { pending: "Pending", "review-tagged": "Review tagged", "no-trigger": "Below review guide", "insufficient-evidence": "Incomplete evidence" };
 
-export function PartReadout({ frame }: { frame: number }) {
+export function PartReadout({ frame, showArrivals = true }: { frame: number; showArrivals?: boolean }) {
   const [run, setRun] = useState<Run | null>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -42,7 +42,7 @@ export function PartReadout({ frame }: { frame: number }) {
         </div>
       </dl>
       <div className={styles.partEvidence}>
-        <span>{arrivals} packet arrivals</span>
+        {showArrivals && <span>{arrivals} packet arrivals</span>}
         <a href={factoryRunUrl} download>Frame record ↓</a>
       </div>
     </div>

@@ -99,7 +99,6 @@ export default function Home() {
           <span>SAGE<span className={styles.suite}>SUITE</span></span>
         </a>
         <nav aria-label="Main navigation" className={styles.nav}>
-          <a href="/?film=factory#simulation">Factory</a>
           <a href="/evidence/">Evidence</a>
           <a href="/research/">Research</a>
           <a href="#downloads">Downloads</a>
@@ -107,56 +106,63 @@ export default function Home() {
         </nav>
       </header>
 
-      <ReplayStage>
-        <section className={styles.factory} id="factory" aria-label="Factory · PROPOSED · SIMULATED">
-          <CutCycle />
-          <details className={styles.fleetDetails}>
-            <summary>Six-cell fleet transfer benchmark</summary>
-            <FleetTransfer />
-          </details>
-        </section>
-      </ReplayStage>
-      <PlanComparison study={{
-        samples: teachingTrace.observations.map(({ time_s, feed_command_mm_min, vibration_proxy_g_rms, load_proxy_pct }) => ({ time: time_s, feed: feed_command_mm_min, vibration: vibration_proxy_g_rms, load: load_proxy_pct })),
-        traceHash: teachingTrace.observation_sha256,
-        threshold: teachingTrace.public_demo_policy.threshold,
-      }} />
-
-      <section className={styles.record} id="downloads" aria-labelledby="records-heading">
-        <div className={styles.sectionHeading}>
-          <div>
-            <p className={styles.kicker}>Reviewed records · SIMULATED</p>
-            <h2 id="records-heading">Campaign downloads</h2>
-          </div>
-          <a className={styles.textLink} href="/evidence/">Evidence guide <span aria-hidden="true">↗</span></a>
-        </div>
-        <dl className={styles.campaigns}>
-          <div>
-            <dt>Shadow programs</dt>
-            <dd>{publicSimulationSummary.programCount.toLocaleString("en-US")}</dd>
-          </div>
-          <div>
-            <dt>Median modeled score reduction</dt>
-            <dd>{publicSimulationSummary.medianReductionPercent.toFixed(1)}%</dd>
-          </div>
-          <div>
-            <dt>Verified result archives</dt>
-            <dd>{publicSimulationSummary.archiveCount.toLocaleString("en-US")}</dd>
-          </div>
-          <div>
-            <dt>Fusion stress episodes</dt>
-            <dd>{publicFusionSummary.stressEpisodes.toLocaleString("en-US")}</dd>
-          </div>
-        </dl>
-        <div className={styles.downloads}>
-          <a href="/data/sage-public-nvidia-simulation-v1.json" download>NVIDIA campaign <span>JSON ↓</span></a>
-          <a href="/data/sage-public-fusion-worldsim-v1.json" download>Fusion campaign <span>JSON ↓</span></a>
-          <a href="/data/sage-public-cell-load-path-v1.json" download>Fixed-pose arm study <span>JSON ↓</span></a>
-          <a href="/data/sage-public-cell-cut-sensors-v1.json" download>Six-cell sensor recording <span>JSON ↓</span></a>
-          <a href="/data/sage-public-simulation-v1.csv" download>Simulation trace <span>CSV ↓</span></a>
-          <a href="/data/SHA256SUMS.txt" download>Checksums <span>TXT ↓</span></a>
-        </div>
-      </section>
+      <ReplayStage
+        benchmarks={
+          <section className={styles.factory} id="factory" aria-label="Factory · PROPOSED · SIMULATED">
+            <CutCycle />
+            <details className={styles.fleetDetails}>
+              <summary>Six-cell fleet transfer benchmark</summary>
+              <FleetTransfer />
+            </details>
+          </section>
+        }
+        adaptation={
+          <PlanComparison study={{
+            samples: teachingTrace.observations.map(({ time_s, feed_command_mm_min, vibration_proxy_g_rms, load_proxy_pct }) => ({ time: time_s, feed: feed_command_mm_min, vibration: vibration_proxy_g_rms, load: load_proxy_pct })),
+            traceHash: teachingTrace.observation_sha256,
+            threshold: teachingTrace.public_demo_policy.threshold,
+          }} />
+        }
+        downloads={
+          <section className={styles.record} id="downloads" aria-labelledby="records-heading">
+            <div className={styles.sectionHeading}>
+              <div>
+                <p className={styles.kicker}>Reviewed records · SIMULATED</p>
+                <h2 id="records-heading">Campaign downloads</h2>
+              </div>
+              <a className={styles.textLink} href="/evidence/">Evidence guide <span aria-hidden="true">↗</span></a>
+            </div>
+            <dl className={styles.campaigns}>
+              <div>
+                <dt>Shadow programs</dt>
+                <dd>{publicSimulationSummary.programCount.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>Median modeled score reduction</dt>
+                <dd>{publicSimulationSummary.medianReductionPercent.toFixed(1)}%</dd>
+              </div>
+              <div>
+                <dt>Verified result archives</dt>
+                <dd>{publicSimulationSummary.archiveCount.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>Fusion stress episodes</dt>
+                <dd>{publicFusionSummary.stressEpisodes.toLocaleString("en-US")}</dd>
+              </div>
+            </dl>
+            <div className={styles.downloads}>
+              <a href="/data/sage-public-nvidia-simulation-v1.json" download>NVIDIA campaign <span>JSON ↓</span></a>
+              <a href="/data/sage-public-fusion-worldsim-v1.json" download>Fusion campaign <span>JSON ↓</span></a>
+              <a href="/data/sage-public-cell-load-path-12mm-v1.json" download>Fixed-pose arm · 12 mm <span>JSON ↓</span></a>
+              <a href="/data/sage-public-cell-load-path-v1.json" download>Fixed-pose arm · 16 mm <span>JSON ↓</span></a>
+              <a href="/data/sage-public-arm-grid-refinement-v1.json" download>Three-grid comparison <span>JSON ↓</span></a>
+              <a href="/data/sage-public-cell-cut-sensors-v1.json" download>Six-cell sensor recording <span>JSON ↓</span></a>
+              <a href="/data/sage-public-simulation-v1.csv" download>Simulation trace <span>CSV ↓</span></a>
+              <a href="/data/sage-public-record-checksums-v1.txt" download>Data checksums <span>TXT ↓</span></a>
+            </div>
+          </section>
+        }
+      />
 
       <footer className={styles.footer}>
         <div>

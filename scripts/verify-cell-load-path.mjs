@@ -15,8 +15,8 @@ function checkMesh(mesh, section) {
   }
 }
 
-export function verifyCellLoadPath({ read, readBytes, sha256, fusion, fusionSha256 }) {
-  const study = JSON.parse(read("data/sage-public-cell-load-path-v1.json"));
+function verifyRecording({ read, readBytes, sha256, fusion, fusionSha256 }, file) {
+  const study = JSON.parse(read("data/" + file));
   assert.equal(study.schema, "sage-public-cell-load-path/v1");
   assert.equal(study.sensorRecord, "sage-public-cell-cut-sensors-v1.json");
   const raw = read("data/" + study.sensorRecord);
@@ -147,4 +147,44 @@ export function verifyCellLoadPath({ read, readBytes, sha256, fusion, fusionSha2
   assert.equal(study.postDecision.overall.ties, later.length - wins - losses);
   assert(study.resolutionCheck.gridStepMm > study.grid.step_mm);
   assert.equal(study.resolutionCheck.decision.packetId, decision.packetId);
+  return study;
+}
+
+export function verifyCellLoadPath(inputs) {
+  const exhibit = verifyRecording(inputs, "sage-public-cell-load-path-v1.json");
+  const refined = verifyRecording(inputs, "sage-public-cell-load-path-12mm-v1.json");
+  assert.deepEqual(refined.plateView, exhibit.plateView, "Grid comparison must use the same registered camera");
+  assert.deepEqual(refined.hardpoints, exhibit.hardpoints);
+  assert.deepEqual(refined.jointInterfaces, exhibit.jointInterfaces);
+  assert.deepEqual(refined.resolutionCheck.decision, exhibit.decision);
+  assert.deepEqual(refined.resolutionCheck.laterLoads, exhibit.postDecision.overall);
+  const table = JSON.parse(inputs.read("data/sage-public-arm-grid-refinement-v1.json"));
+  assert.equal(table.schema, "sage-public-arm-grid-refinement/v1");
+  assert.equal(table.evidenceClass, "SIMULATED");
+  assert.equal(table.physicalAuthority, "non-actuating");
+  assert.equal(table.observedSampleCount, 0);
+  assert.equal(table.validationMode, "sensor-replay");
+  assert.equal(table.sensorSha256, exhibit.sensorSha256);
+  assert.equal(table.geometrySha256, exhibit.geometrySha256);
+  assert.equal(table.frozenTrainingPacketSha256, exhibit.frozenTrainingPacketSha256);
+  for (const [key, value] of Object.entries(table.heldOutPacket)) assert.deepEqual(value, exhibit.decision[key]);
+  assert.deepEqual(table.rows.map(r => r.gridStepMm), [24, 16, 12]);
+  assert.equal(new Set(table.rows.map(r => r.solveSha256)).size, 3);
+  assert.equal(table.decisionAgreement, new Set(table.rows.map(r => r.selectedDesignId)).size === 1);
+  for (const row of table.rows) {
+    const source = row.gridStepMm === 24 ? exhibit.resolutionCheck :
+      row.gridStepMm === 16 ? exhibit : refined;
+    assert.equal(row.selectedDesignId, source.decision.selectedDesignId);
+    assert.equal(row.elementCount, source.elementCount ?? source.solver.element_count);
+    assert.deepEqual(row.laterLoads, source.laterLoads ?? source.postDecision.overall);
+    assert.match(row.solveSha256, /^[0-9a-f]{64}$/);
+    assert.deepEqual(row.candidates.map(c => c.designId).sort(), ["alternate", "baseline"]);
+    for (const candidate of row.candidates) {
+      const expected = source.decision.evaluations.find(e => e.designId === candidate.designId);
+      assert.equal(candidate.displacementUm, expected.displacementUm);
+      assert.equal(candidate.densitySha256, expected.frozenDensitySha256);
+      assert.equal(candidate.relativeResidual, expected.relativeResidual);
+      assert.equal(candidate.pcgIterations, expected.pcgIterations);
+    }
+  }
 }
