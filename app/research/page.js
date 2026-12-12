@@ -7,6 +7,7 @@ import {
 } from "../../lib/public-results";
 import { siteUrl } from "../../lib/site";
 import { MorphologyStudy } from "../morphology-study";
+import { ArmSearchStudy } from "../arm-search-study";
 import { ArrowIcon, SiteFooter, SiteHeader } from "../site-chrome";
 import styles from "./research.module.css";
 
@@ -275,6 +276,7 @@ export default function ResearchPage() {
       </section>
 
       <MorphologyStudy />
+      <ArmSearchStudy />
 
       <section className={styles.poseStudy} id="relative-pose-study">
         <div className={styles.poseStudyHeading}>

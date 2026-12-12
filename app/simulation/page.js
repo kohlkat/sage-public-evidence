@@ -12,6 +12,7 @@ import {
 import { siteUrl } from "../../lib/site";
 import { ArrowIcon, SiteFooter, SiteHeader } from "../site-chrome";
 import { MorphologyStudy } from "../morphology-study";
+import { ArmSearchStudy } from "../arm-search-study";
 import SimulationExplorer from "./simulation-explorer";
 import styles from "./simulation.module.css";
 
@@ -267,6 +268,7 @@ export default function SimulationPage() {
       </section>
 
       <MorphologyStudy />
+      <ArmSearchStudy />
 
       <section className={styles.methodSection} id="fusion-twin">
         <div className={styles.sectionHeading}>

@@ -126,7 +126,10 @@ export function FactoryStage({ children }) {
         <span aria-hidden="true">→</span>
         <div><strong>SAGE sensor fusion</strong><span>Cross-cell comparison</span></div>
       </div>
-      <p className={styles.factoryNote}>Illustrative machining and sensor flow, rendered on Vast RTX.</p>
+      <p className={styles.factoryNote}>
+        Illustrative machining and sensor flow, rendered on Vast RTX.{" "}
+        <a className={styles.textLink} href="/research/#arm-morphology">Inspect the arm geometry search <span aria-hidden="true">↗</span></a>
+      </p>
       {children}
     </section>
   );
