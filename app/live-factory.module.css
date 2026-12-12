@@ -13,6 +13,7 @@
 .armCell { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
 .armCell select { min-height: 44px; color: var(--text); background: var(--panel); border: 1px solid var(--rule); padding: 6px 12px; font: inherit; }
 .armCell select:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.factory[data-arm-first="true"] { padding-top: clamp(12px, 2.2vw, 28px); }
 .factory[data-arm-first="true"] .armStudy { margin-block: 12px clamp(24px, 4vw, 48px); }
 .factory h2,.factory h3,.factory p,.factory dl,.factory dd,.factory figure { margin: 0; }
 .header,.clock,.tableTitle,.inspectorHeading,.bus,.learning { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 18px; }
