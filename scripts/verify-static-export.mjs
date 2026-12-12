@@ -47,6 +47,7 @@ const requiredFiles = [
   "records/sage-paired-factory-v1.json",
   "records/sage-live-factory-sample-v1.json",
   "records/sage-live-arm-v1.json",
+  "records/sage-live-arm-housing-v1.json",
   "records/sage-live-factory-validation-v1.json",
   "records/sage-results-index-v1.json",
   "data/sage-public-distributed-learning-v1.json",
@@ -1619,6 +1620,42 @@ assert(liveHistories.length === 6 && liveHistories.every((trial, index) =>
   "Live arm history must retain each cell's delivered loads and same-load compliance checks.");
 assert(links(home).includes("/?film=factory#live-arm") && links(simulation).includes("/" + liveArmPath),
   "Missing live arm study or portable result link.");
+const housingPath = "records/sage-live-arm-housing-v1.json";
+const housingText = read(housingPath);
+const housing = JSON.parse(housingText);
+assert(sha256(housingText) === "4e7cfaac19f04592d0ce54fb924e4ddca68e8fd89c4a05052de07615639111cc", "Housing CUDA receipt changed.");
+assert(housingText === fs.readFileSync(path.join("public", housingPath), "utf8") &&
+  housing.schema === "sage-live-arm-housing/v1" && housing.evidenceClass === "SIMULATED" &&
+  housing.observedSampleCount === 0 && housing.physicalAuthority === "NONE" &&
+  housing.execution.audit === "PyTorch cuda" && housing.checks.passed === true &&
+  housing.checks.fixedDatumCoordinatesUnchanged === true,
+  "The live arm housing report needs its original CUDA result and synthetic scope.");
+for (const [file, expected] of Object.entries(housing.sources)) {
+  assert(sha256(fs.readFileSync(file)) === expected, "Arm housing CUDA source mismatch: " + file);
+}
+for (const joint of ["shoulder", "elbow", "wrist"]) {
+  const movement = housing.renderedHousing.byJoint[joint];
+  assert(["exterior", "interior"].every(view =>
+    movement[view].movedOverOneMicron > 0 && movement[view].maxMovementMm > 0.001),
+  "The matched force rotation must move both visible housing and interior geometry at the " + joint + ".");
+  assert(movement.exterior.maxSupportDistanceChangeMm > 0.001 && movement.cavity.maxSupportDistanceChangeMm > 0.001,
+    "The matched rotation must measurably alter both physical elliptical contours at the " + joint + ".");
+}
+for (const datum of ["shoulder", "elbow", "wrist", "flange"]) {
+  assert(JSON.stringify(housing.model.hardpointsMm[datum]) === JSON.stringify(liveArm.model.hardpointsMm[datum]),
+    "The housing study must preserve the earlier locked datum at " + datum + ".");
+}
+const housingSwap = housing.loadSwap.gpuComplianceNmm;
+assert(housingSwap[0][0] < housingSwap[1][0] && housingSwap[1][1] < housingSwap[0][1],
+  "Both housing designs must score lower compliance under the load direction that sized them.");
+const housingHistories = housing.trials.filter(trial => trial.kind === "asDelivered");
+assert(housingHistories.length === 6 && housingHistories.every((trial, i) =>
+  trial.steps.length > 1 && trial.steps.every(step => step.cell === i + 1 &&
+    step.sourceFrame < step.arrivalFrame && step.arrivalFrame <= step.frame &&
+    step.weightedComplianceAfterNm <= step.weightedComplianceBeforeNm * (1 + 1e-8))),
+  "The housing rerun must preserve the six delivered histories and same-load sizing scores.");
+assert(links(simulation).includes("/" + housingPath) && links(evidence).includes("/" + housingPath),
+  "Missing public housing record links.");
 const liveSample = JSON.parse(read("records/sage-live-factory-sample-v1.json"));
 assert(liveSample.evidenceClass === "SIMULATED" && liveSample.physicalAuthority === "NONE" &&
   liveSample.snapshot.cells.length === 6 && liveSample.snapshot.cells.every(cell => cell.peerUpdates && cell.contributionCount) &&

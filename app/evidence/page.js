@@ -45,7 +45,7 @@ export default function EvidencePage() {
     <Section id="downloads" title="Downloads">
       <Entries items={[
         {title:"Running six-cell factory",note:"Inspect the shared simulation, its saved six-cell state, and the validation run for the learning and morphology feedback loop.",links:[["Simulation results","/simulation/"],["Live line","/?film=factory#live-factory"],raw("Saved state","/records/sage-live-factory-sample-v1.json"),raw("Validation JSON","/records/sage-live-factory-validation-v1.json")]},
-        {title:"Live whole-arm evolution",note:"Fixed-pose structural sizing from delivered synthetic cutting forces, with the same optimization rerun on Vast.",links:[["Live arm","/?film=factory#live-arm"],raw("CUDA run JSON","/records/sage-live-arm-v1.json")]},
+        {title:"Whole-arm housing evolution",note:"Live fixed-pose shell and internal-support sizing, with the model rerun on Vast.",links:[["Live arm","/?film=factory#live-arm"],raw("Housing CUDA JSON","/records/sage-live-arm-housing-v1.json"),raw("Earlier lattice study","/records/sage-live-arm-v1.json")]},
         {title:"Complete results index",note:"Study outcomes, download paths, sizes and SHA-256 digests for the published data, capture records and films.",links:[raw("Results index","/records/sage-results-index-v1.json")]},
         {title:"Paired factory experiment",note:"Two disturbance conditions, per-seed scores, six cell streams, and RTX execution provenance.",links:[raw("Paired RTX JSON",rawTrial)]},
         {title:"Machining and sensor campaigns",links:[raw("Machining",record("nvidia-simulation-v1")),raw("Fusion",record("fusion-worldsim-v1")),raw("Surface",record("nvidia-surface-integrity-v1"))]},

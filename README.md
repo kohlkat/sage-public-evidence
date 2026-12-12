@@ -24,16 +24,18 @@ The separate RTX trial compares local and adaptive forecasting under shared and 
 
 ## Live arm evolution
 
-Open `/?film=factory#live-arm` to follow any cell’s delivered cutting forces. The browser worker solves static equilibrium and redistributes a fixed material volume within a 3D lattice. Its generated exterior and section views use the same axial members and fixed joint datums. The viewer optimizes a local design history as it receives force samples. The live factory uses its existing reduced-order design response for simulated feed.
+Open `/?film=factory#live-arm` to follow a cell’s delivered cutting forces. The browser worker maps these forces to moments along one fixed pose and sizes the shoulder, elbow, and wrist housings and their internal supports. Exterior and section use the same generated geometry. The live factory uses its reduced-order process model for simulated feed.
+
+The replay checks projected link and pedestal triangles against the bearing envelope and checks the curved rib roots for positive seat overlap. Material accounting uses nominal sections and centre-to-centre spans. Cast intersections, covers and fasteners are outside the mass estimate. This is a simulated sizing study without CAD or physical validation.
 
 Reproduce the separate Vast run from this checkout with Node 22+ and a CUDA-enabled PyTorch installation.
 
 ```sh
-node --experimental-strip-types scripts/run-live-arm-validation.mjs /tmp/sage-arm-study
-python scripts/verify-live-arm-cuda.py /tmp/sage-arm-study --device cuda --output /tmp/sage-arm-study/record.json
+node --experimental-strip-types scripts/run-live-housing-validation.mjs /tmp/sage-housing-study
+python scripts/verify-live-housing-cuda.py /tmp/sage-housing-study --device cuda --output /tmp/sage-housing-study/record.json
 ```
 
-The public CUDA record links the run to the source hashes and reports equilibrium, material volume, and the response to swapping load directions at the same pose.
+The public housing record links the run to its source hashes and reports changes in exterior and cutaway geometry under controlled load directions. The earlier axial-member lattice study and its CUDA record are in the simulation archive.
 
 ## Higher-fidelity morphology results
 

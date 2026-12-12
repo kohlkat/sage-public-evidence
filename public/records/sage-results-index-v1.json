@@ -15,10 +15,5071 @@
       "validation": "/records/sage-live-factory-validation-v1.json"
     },
     {
-      "id": "live-arm",
-      "title": "Live whole-arm structural evolution",
-      "kind": "synthetic fixed-pose topology sizing",
+      "id": "live-arm-housing",
+      "title": "Live whole-arm housing evolution",
+      "kind": "synthetic fixed-pose shell and interior sizing",
       "study": "/?film=factory#live-arm",
+      "record": "/records/sage-live-arm-housing-v1.json",
+      "execution": {
+        "plant": "Seeded JavaScript synthetic factory",
+        "browserSolver": "Node CPU",
+        "node": "v22.16.0",
+        "audit": "PyTorch cuda",
+        "torch": "2.8.0+cu128",
+        "python": "3.11.13",
+        "device": "NVIDIA GeForce RTX 3060",
+        "cuda": "12.8",
+        "driver": "610.57.04"
+      },
+      "model": {
+        "method": "Linear elastic closed-section and internal-support strain energy under a locked nominal pose.",
+        "hardpointsMm": {
+          "base": [
+            0,
+            0,
+            0
+          ],
+          "shoulder": [
+            0,
+            210,
+            0
+          ],
+          "elbow": [
+            270,
+            600,
+            0
+          ],
+          "wrist": [
+            750,
+            472,
+            0
+          ],
+          "flange": [
+            870,
+            440,
+            0
+          ]
+        },
+        "config": [
+          {
+            "id": "shoulder",
+            "radius_mm": 98,
+            "length_mm": 166,
+            "bore_mm": 28,
+            "seat_outer_mm": 38,
+            "rib_area_mm2": 600,
+            "initial_wall_mm": 5.5,
+            "span_bounds_mm": [
+              80,
+              130
+            ],
+            "seat_width_bounds_mm": [
+              8,
+              20
+            ],
+            "target_volume_mm3": 676875.0776174006
+          },
+          {
+            "id": "elbow",
+            "radius_mm": 80,
+            "length_mm": 149,
+            "bore_mm": 24,
+            "seat_outer_mm": 34,
+            "rib_area_mm2": 450,
+            "initial_wall_mm": 5,
+            "span_bounds_mm": [
+              60,
+              110
+            ],
+            "seat_width_bounds_mm": [
+              8,
+              18
+            ],
+            "target_volume_mm3": 454924.89125147334
+          },
+          {
+            "id": "wrist",
+            "radius_mm": 52,
+            "length_mm": 110,
+            "bore_mm": 16.5,
+            "seat_outer_mm": 24.5,
+            "rib_area_mm2": 180,
+            "initial_wall_mm": 4,
+            "span_bounds_mm": [
+              40,
+              75
+            ],
+            "seat_width_bounds_mm": [
+              6,
+              14
+            ],
+            "target_volume_mm3": 171247.76890851813
+          }
+        ],
+        "variableOrder": [
+          "aspect_normalized",
+          "clocking_normalized",
+          "rib_allocation_normalized",
+          "span_normalized",
+          "seat_width_normalized"
+        ],
+        "constraints": {
+          "wall_mm": [
+            2,
+            10
+          ],
+          "minimum_radial_clearance_mm": 7,
+          "rib_thickness_mm": [
+            0.4,
+            14
+          ],
+          "minimum_axial_end_clearance_mm": 8
+        },
+        "scope": "Unit-load energy model of tapered links, elliptical closed sections, radial webs and elastic paired bearing-seat surrogates. Local contact, stress and fatigue require separate evaluation."
+      },
+      "checks": {
+        "passed": true,
+        "maximumAbsoluteDeviation": {
+          "normalizedDesignVariables": 2.6897500393641138e-8,
+          "weightedComplianceBeforeNmm": 8.186624711470358e-10,
+          "weightedComplianceAfterNmm": 1.5702280364848775e-8,
+          "activeComplianceNmm": 1.7669064433789572e-8,
+          "tipDisplacementMm": 4.983829460236677e-10,
+          "flangeFlexibilityMmPerN": 1.715549750869183e-11,
+          "relativeJointVolumeError": 1.7198937540545385e-15,
+          "jointGeometricDimensionsMm": 3.788104407931314e-8,
+          "nominalJointVolumeMm3": 1.862645149230957e-9,
+          "exactReplayDesign": 0,
+          "signReversalDesign": 0,
+          "matchedForceMagnitudesN": 0,
+          "loadSwapComplianceNmm": 4.801776753993181e-10,
+          "fixedDesignSweepTipMm": 1.1823875212257917e-12,
+          "fixedDesignSweepComplianceNmm": 5.914557732467074e-11
+        },
+        "fixedDatumCoordinatesUnchanged": true,
+        "shaftBoreRadiiUnchanged": true,
+        "minimumFlangeFlexibilityEigenvalueMmPerN": 0.00017718167824128564,
+        "maximumFlexibilityAsymmetryMmPerN": 0,
+        "minimumWallMm": 3.5597445684280595,
+        "maximumWallMm": 5.366692494275576,
+        "minimumRadialClearanceMm": 14.111734904909703
+      },
+      "loadSwap": {
+        "forceAN": [
+          116.74476929250406,
+          58.45247113988096,
+          -6.508020758782979
+        ],
+        "forceBN": [
+          -58.52504461246158,
+          116.88971736994127,
+          0
+        ],
+        "cpuComplianceNmm": [
+          [
+            12.913011813312279,
+            29.117067457922317
+          ],
+          [
+            13.079965709648173,
+            28.55605140444542
+          ]
+        ],
+        "gpuComplianceNmm": [
+          [
+            12.913011813297492,
+            29.117067458402495
+          ],
+          [
+            13.079965709742615,
+            28.556051404264633
+          ]
+        ],
+        "ownDirectionWins": true,
+        "rows": "Repeated-direction design, then transverse-direction design.",
+        "columns": "Equal-magnitude repeated and transverse loads."
+      },
+      "geometry": {
+        "exterior": {
+          "positionBufferSha256": {
+            "repeated-direction": "ad87d5582a9b06737d1be7f912035c0205d8350551d32ebd5694c2e9f32a62f7",
+            "exact-repeat": "ad87d5582a9b06737d1be7f912035c0205d8350551d32ebd5694c2e9f32a62f7",
+            "opposite-direction": "ad87d5582a9b06737d1be7f912035c0205d8350551d32ebd5694c2e9f32a62f7",
+            "transverse-direction": "e1867909cc06b158512f042751a5be6db0825c1e229d2fdf861456d6812d69b7",
+            "half-magnitude": "7b69bb24ecde9342d1eddb5ac093695e86e5f1fa8372393a252547888976eb77",
+            "double-magnitude": "7d139e180b5ec81911c0fcf3778ab164a89cfd57f7155657447990d9c2600f5d"
+          },
+          "vertices": 113076,
+          "movedOverOneMicron": 51216,
+          "maxMovementMm": 50.368905442649755,
+          "parts": [
+            {
+              "name": "Fixed pedestal foot",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 36,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed shoulder pedestal / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 864,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed shoulder pedestal / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 864,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed shoulder pedestal / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool flange / exterior",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool flange / cavity wall",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool flange / end faces",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool register / exterior",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool register / cavity wall",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool register / end faces",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "upper_arm hollow link / exterior",
+              "region": "upper_arm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 36.31098047886092
+            },
+            {
+              "name": "upper_arm hollow link / cavity wall",
+              "region": "upper_arm",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 30.994839326612126
+            },
+            {
+              "name": "upper_arm hollow link / end faces",
+              "region": "upper_arm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 36.31098047886092
+            },
+            {
+              "name": "forearm hollow link / exterior",
+              "region": "forearm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 19.17647870155891
+            },
+            {
+              "name": "forearm hollow link / cavity wall",
+              "region": "forearm",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 16.564370680600366
+            },
+            {
+              "name": "forearm hollow link / end faces",
+              "region": "forearm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 19.17647870155891
+            },
+            {
+              "name": "tool_adapter hollow link / exterior",
+              "region": "tool_adapter",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 192,
+              "maxMovementMm": 18.119944259822695
+            },
+            {
+              "name": "tool_adapter hollow link / cavity wall",
+              "region": "tool_adapter",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 192,
+              "maxMovementMm": 16.314658357093613
+            },
+            {
+              "name": "tool_adapter hollow link / end faces",
+              "region": "tool_adapter",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 18.119944259822695
+            },
+            {
+              "name": "shoulder cast housing / exterior",
+              "region": "shoulder",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 50.368905442649755
+            },
+            {
+              "name": "shoulder cast housing / cavity wall",
+              "region": "shoulder",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 48.9764609263483
+            },
+            {
+              "name": "shoulder cast housing / end faces",
+              "region": "shoulder",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 50.368905442649755
+            },
+            {
+              "name": "shoulder rear bearing seat / exterior",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder rear bearing seat / cavity wall",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.897580780890453
+            },
+            {
+              "name": "shoulder rear bearing seat / end faces",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder front bearing seat / exterior",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder front bearing seat / cavity wall",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.897580780890453
+            },
+            {
+              "name": "shoulder front bearing seat / end faces",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder four solved radial webs",
+              "region": "shoulder",
+              "kind": "rib",
+              "fixed": false,
+              "structural": true,
+              "vertices": 432,
+              "movedOverOneMicron": 432,
+              "maxMovementMm": 39.63434333606105
+            },
+            {
+              "name": "shoulder fixed hollow shaft / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed hollow shaft / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed hollow shaft / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder removable dust cover / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 50.2178011484707
+            },
+            {
+              "name": "shoulder removable dust cover / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 9.87197318723841
+            },
+            {
+              "name": "shoulder removable dust cover / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 50.2178011484707
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 25.27072432703078
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 24.875862207699477
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 25.27072432703078
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 40.1137591396648
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 39.718923145139804
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 40.1137591396648
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 32.22680745349149
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 31.831956382594257
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 32.22680745349149
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.466821488204815
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.071959621878433
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 7.466821488204815
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 25.27072432703078
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 24.875862207699477
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 25.27072432703078
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 40.1137591396648
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 39.718923145139804
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 40.1137591396648
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 32.22681080932381
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 31.831949669265438
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 32.22681080932381
+            },
+            {
+              "name": "shoulder dust-cover screw / exterior",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.46682453314491
+            },
+            {
+              "name": "shoulder dust-cover screw / cavity wall",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.071956583555517
+            },
+            {
+              "name": "shoulder dust-cover screw / end faces",
+              "region": "shoulder",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 7.46682453314491
+            },
+            {
+              "name": "elbow cast housing / exterior",
+              "region": "elbow",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 48.741618893144654
+            },
+            {
+              "name": "elbow cast housing / cavity wall",
+              "region": "elbow",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 46.075451397951745
+            },
+            {
+              "name": "elbow cast housing / end faces",
+              "region": "elbow",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 48.741618893144654
+            },
+            {
+              "name": "elbow rear bearing seat / exterior",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow rear bearing seat / cavity wall",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.044839126865412
+            },
+            {
+              "name": "elbow rear bearing seat / end faces",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow front bearing seat / exterior",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow front bearing seat / cavity wall",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.044839126865412
+            },
+            {
+              "name": "elbow front bearing seat / end faces",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow four solved radial webs",
+              "region": "elbow",
+              "kind": "rib",
+              "fixed": false,
+              "structural": true,
+              "vertices": 432,
+              "movedOverOneMicron": 432,
+              "maxMovementMm": 46.07454349442845
+            },
+            {
+              "name": "elbow fixed hollow shaft / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed hollow shaft / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed hollow shaft / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow removable dust cover / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 48.59541878372337
+            },
+            {
+              "name": "elbow removable dust cover / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 17.55605688134123
+            },
+            {
+              "name": "elbow removable dust cover / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 48.59541878372337
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 37.00956900909676
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 36.190520152823474
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 37.00956900909676
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 39.07669386499811
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 38.257917390410924
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 39.07669386499811
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 39.59638648995114
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 38.777250006076684
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 39.59638648995114
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 37.55782311875603
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 36.7390690911841
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 37.55782311875603
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 37.00956063458143
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 36.19051597216431
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 37.00956063458143
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 39.07670902842636
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 38.257909799514124
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 39.07670902842636
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 39.59637199480359
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 38.777250006076684
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 39.59637199480359
+            },
+            {
+              "name": "elbow dust-cover screw / exterior",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 37.55782311875603
+            },
+            {
+              "name": "elbow dust-cover screw / cavity wall",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 36.7390690911841
+            },
+            {
+              "name": "elbow dust-cover screw / end faces",
+              "region": "elbow",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 37.55782311875603
+            },
+            {
+              "name": "wrist cast housing / exterior",
+              "region": "wrist",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 17.818895403954016
+            },
+            {
+              "name": "wrist cast housing / cavity wall",
+              "region": "wrist",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 17.456530767204296
+            },
+            {
+              "name": "wrist cast housing / end faces",
+              "region": "wrist",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 17.818895403954016
+            },
+            {
+              "name": "wrist rear bearing seat / exterior",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist rear bearing seat / cavity wall",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 1.653677954355544
+            },
+            {
+              "name": "wrist rear bearing seat / end faces",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist front bearing seat / exterior",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist front bearing seat / cavity wall",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 1.653677954355544
+            },
+            {
+              "name": "wrist front bearing seat / end faces",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist four solved radial webs",
+              "region": "wrist",
+              "kind": "rib",
+              "fixed": false,
+              "structural": true,
+              "vertices": 432,
+              "movedOverOneMicron": 432,
+              "maxMovementMm": 14.120605590535652
+            },
+            {
+              "name": "wrist fixed hollow shaft / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed hollow shaft / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed hollow shaft / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist removable dust cover / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 17.765421827311172
+            },
+            {
+              "name": "wrist removable dust cover / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 2.0670879597028358
+            },
+            {
+              "name": "wrist removable dust cover / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 17.765421827311172
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.926998855861758
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.786655001694735
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 10.926998855861758
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 6.003451674274832
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 5.863161462977674
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 6.003451674274832
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 11.03595226104876
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.895622906415046
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 11.03595226104876
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.29742291685821
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.157113702059343
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 14.29742291685821
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.926998855861758
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.786655001694735
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 10.926998855861758
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 6.003451674274832
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 5.863161462977674
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 6.003451674274832
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 11.035921807023447
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.895653360503655
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 11.035921807023447
+            },
+            {
+              "name": "wrist dust-cover screw / exterior",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.29742291685821
+            },
+            {
+              "name": "wrist dust-cover screw / cavity wall",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.157113702059343
+            },
+            {
+              "name": "wrist dust-cover screw / end faces",
+              "region": "wrist",
+              "kind": "cover",
+              "fixed": false,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 14.29742291685821
+            }
+          ]
+        },
+        "section": {
+          "positionBufferSha256": {
+            "repeated-direction": "a11140ba76a9d23feb176f72d5979070d2ac21c0304c57506d854e9ff31c3058",
+            "exact-repeat": "a11140ba76a9d23feb176f72d5979070d2ac21c0304c57506d854e9ff31c3058",
+            "opposite-direction": "a11140ba76a9d23feb176f72d5979070d2ac21c0304c57506d854e9ff31c3058",
+            "transverse-direction": "686dad6ceedf5d4836950e4a0a140678a4d75103b802bdb39d401adb95fc4eb0",
+            "half-magnitude": "8113d93c7dc1274330b6da742c3f4ba8d27a5cb9ca9db455eef0595e9d944e9b",
+            "double-magnitude": "92a6559e7d377e7aea881f83a4a1102a2b06f43a1d78fa14604e8b76c148772d"
+          },
+          "vertices": 78552,
+          "movedOverOneMicron": 16686,
+          "maxMovementMm": 50.368905442649755,
+          "parts": [
+            {
+              "name": "Fixed pedestal foot",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 36,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed shoulder pedestal / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 864,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed shoulder pedestal / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 864,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed shoulder pedestal / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / exterior",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / cavity wall",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed base anchor / end faces",
+              "region": "base",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool flange / exterior",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool flange / cavity wall",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool flange / end faces",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool register / exterior",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool register / cavity wall",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "Fixed tool register / end faces",
+              "region": "tool_adapter",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "upper_arm hollow link / exterior",
+              "region": "upper_arm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 36.31098047886092
+            },
+            {
+              "name": "upper_arm hollow link / cavity wall",
+              "region": "upper_arm",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 30.994839326612126
+            },
+            {
+              "name": "upper_arm hollow link / end faces",
+              "region": "upper_arm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 36.31098047886092
+            },
+            {
+              "name": "upper_arm hollow link / longitudinal wall cuts",
+              "region": "upper_arm",
+              "kind": "cut",
+              "fixed": false,
+              "structural": true,
+              "vertices": 12,
+              "movedOverOneMicron": 12,
+              "maxMovementMm": 36.31098047886092
+            },
+            {
+              "name": "forearm hollow link / exterior",
+              "region": "forearm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 19.17647870155891
+            },
+            {
+              "name": "forearm hollow link / cavity wall",
+              "region": "forearm",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 16.564370680600366
+            },
+            {
+              "name": "forearm hollow link / end faces",
+              "region": "forearm",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 19.17647870155891
+            },
+            {
+              "name": "forearm hollow link / longitudinal wall cuts",
+              "region": "forearm",
+              "kind": "cut",
+              "fixed": false,
+              "structural": true,
+              "vertices": 12,
+              "movedOverOneMicron": 12,
+              "maxMovementMm": 19.17647870155891
+            },
+            {
+              "name": "tool_adapter hollow link / exterior",
+              "region": "tool_adapter",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 192,
+              "maxMovementMm": 18.119944259822695
+            },
+            {
+              "name": "tool_adapter hollow link / cavity wall",
+              "region": "tool_adapter",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 192,
+              "maxMovementMm": 16.314658357093613
+            },
+            {
+              "name": "tool_adapter hollow link / end faces",
+              "region": "tool_adapter",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 18.119944259822695
+            },
+            {
+              "name": "tool_adapter hollow link / longitudinal wall cuts",
+              "region": "tool_adapter",
+              "kind": "cut",
+              "fixed": false,
+              "structural": true,
+              "vertices": 12,
+              "movedOverOneMicron": 6,
+              "maxMovementMm": 18.119944259822695
+            },
+            {
+              "name": "shoulder cast housing / exterior",
+              "region": "shoulder",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 50.368905442649755
+            },
+            {
+              "name": "shoulder cast housing / cavity wall",
+              "region": "shoulder",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 48.9764609263483
+            },
+            {
+              "name": "shoulder cast housing / end faces",
+              "region": "shoulder",
+              "kind": "cut",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 50.368905442649755
+            },
+            {
+              "name": "shoulder rear bearing seat / exterior",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder rear bearing seat / cavity wall",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.897580780890453
+            },
+            {
+              "name": "shoulder rear bearing seat / end faces",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder front bearing seat / exterior",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder front bearing seat / cavity wall",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 7.897580780890453
+            },
+            {
+              "name": "shoulder front bearing seat / end faces",
+              "region": "shoulder",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 10.718141314790529
+            },
+            {
+              "name": "shoulder four solved radial webs",
+              "region": "shoulder",
+              "kind": "rib",
+              "fixed": false,
+              "structural": true,
+              "vertices": 432,
+              "movedOverOneMicron": 432,
+              "maxMovementMm": 39.63434333606105
+            },
+            {
+              "name": "shoulder fixed hollow shaft / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed hollow shaft / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed hollow shaft / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder fixed locating collar / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / exterior",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / cavity wall",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "shoulder collar fastener / end faces",
+              "region": "shoulder",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow cast housing / exterior",
+              "region": "elbow",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 48.741618893144654
+            },
+            {
+              "name": "elbow cast housing / cavity wall",
+              "region": "elbow",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 46.075451397951745
+            },
+            {
+              "name": "elbow cast housing / end faces",
+              "region": "elbow",
+              "kind": "cut",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 48.741618893144654
+            },
+            {
+              "name": "elbow rear bearing seat / exterior",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow rear bearing seat / cavity wall",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.044839126865412
+            },
+            {
+              "name": "elbow rear bearing seat / end faces",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow front bearing seat / exterior",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow front bearing seat / cavity wall",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 14.044839126865412
+            },
+            {
+              "name": "elbow front bearing seat / end faces",
+              "region": "elbow",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 19.896851135417023
+            },
+            {
+              "name": "elbow four solved radial webs",
+              "region": "elbow",
+              "kind": "rib",
+              "fixed": false,
+              "structural": true,
+              "vertices": 432,
+              "movedOverOneMicron": 432,
+              "maxMovementMm": 46.07454349442845
+            },
+            {
+              "name": "elbow fixed hollow shaft / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed hollow shaft / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed hollow shaft / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow fixed locating collar / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / exterior",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / cavity wall",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "elbow collar fastener / end faces",
+              "region": "elbow",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist cast housing / exterior",
+              "region": "wrist",
+              "kind": "shell",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 17.818895403954016
+            },
+            {
+              "name": "wrist cast housing / cavity wall",
+              "region": "wrist",
+              "kind": "cavity",
+              "fixed": false,
+              "structural": true,
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 17.456530767204296
+            },
+            {
+              "name": "wrist cast housing / end faces",
+              "region": "wrist",
+              "kind": "cut",
+              "fixed": false,
+              "structural": true,
+              "vertices": 768,
+              "movedOverOneMicron": 768,
+              "maxMovementMm": 17.818895403954016
+            },
+            {
+              "name": "wrist rear bearing seat / exterior",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist rear bearing seat / cavity wall",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 1.653677954355544
+            },
+            {
+              "name": "wrist rear bearing seat / end faces",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist front bearing seat / exterior",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist front bearing seat / cavity wall",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 288,
+              "movedOverOneMicron": 288,
+              "maxMovementMm": 1.653677954355544
+            },
+            {
+              "name": "wrist front bearing seat / end faces",
+              "region": "wrist",
+              "kind": "seat",
+              "fixed": false,
+              "structural": true,
+              "vertices": 576,
+              "movedOverOneMicron": 576,
+              "maxMovementMm": 2.455449955663809
+            },
+            {
+              "name": "wrist four solved radial webs",
+              "region": "wrist",
+              "kind": "rib",
+              "fixed": false,
+              "structural": true,
+              "vertices": 432,
+              "movedOverOneMicron": 432,
+              "maxMovementMm": 14.120605590535652
+            },
+            {
+              "name": "wrist fixed hollow shaft / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed hollow shaft / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed hollow shaft / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist fixed locating collar / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / exterior",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / cavity wall",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 288,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            },
+            {
+              "name": "wrist collar fastener / end faces",
+              "region": "wrist",
+              "kind": "fixed",
+              "fixed": true,
+              "structural": false,
+              "vertices": 576,
+              "movedOverOneMicron": 0,
+              "maxMovementMm": 0
+            }
+          ]
+        },
+        "byJoint": {
+          "shoulder": {
+            "exterior": {
+              "vertices": 1152,
+              "movedOverOneMicron": 1152,
+              "maxMovementMm": 50.368905442649755,
+              "maxSupportDistanceChangeMm": 25.11558505505282
+            },
+            "interior": {
+              "vertices": 2736,
+              "movedOverOneMicron": 2736,
+              "maxMovementMm": 39.63434333606105
+            },
+            "cavity": {
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 48.9764609263483,
+              "maxSupportDistanceChangeMm": 25.26046555417045
+            },
+            "designChanges": {
+              "seatWidthMm": 0,
+              "bearingSpanMm": 0,
+              "wallMm": 0.1449095914402605,
+              "firstRibThicknessMm": 3.067818794089216,
+              "secondRibThicknessMm": 1.1523768109216488,
+              "clockingRad": 0.2829995661015284
+            }
+          },
+          "elbow": {
+            "exterior": {
+              "vertices": 1152,
+              "movedOverOneMicron": 1152,
+              "maxMovementMm": 48.741618893144654,
+              "maxSupportDistanceChangeMm": 3.2748521110889754
+            },
+            "interior": {
+              "vertices": 2736,
+              "movedOverOneMicron": 2736,
+              "maxMovementMm": 46.07454349442845
+            },
+            "cavity": {
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 46.075451397951745,
+              "maxSupportDistanceChangeMm": 3.2770093095396504
+            },
+            "designChanges": {
+              "seatWidthMm": 0,
+              "bearingSpanMm": 0,
+              "wallMm": 0.0021236804582187574,
+              "firstRibThicknessMm": 0.2699877941874922,
+              "secondRibThicknessMm": 0.1857327600516081,
+              "clockingRad": 0.5938898696769549
+            }
+          },
+          "wrist": {
+            "exterior": {
+              "vertices": 1152,
+              "movedOverOneMicron": 1152,
+              "maxMovementMm": 17.818895403954016,
+              "maxSupportDistanceChangeMm": 12.585646112161875
+            },
+            "interior": {
+              "vertices": 2736,
+              "movedOverOneMicron": 2736,
+              "maxMovementMm": 14.120605590535652
+            },
+            "cavity": {
+              "vertices": 384,
+              "movedOverOneMicron": 384,
+              "maxMovementMm": 17.456530767204296,
+              "maxSupportDistanceChangeMm": 12.59033111828348
+            },
+            "designChanges": {
+              "seatWidthMm": 0,
+              "bearingSpanMm": 0,
+              "wallMm": 0.004724644748156592,
+              "firstRibThicknessMm": 2.3685543712188046,
+              "secondRibThicknessMm": 2.2888199204768656,
+              "clockingRad": 0.10026306916757288
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "live-arm",
+      "title": "Earlier axial-member sizing experiment",
+      "kind": "archived synthetic fixed-pose lattice",
+      "study": "/simulation/#lattice-study",
       "record": "/records/sage-live-arm-v1.json",
       "execution": {
         "plant": "Seeded JavaScript synthetic factory",
@@ -861,6 +5922,11 @@
       "url": "/records/sage-execution-v1.json",
       "bytes": 16677,
       "sha256": "48cf1b07d8e4930685b164a1c681b19a19e2df059a024e9da5c738b9c3fc88a9"
+    },
+    {
+      "url": "/records/sage-live-arm-housing-v1.json",
+      "bytes": 208007,
+      "sha256": "4e7cfaac19f04592d0ce54fb924e4ddca68e8fd89c4a05052de07615639111cc"
     },
     {
       "url": "/records/sage-live-arm-v1.json",

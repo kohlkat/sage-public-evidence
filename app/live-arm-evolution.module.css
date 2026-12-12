@@ -26,7 +26,7 @@
 .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 11px 15px; border-top: 1px solid #344549; font-size: 11px; color: #b9cace; }
 .legend span { display: flex; gap: 7px; align-items: center; }
 .legend i { width: 11px; height: 5px; display: inline-block; }
-.jointSwatch { background: #81a6ab; }.linkSwatch { background: #a3abad; }.forceSwatch { background: #ebc675; }
+.jointSwatch { background: #ed7d30; }.linkSwatch { background: #a3abad; }.forceSwatch { background: #ebc675; }
 .receipt { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 12px 0; color: var(--sage-muted); font: 11px/1.5 ui-monospace,monospace; }
 .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0; border-block: 1px solid var(--sage-rule); }
 .metrics div { padding: 14px 12px 14px 0; }.metrics dt { font-size: 11px; color: var(--sage-muted); }.metrics dd { margin: 6px 0 0; font: 500 clamp(17px,2vw,23px)/1.2 ui-monospace,monospace; color: var(--sage-text); }

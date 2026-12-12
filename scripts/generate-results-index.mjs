@@ -25,6 +25,7 @@ const sensor = json("data/sage-public-cell-cut-sensors-v1.json");
 const machining = json("data/sage-public-nvidia-simulation-v1.json");
 const audit = json("records/sage-live-factory-validation-v1.json");
 const armEvolution = json("records/sage-live-arm-v1.json");
+const armHousing = json("records/sage-live-arm-housing-v1.json");
 const sample = json("records/sage-live-factory-sample-v1.json");
 const fleet = sample.snapshot.fleetMorphology;
 const fusion = json("data/sage-public-fusion-worldsim-v1.json");
@@ -33,8 +34,11 @@ const runs = [
   {id:"live-factory", title:"Running six-cell factory", kind:"running synthetic simulation", study:"/?film=factory#live-factory",
     currentState:"/api/factory/state/", recordedSample:"/records/sage-live-factory-sample-v1.json",
     validation:"/records/sage-live-factory-validation-v1.json"},
-  {id:"live-arm", title:"Live whole-arm structural evolution", kind:"synthetic fixed-pose topology sizing",
-    study:"/?film=factory#live-arm", record:"/records/sage-live-arm-v1.json", execution:armEvolution.execution,
+  {id:"live-arm-housing", title:"Live whole-arm housing evolution", kind:"synthetic fixed-pose shell and interior sizing",
+    study:"/?film=factory#live-arm", record:"/records/sage-live-arm-housing-v1.json", execution:armHousing.execution,
+    model:armHousing.model, checks:armHousing.checks, loadSwap:armHousing.loadSwap, geometry:armHousing.renderedHousing},
+  {id:"live-arm", title:"Earlier axial-member sizing experiment", kind:"archived synthetic fixed-pose lattice",
+    study:"/simulation/#lattice-study", record:"/records/sage-live-arm-v1.json", execution:armEvolution.execution,
     model:armEvolution.model, checks:armEvolution.checks, loadSwap:armEvolution.loadSwap},
   {id:"unified-validation", title:"Unified plant and learning validation", kind:"matched synthetic controls on a Vast host",
     study:"/simulation/#unified-validation", record:"/records/sage-live-factory-validation-v1.json", plant:audit.execution.plant,

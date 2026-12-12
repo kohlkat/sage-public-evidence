@@ -2,6 +2,7 @@ import catalog from "../../public/records/sage-results-index-v1.json";
 import sample from "../../public/records/sage-live-factory-sample-v1.json";
 import validation from "../../public/records/sage-live-factory-validation-v1.json";
 import armEvolution from "../../public/records/sage-live-arm-v1.json";
+import armHousing from "../../public/records/sage-live-arm-housing-v1.json";
 import execution from "../../public/records/sage-execution-v1.json";
 import teaching from "../../public/data/sage-public-simulation-v1.json";
 import sensor from "../../public/data/sage-public-cell-cut-sensors-v1.json";
@@ -100,12 +101,41 @@ function ForecastResult() {
   </Section>;
 }
 
+function ArmHousingResult() {
+  const result = armHousing;
+  const delivered = result.trials.filter(t => t.kind === 'asDelivered').length;
+  const geometry = result.renderedHousing;
+  const matrix = result.loadSwap.gpuComplianceNmm;
+  return <Section id="live-arm-results" title="Live robot arm housings">
+    <p className={view.stamp}>SIMULATED · locked pose · Vast · {result.execution.audit} · {result.execution.device}</p>
+    <Facts items={[
+      ["Load histories", fmt(result.trials.length)],
+      ["Force samples", fmt(result.protocol.issuedLoads)],
+      ["Accepted sizing updates", fmt(result.protocol.acceptedSizingIterations)],
+    ]}/>
+    <p>Sampled cutting forces change the contour of the shoulder, elbow, and wrist housings and the material supporting the bearings. The live cutaway reveals the inside of the same generated shell. Joint axes, mounting centers, and tool flange stay fixed.</p>
+    <p>The rerun covered {delivered} delivered-force histories and {result.trials.length - delivered} controls. In the equal-magnitude direction test, {fmt(geometry.exterior.movedOverOneMicron)} exterior-view vertices and {fmt(geometry.section.movedOverOneMicron)} cutaway-view vertices moved by more than 1 µm.</p>
+    <details className={view.detail}><summary>Compare the direction tests</summary>
+      <Table caption="Modeled compliance in N·mm · lower is stiffer"
+        headings={["Design", "Load A", "Load B"]}
+        rows={matrix.map((row, i) => ["Sized for load " + (i === 0 ? "A" : "B"), ...row.map(value => value.toFixed(5))])}/>
+      <Table caption="Maximum changes under the matched force rotation · mm"
+        headings={["Housing", "Exterior contour", "Internal vertices"]}
+        rows={["shoulder", "elbow", "wrist"].map(name => {
+          const change = geometry.byJoint[name];
+          return [name[0].toUpperCase() + name.slice(1), change.exterior.maxSupportDistanceChangeMm.toFixed(2), change.interior.maxMovementMm.toFixed(2)];
+        })}/>
+    </details>
+    <Links items={[["Open live arm", "/?film=factory#live-arm"], ["Housing CUDA run JSON", "/records/sage-live-arm-housing-v1.json", true]]}/>
+  </Section>;
+}
+
 function ArmEvolutionResult() {
   const result = armEvolution;
   const changed = result.checks.directionRibGroups;
   const swap = result.loadSwap.gpuComplianceNmm;
-  return <Section id="live-arm-results" title="Live whole-arm evolution">
-    <p className={view.stamp}>SIMULATED · locked pose · Vast CUDA rerun · {result.execution.device}</p>
+  return <Section id="lattice-study" title="Earlier lattice experiment">
+    <p className={view.stamp}>SIMULATED · archived axial-member model · Vast CUDA · {result.execution.device}</p>
     <Facts items={[
       ["Structural nodes", fmt(result.model.nodes)],
       ["Sized members", fmt(result.model.members)],
@@ -119,7 +149,7 @@ function ArmEvolutionResult() {
         rows={swap.map((row, i) => ["Sized for load " + (i === 0 ? "A" : "B"), ...row.map(value => value.toFixed(5))])}/>
       <p>The browser CPU solver and independent CUDA implementation used the same synthetic load sequence. Their maximum cross-section difference was {result.checks.maxAreaDifferenceCpuGpuMm2.toExponential(2)} mm².</p>
     </details>
-    <Links items={[["Open live arm", "/?film=factory#live-arm"], ["Vast run JSON", "/records/sage-live-arm-v1.json", true]]}/>
+    <Links items={[["Lattice CUDA run JSON", "/records/sage-live-arm-v1.json", true]]}/>
   </Section>;
 }
 
@@ -170,7 +200,7 @@ export default function SimulationPage() {
     "@type":"DataDownload",encodingFormat:url.endsWith(".csv") ? "text/csv" : "application/json",contentUrl:new URL(url,siteUrl).href,
   }));
   return <RegisterPage title={title} lead={lead} path="/simulation/" schema="Dataset" extra={{distribution:distributions}}>
-    <JumpLinks/><FactoryResult/><ArmEvolutionResult/><ValidationResult/><ForecastResult/><MechanicsResult/><SensorResult/><CampaignResult/>
+    <JumpLinks/><FactoryResult/><ArmHousingResult/><ValidationResult/><ForecastResult/><MechanicsResult/><ArmEvolutionResult/><SensorResult/><CampaignResult/>
     <Section id="compute-record" headingId="compute-title" title="Compute and downloads">
       <p>The results index lists fixed artifacts with byte sizes and SHA-256 hashes. The current-state endpoint advances with the running simulation.</p>
       <Links items={[["Results index JSON",indexUrl,true],["Execution register JSON","/records/sage-execution-v1.json",true],["All downloads","/evidence/#downloads"]]}/>
