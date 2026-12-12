@@ -4,6 +4,7 @@ import teachingTrace from "../public/data/sage-public-simulation-v1.json";
 import { SageMark } from "./site-chrome";
 import { ReplayStage } from "./replay-stage";
 import { PlanComparison } from "./plan-comparison";
+import { FleetTransfer } from "./fleet-transfer";
 import styles from "./exhibit.module.css";
 
 const structuredData = {
@@ -120,6 +121,7 @@ export default function Home() {
             <span aria-hidden="true">→</span>
             <div><strong>SAGE sensor fusion</strong><span>Cross-cell comparison</span></div>
           </div>
+          <FleetTransfer />
         </section>
       </ReplayStage>
       <PlanComparison study={{

@@ -29,6 +29,7 @@ const requiredFiles = [
   "data/sage-public-nvidia-simulation-v1.json",
   "data/sage-public-nvidia-surface-integrity-v1.json",
   "data/sage-public-fusion-worldsim-v1.json",
+  "data/sage-public-fleet-transfer-v1.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -775,6 +776,25 @@ const fusionResultsText = fs.readFileSync(
   "utf8",
 );
 const simulationDocument = JSON.parse(simulationJsonText);
+const fleetTransfer = JSON.parse(read("data/sage-public-fleet-transfer-v1.json"));
+assert(
+  fleetTransfer.schema === "sage-public-fleet-transfer/v1" &&
+    fleetTransfer.evidenceClass === "SIMULATED" && fleetTransfer.physicalAuthority === "non-actuating" &&
+    fleetTransfer.source.observationSha256 === simulationDocument.observation_sha256 &&
+    fleetTransfer.generatorSha256 === sha256(fs.readFileSync("scripts/generate-fleet-transfer.mjs")) &&
+    fleetTransfer.profiles.length === 3 && fleetTransfer.profiles.every((profile) =>
+      profile.cells.length === fleetTransfer.cellCount && profile.cells.every((run, cellIndex) =>
+        run.localRuns.length === run.fleetRuns.length &&
+        run.trainSamplesPerFit === run.localRuns.length * run.rows.length &&
+        run.localRuns.every((id) => id.startsWith(`${run.cell}:`) && id !== run.test) &&
+        new Set(run.fleetRuns.map((id) => id.split(":")[0])).size === fleetTransfer.cellCount - 1 &&
+        run.fleetRuns.every((id) => !id.startsWith(`${run.cell}:`) && id !== run.test) &&
+        run.rows.every(({ tick, truth, vibrationSource, loadSource }, i) =>
+          tick >= vibrationSource && tick >= loadSource && truth === fleetTransfer.profiles[0].cells[cellIndex].rows[i].truth) &&
+        Object.values(run.rmse).every(Number.isFinite))) && home.includes('id="fleet-transfer"') &&
+    home.includes('/data/sage-public-fleet-transfer-v1.json'),
+  "The fleet replay must hold out the target, preserve paired truth across transport profiles, and expose its synthetic receipt.",
+);
 const nvidiaResultsDocument = JSON.parse(nvidiaResultsText);
 const surfaceResultsDocument = JSON.parse(surfaceResultsText);
 const fusionResultsDocument = JSON.parse(fusionResultsText);
