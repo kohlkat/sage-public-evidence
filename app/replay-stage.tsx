@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { FactoryFusion } from "./factory-fusion";
 import { FactoryReplayContext, PartReadout } from "./factory-replay";
 import styles from "./exhibit.module.css";
 
@@ -66,7 +67,7 @@ const warehouse: Film = {
   captions: "/media/sage-warehouse-part-cycle-captions-v2.vtt",
   record: "/media/sage-warehouse-part-cycle-manifest-v2.json",
   chapters: [[0, "Machining"], [11, "Tool exchange"], [14, "Inspection"], [16, "Pickup"], [19, "Conveyor"]],
-  evidence: ["#cut-cycle", "Open the same cutting data"],
+  evidence: ["#factory-fusion", "Trace the fleet signals"],
 };
 const arm: Film = {
   id: "arm", title: "Fixed-pose topology search", renderer: "RTX capture",
@@ -203,7 +204,7 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
             <button type="button" onClick={toggleCaptions} aria-pressed={captions}>Captions</button>
           </div>
         </div>
-        {film === warehouse && <PartReadout frame={factoryFrame} />}
+        {film === warehouse && <><FactoryFusion video={videoRef} frame={factoryFrame} /><PartReadout frame={factoryFrame} /></>}
       </div>
       <section className={styles.filmstrip} id="films" aria-labelledby="films-heading">
         <div className={styles.sectionHeading}>

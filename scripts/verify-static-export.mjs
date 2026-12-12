@@ -35,6 +35,7 @@ const requiredFiles = [
   "data/sage-public-fleet-online-v1.json",
   "data/sage-public-cut-cycle-learning-v1.json",
   "data/sage-public-factory-part-cycle-v2.json",
+  "data/sage-public-factory-fusion-v1.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -1184,6 +1185,80 @@ const cycle = cutCycle.representative;
 const partRunPath = "data/sage-public-factory-part-cycle-v2.json";
 const partRunText = read(partRunPath);
 const partRun = JSON.parse(partRunText);
+const fusion = JSON.parse(read("data/sage-public-factory-fusion-v1.json"));
+verifyFactoryFusion(fusion, partRun, sha256(partRunText));
+
+function verifyFactoryFusion(trace, part, partHash) {
+  assert(trace.schema === "sage-public-factory-fusion/v1" && trace.evidenceClass === "SIMULATED" &&
+    trace.physicalAuthority === "non-actuating" && trace.observedSampleCount === 0 &&
+    trace.source.partCycleSha256 === partHash && trace.source.referenceFramesSha256 === part.hashes.framesSha256 &&
+    trace.source.capture === "sage-warehouse-part-cycle-v2.mp4" && trace.fps === part.fps &&
+    trace.frameCount === part.frameCount && trace.cells.map(({ id }) => id).join() === "1,2,3,4,5,6",
+  "The six-cell synthetic trace must match the reviewed ABB film clock and exact reference bytes.");
+
+  const key = (cell, frame) => `${cell}/${frame}`;
+  const samples = new Map(trace.samples.map((row) => [key(row.cell, row.frame), row]));
+  const reference = trace.source.referenceCell;
+  const methods = ["frozen", "local", "fixedPeer", "adaptive"];
+  assert(samples.size === trace.samples.length && trace.cells.every((cell) =>
+    part.frames.every((row, frame) => {
+      const expected = cell.id === reference ? row.sourceTick !== null :
+        (frame / trace.fps + cell.offsetSeconds) % trace.source.sideCycleSeconds < trace.source.sideCutSeconds;
+      return samples.has(key(cell.id, frame)) === expected;
+    })) && trace.samples.every((row) =>
+    row.frame >= 0 && row.frame < trace.frameCount && trace.cells.some(({ id }) => id === row.cell) &&
+    methods.every((method) => Number.isFinite(row[method])) && row.peerWeight >= 0 && row.peerWeight <= 1 &&
+    row.donorCount >= 0 && row.donorCount < trace.cells.length &&
+    (row.donorCount !== 0 || row.adaptive === row.local && row.fixedPeer === row.local) &&
+    (row.cell !== reference || JSON.stringify(row.forceN) === JSON.stringify(part.frames[row.frame].forceN))),
+  "All learning targets must belong to authored cuts. Cell 02's force vectors must stay exact.");
+
+  const referenceEvents = trace.packets.filter(({ cell }) => cell === reference);
+  assert(referenceEvents.length === part.packetEvents.length && referenceEvents.every((packet, index) => {
+    const recorded = part.packetEvents[index];
+    return packet.sourceFrame === recorded.sourceFrame && packet.edgeFrame === recorded.arrivalFrame &&
+      packet.value === recorded.value && packet.referenceStatus === recorded.status;
+  }), "Cell 02's sensor packet source, timing, value and status must stay exact.");
+
+  function verifyScore(rows, events, outcome) {
+    const seen = new Set();
+    const accepted = new Set();
+    const loss = Object.fromEntries(methods.map((method) => [method, 0]));
+    let matched = 0;
+    let duplicates = 0;
+    let invalid = 0;
+    for (const event of events) {
+      const id = key(event.cell, event.sourceFrame);
+      const row = samples.get(id);
+      const status = accepted.has(id) || (event.value === null && seen.has(id)) ? "duplicate" :
+        event.value === null ? "invalid" : "matched";
+      assert(row && event.sourceFrame < event.edgeFrame && event.status === status &&
+        (status === "matched" ? event.fusionFrame > event.edgeFrame && Number.isFinite(event.value) : event.fusionFrame === null),
+      "Edge receipts must preserve issue-before-delivery and filter repeated or invalid packets.");
+      seen.add(id);
+      if (status === "duplicate") duplicates++;
+      if (status === "invalid") invalid++;
+      if (status === "matched") {
+        accepted.add(id);
+        matched++;
+        for (const method of methods) loss[method] += (row[method] - event.value) ** 2;
+      }
+    }
+    assert(outcome.issued === rows.length && outcome.matched === matched && outcome.invalid === invalid &&
+      outcome.duplicates === duplicates && outcome.dropped === rows.length - seen.size &&
+      methods.every((method) => Math.abs(outcome.rmse[method] - Math.sqrt(loss[method] / matched)) < 0.000002),
+    "Every forecast error must use the same matched edge readings.");
+  }
+
+  verifyScore(trace.samples, trace.packets, trace.score);
+  for (const { id } of trace.cells) {
+    verifyScore(trace.samples.filter(({ cell }) => cell === id), trace.packets.filter(({ cell }) => cell === id), trace.byCell[id]);
+  }
+  assert(trace.independentDisturbance.issued === trace.score.issued && trace.independentDisturbance.matched === trace.score.matched &&
+    methods.every((method) => Number.isFinite(trace.independentDisturbance.rmse[method])),
+  "The independent disturbance comparison must have identical target coverage.");
+}
+
 const partCapture = JSON.parse(read("media/sage-warehouse-part-cycle-manifest-v2.json"));
 assert(
   partRun.schema === "sage-public-factory-part-cycle/v2" && partRun.evidenceClass === "SIMULATED" &&
