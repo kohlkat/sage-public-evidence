@@ -598,6 +598,36 @@
   border-top: 1px solid var(--line);
 }
 
+.computeDownload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  width: fit-content;
+  color: var(--cyan-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.computeDownload svg { width: 1em; height: 1em; }
+.computeSection .sectionHeading { margin-bottom: 1.6rem; }
+.methodSection.computeSection { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.computeLedger { margin: 0; }
+.computeLedger > div {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) 2fr;
+  gap: 2rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+}
+.computeLedger dt { font-weight: 650; }
+.computeLedger dt a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+.computeLedger dt a span { color: var(--cyan-dark); }
+.computeLedger small { display: block; margin-top: 0.25rem; color: var(--slate); font-weight: 400; }
+.computeLedger dd { max-width: 65ch; margin: 0; line-height: 1.55; }
+@media (max-width: 650px) {
+  .computeLedger > div { grid-template-columns: 1fr; gap: 0.45rem; }
+}
+
 .methodGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

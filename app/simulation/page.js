@@ -1,4 +1,5 @@
 import simulationRun from "../../public/data/sage-public-simulation-v1.json";
+import execution from "../../public/records/sage-execution-v1.json";
 import { evidenceTermsById } from "../../lib/public-evidence";
 import {
   publicFusionDescription,
@@ -265,6 +266,29 @@ export default function SimulationPage() {
             Download the fusion twin aggregate JSON
           </a>
         </div>
+      </section>
+
+      <section className={`${styles.methodSection} ${styles.computeSection}`} id="compute-record" aria-labelledby="compute-title">
+        <div className={styles.sectionHeading}>
+          <div>
+            <div className="section-kicker">Execution record · SIMULATED</div>
+            <h2 id="compute-title">Where each study ran</h2>
+          </div>
+          <a className={styles.computeDownload} href="/records/sage-execution-v1.json" download>
+            Download run record and file hashes <ArrowIcon />
+          </a>
+        </div>
+        <dl className={styles.computeLedger}>
+          {execution.groups.map((group) => (
+            <div key={group.name}>
+              <dt>
+                {group.open ? <a href={group.open}>{group.name} <span aria-hidden="true">↗</span></a> : group.name}
+                <small>{group.backend}</small>
+              </dt>
+              <dd>{group.scope}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <MorphologyStudy />

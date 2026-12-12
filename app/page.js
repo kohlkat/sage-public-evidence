@@ -159,6 +159,7 @@ export default function Home() {
               <a href="/data/sage-public-cell-cut-sensors-v1.json" download>Six-cell sensor recording <span>JSON ↓</span></a>
               <a href="/data/sage-public-simulation-v1.csv" download>Simulation trace <span>CSV ↓</span></a>
               <a href="/data/sage-public-record-checksums-v1.txt" download>Data checksums <span>TXT ↓</span></a>
+              <a href="/simulation/#compute-record">Where each study ran <span>Open ↗</span></a>
             </div>
           </section>
         }

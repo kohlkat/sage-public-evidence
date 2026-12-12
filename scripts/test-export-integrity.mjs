@@ -2,6 +2,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { recordCutReceipt } from "./cut-receipt-status.mjs";
+
+const seen = new Set();
+const accepted = new Set();
+const invalid = { sourceTick: 7, valid: false, value: null };
+const corrected = { sourceTick: 7, valid: true, value: 0 };
+assert.deepEqual(
+  [invalid, invalid, corrected, corrected].map(event => recordCutReceipt(seen, accepted, event, true)),
+  ["invalid", "duplicate", "matched", "duplicate"],
+);
 
 const sourceDirectory = path.resolve("public", "data");
 const exportDirectory = path.resolve("out", "data");

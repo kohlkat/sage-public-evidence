@@ -1,0 +1,387 @@
+{
+  "schema": "sage-public-execution/v1",
+  "evidenceClass": "SIMULATED",
+  "asOf": "2026-12-12",
+  "comparedRelease": "1ad7ebe28c8414ed611b2120012aaeda6140b502",
+  "groups": [
+    {
+      "name": "Factory and arm films",
+      "backend": "Vast · RTX 5090 · OptiX",
+      "scope": "The warehouse film follows six ABB IRB 7600 cells handling stock through 576 rendered frames. Three earlier films have separate Vast captures.",
+      "stage": "prior-render",
+      "releaseFiles": [
+        {
+          "path": "/media/sage-warehouse-fleet-v1.mp4",
+          "sha256": "5427e393d832ce297b32bba6e06ff680d8579cf4a26cd630ac960dcd5fa1787d"
+        },
+        {
+          "path": "/media/sage-warehouse-fusion-v3.mp4",
+          "sha256": "b60d84705c73c4c5122037346939c33ed6dc96dba0ea4e076e1a726b54abaa8a"
+        },
+        {
+          "path": "/media/sage-warehouse-part-cycle-v2.mp4",
+          "sha256": "d26ec4284c4380e5979f5f473e8be3a57d040f4f55688a2d734ef51aea495bdf"
+        },
+        {
+          "path": "/media/sage-whole-arm-gpu-replay-v1.mp4",
+          "sha256": "fd989dfdee8793bdcc4f69b353e65ec97d4a7dc87527c0d84f74c3587428ebfd"
+        }
+      ],
+      "open": "/?film=factory#simulation"
+    },
+    {
+      "name": "Fixed-pose arm search",
+      "backend": "Vast · RTX 5090 · CUDA and OptiX",
+      "scope": "Three grids tested the same 135 later simulated loads. The 32 aligned exterior and cutaway images include an identical pair of starting sections at 16 mm.",
+      "stage": "prior-numerical-run",
+      "releaseFiles": [
+        {
+          "path": "/data/sage-public-arm-grid-refinement-v1.json",
+          "sha256": "451ec83b144a4b3ca67589fb7175f75f5d3f578cd81da0de68c2c1764d569a2c"
+        },
+        {
+          "path": "/data/sage-public-cell-load-path-12mm-v1.json",
+          "sha256": "f921bf8b3ba95067adfd927ec626388565b093e3402d03ac17aa200642fadfe7"
+        },
+        {
+          "path": "/data/sage-public-cell-load-path-v1.json",
+          "sha256": "49c04053ada20998eeae37685efb4a1232063c67ce417dff687667975a52e6b5"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-00-section-v1.webp",
+          "sha256": "792f160a65de309dcb5237c699aff816103883f1a87928e11596c6d35356a6f9"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-00-solid-v1.webp",
+          "sha256": "7b8af553eec0fcc3fe88557d81f08f6cece43afdceeb251448b9280daa974280"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-02-section-v1.webp",
+          "sha256": "a487e3c7ae3ef76cc270f4be8398423e7d1c16319a0bdc07f139b72ec12e260d"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-02-solid-v1.webp",
+          "sha256": "923ada6afdd89afc8758fa17e176a1245926693d866abbadc8b3d17d3fa40ddc"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-07-section-v1.webp",
+          "sha256": "6ec565c3070684d61bd1316de43e044ae9059e0d399b27564a89e101ba58a0c4"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-07-solid-v1.webp",
+          "sha256": "5bae349b604fd0cf68b0d9e87fc272332abc8f720d5e711d4563a6c03f165b30"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-14-section-v1.webp",
+          "sha256": "1178a54991a4ec45943fc2b901442e9f4b60077a4a06462a274f8a6c36513614"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-alternate-14-solid-v1.webp",
+          "sha256": "8e3c3a505801df1108afd845c615ed33990153eab348878f7a8e760ecf16c445"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-00-section-v1.webp",
+          "sha256": "e1a7d2d9b5978bd8a430c404d8a6cb166074a28d98872d740ec2fb8a5f128d21"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-00-solid-v1.webp",
+          "sha256": "26688b8192020667559f114839f2d2be7f7b8b25938a8bc3440e839213109db9"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-02-section-v1.webp",
+          "sha256": "4524ed3c00932e26bf6a2068268eb296e3ae5bcd5761b854720c9dd93c5ea74f"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-02-solid-v1.webp",
+          "sha256": "10ddb8d56d25922797b68a39dcbc2ad6a4f48f8fcaff603e461ec781b4c536d5"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-07-section-v1.webp",
+          "sha256": "9f6601c0af8f420dac291025aa0cd5b82d9de27ebc7685de8c150faefe283a52"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-07-solid-v1.webp",
+          "sha256": "9e5927d63bdd8af1bc672dc232332b036b0045ce7dd676afab78a71bdd40f6b7"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-14-section-v1.webp",
+          "sha256": "37fedc11b5312c77ec0f5ca934238c2d1ff15746735fd175adae76c28d8527a0"
+        },
+        {
+          "path": "/media/sage-cell-load-12mm-baseline-14-solid-v1.webp",
+          "sha256": "3a7c43e398618a760c95efaa58ca7f8a9a0bd67b85a8553db2dd88c2493bcf63"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-00-section-v1.webp",
+          "sha256": "3e8a465c895c56719f378c1ef498c4c3ed1b701bf5b44dc376b6ea437cf34d32"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-00-solid-v1.webp",
+          "sha256": "def9d5fcc5f466f8cf8a704eae3f7dc55b12956986ca638883c54e2047958b75"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-02-section-v1.webp",
+          "sha256": "3adf7b0d17bc774aa0125777af46fc4972c4c9a24401b1424e082ff79fd47ba8"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-02-solid-v1.webp",
+          "sha256": "91caf9c9d1bbd1e21df8bb3d880f038996d7c82a5be7a6e95971ad2636320dfd"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-07-section-v1.webp",
+          "sha256": "8c0458867bd2200848dc8f687b8b405baac232fdff30068e685600c6c17f9e73"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-07-solid-v1.webp",
+          "sha256": "aeaf3fb6cce304bd07192986223bf6154d2e94f0f72eb687fde2ec1e74bc3f07"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-14-section-v1.webp",
+          "sha256": "91ad7ebfd59f0d81ddb2c05d65a49734869ba0833272202562bead3ef2d547e1"
+        },
+        {
+          "path": "/media/sage-cell-load-alternate-14-solid-v1.webp",
+          "sha256": "e6e76154a01eafb37c3977372b6107ea45d73c20788f11ce2b0cabda5978f669"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-00-section-v1.webp",
+          "sha256": "3e8a465c895c56719f378c1ef498c4c3ed1b701bf5b44dc376b6ea437cf34d32"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-00-solid-v1.webp",
+          "sha256": "025161b99f506e42eac05999785da5c96108d72a9d88bd1403152360cbc61390"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-02-section-v1.webp",
+          "sha256": "d1591d4a6449da1510b75b585cf117e9ff64f39f2c668b7458267d8f66c71150"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-02-solid-v1.webp",
+          "sha256": "c66125c81e96683eb2908d02b730b77e71a45ee9d6a445fae4fe8e231b2f77c2"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-07-section-v1.webp",
+          "sha256": "0c56b0f7bdd48a5225fa87d129cb0e8233ae4910eeeeabeab9bcc743022ea61a"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-07-solid-v1.webp",
+          "sha256": "dab9102c48222a9f64193463e29bf6c8f35e8f9b8ca57d7c9ae07410ef2ed1c0"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-14-section-v1.webp",
+          "sha256": "01a54e57751a9c413887ae50f634671964cb2118e8647ae7cdb8befd64e1e3cf"
+        },
+        {
+          "path": "/media/sage-cell-load-baseline-14-solid-v1.webp",
+          "sha256": "c73bb567878c329a3d72db4d65a6356a2ab8ac8283bedc27bdf1468eaf2610ca"
+        }
+      ],
+      "open": "/?film=factory&frame=223#cell-load-study"
+    },
+    {
+      "name": "Cutting and sensing",
+      "backend": "Vast host · CPU",
+      "scope": "The cut-cycle, part-cycle and six-cell sensor generators reproduced the released JSON byte for byte.",
+      "stage": "prior-replay",
+      "releaseFiles": [
+        {
+          "path": "/data/sage-public-cell-cut-sensors-v1.json",
+          "sha256": "e14791bdbd3ca3d6ecdd8374b53d7c0b08f064d005d094ad27a34a675880bf85",
+          "rerunSha256": "e14791bdbd3ca3d6ecdd8374b53d7c0b08f064d005d094ad27a34a675880bf85"
+        },
+        {
+          "path": "/data/sage-public-cut-cycle-learning-v1.json",
+          "sha256": "53f1082d142661d50c7cb0694874e4022bb219c83745cc70186c8a88965599e8",
+          "rerunSha256": "53f1082d142661d50c7cb0694874e4022bb219c83745cc70186c8a88965599e8"
+        },
+        {
+          "path": "/data/sage-public-factory-part-cycle-v2.json",
+          "sha256": "dda374307f5689e023b74f8fb19bc528abdd23ca542876601f5c8d19d0d9f8cb",
+          "rerunSha256": "dda374307f5689e023b74f8fb19bc528abdd23ca542876601f5c8d19d0d9f8cb"
+        }
+      ],
+      "open": "/?film=factory&frame=223#cell-signal-field"
+    },
+    {
+      "name": "Fleet and joint replay",
+      "backend": "Vast host · CPU",
+      "scope": "The public generators rebuilt the teaching trace, fleet transfer, online adapter and arm joint search. All six release files matched byte for byte.",
+      "stage": "byte-exact-rerun",
+      "releaseFiles": [
+        {
+          "path": "/data/SHA256SUMS.txt",
+          "sha256": "a8ce55da3fe574a392d76ddf6a9ab465bb9b633555730efa030dc139288f8a43",
+          "rerunSha256": "a8ce55da3fe574a392d76ddf6a9ab465bb9b633555730efa030dc139288f8a43"
+        },
+        {
+          "path": "/data/sage-public-arm-joint-search-v1.json",
+          "sha256": "32f813bc5b07d4215a61f00e3271774133ffb892a94d225ad2c79cac7ef786c6",
+          "rerunSha256": "32f813bc5b07d4215a61f00e3271774133ffb892a94d225ad2c79cac7ef786c6"
+        },
+        {
+          "path": "/data/sage-public-fleet-online-v1.json",
+          "sha256": "0a9d0900409fd9ec49957b6a0abb873ec5b0e091cc4d3b1f00d98a3fda0ec8e2",
+          "rerunSha256": "0a9d0900409fd9ec49957b6a0abb873ec5b0e091cc4d3b1f00d98a3fda0ec8e2"
+        },
+        {
+          "path": "/data/sage-public-fleet-transfer-v1.json",
+          "sha256": "9e3f62b9aef9e9e80f72ce5045634ec2799d0b7cc221699fe4da8e1397cc8593",
+          "rerunSha256": "9e3f62b9aef9e9e80f72ce5045634ec2799d0b7cc221699fe4da8e1397cc8593"
+        },
+        {
+          "path": "/data/sage-public-simulation-v1.csv",
+          "sha256": "8f78ce451a490709007a8aa1ea1809ee6f3857e31ff7e485e61a9897e0ffc860",
+          "rerunSha256": "8f78ce451a490709007a8aa1ea1809ee6f3857e31ff7e485e61a9897e0ffc860"
+        },
+        {
+          "path": "/data/sage-public-simulation-v1.json",
+          "sha256": "89157e7f2d004c183bedc250e8b003b0f552506dbcb8c6cc4fdd3418bfadaaa2",
+          "rerunSha256": "89157e7f2d004c183bedc250e8b003b0f552506dbcb8c6cc4fdd3418bfadaaa2"
+        }
+      ],
+      "open": "/#adaptation"
+    },
+    {
+      "name": "Factory forecasts",
+      "backend": "Vast · RTX 3090 · CUDA",
+      "scope": "The GPU used frozen forecasts, packet arrival times and observations from the original plant run. It reconstructed 630 withheld forecasts. All 893 packet decisions matched.",
+      "stage": "independent-reconstruction",
+      "releaseFiles": [
+        {
+          "path": "/data/sage-public-factory-fusion-v1.json",
+          "sha256": "af19475933416b9356c70e52e2fc00386abdae22b91030a2c462b639969419d1"
+        },
+        {
+          "path": "/data/sage-public-fleet-online-v1.json",
+          "sha256": "0a9d0900409fd9ec49957b6a0abb873ec5b0e091cc4d3b1f00d98a3fda0ec8e2"
+        }
+      ],
+      "open": "/?film=factory&frame=223#cell-signal-field",
+      "fusion": {
+        "trainingThroughFrame": 191,
+        "testFrameRange": [
+          192,
+          575
+        ],
+        "totalIssued": 914,
+        "prefixForecasts": 284,
+        "blindForecasts": 630,
+        "receiptRows": 893,
+        "receiptClassificationOrForwardingMismatches": 0,
+        "heldout": {
+          "local": {
+            "maxAbsoluteError": 1.0875246986286058e-06,
+            "p95AbsoluteError": 7.76110651745654e-07,
+            "rmse": 3.8845220169161204e-07
+          },
+          "fixedPeer": {
+            "maxAbsoluteError": 1.1742431281769328e-06,
+            "p95AbsoluteError": 7.627824049616372e-07,
+            "rmse": 4.045284495090561e-07
+          },
+          "adaptive": {
+            "maxAbsoluteError": 1.089988729829905e-06,
+            "p95AbsoluteError": 7.745215136467642e-07,
+            "rmse": 3.9571724359615333e-07
+          },
+          "peerSignal": {
+            "maxAbsoluteError": 6.694003155504735e-07,
+            "p95AbsoluteError": 5.111212246760449e-07,
+            "rmse": 2.868354940885504e-07
+          },
+          "peerWeight": {
+            "maxAbsoluteError": 1.8950154207164616e-05,
+            "p95AbsoluteError": 1.2905892124381868e-05,
+            "rmse": 4.243361158472716e-06
+          },
+          "donorCount": {
+            "maxAbsoluteError": 0,
+            "p95AbsoluteError": 0,
+            "rmse": 0.0
+          }
+        }
+      },
+      "online": {
+        "runs": 18,
+        "ticks": 1224,
+        "updates": 725,
+        "maxAbs": {
+          "weight": 4.440892098500626e-16,
+          "online": 2.220446049250313e-16
+        },
+        "mismatchedStatusOrUpdateCount": 0
+      },
+      "method": "The GPU received frozen forecasts and packet inputs for all frames. The calibration subset included 284 local, fixed-peer and adaptive forecast targets through frame 191. Those three target fields for the remaining 630 forecasts stayed with the verifier. Original plant generation and the independent-disturbance scenario remain outside this rerun. The GPU also replayed 18 online-adapter runs in float64."
+    },
+    {
+      "name": "Arm load transfer",
+      "backend": "Vast host · CPU · SciPy SuperLU",
+      "scope": "Both 4,004-element designs reproduced the released mesh vertices and faces. The maximum density difference was 4 × 10⁻¹¹. The full JSON hashes differ.",
+      "stage": "numerical-rerun",
+      "releaseFiles": [
+        {
+          "path": "/data/sage-public-arm-load-transfer-v1.json",
+          "sha256": "3d3aec98d47a21bac0d70034a6a25f22d36dea49f98d237a3d84fdbe70b18e41"
+        }
+      ],
+      "open": "/simulation/#arm-load-transfer",
+      "comparison": {
+        "actualSha256": "3c270f9ff0d8e26932694acc3bbe6334c4d5f485f58e4c6891e37ee8ab98b230",
+        "publishedSha256": "3d3aec98d47a21bac0d70034a6a25f22d36dea49f98d237a3d84fdbe70b18e41",
+        "actualScipy": "1.17.1",
+        "publishedScipy": "1.18.1",
+        "numericLeavesCompared": 100681,
+        "sourceHashesExact": true,
+        "designs": [
+          {
+            "design": "slot-only",
+            "maxAbsDensityDifference": 2.3136853544158953e-11,
+            "allOperationNumericsMaxAbsNormalizedDifference": 4.3712427369184385e-13,
+            "verticesExact": true,
+            "facesExact": true,
+            "densityCount": 4004,
+            "operationCount": 3
+          },
+          {
+            "design": "all-operations",
+            "maxAbsDensityDifference": 3.991407204750885e-11,
+            "allOperationNumericsMaxAbsNormalizedDifference": 1.6194197090207402e-12,
+            "verticesExact": true,
+            "facesExact": true,
+            "densityCount": 4004,
+            "operationCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Original teaching films",
+      "backend": "Archive · WebGL and Isaac Sim",
+      "scope": "Distributed v1 and v2 use WebGL. The v4 capture identifies a Vast RTX 4090. The v5 and distributed v3 manifests identify an RTX 5090 and leave the host unspecified.",
+      "stage": "archive",
+      "releaseFiles": [
+        {
+          "path": "/media/sage-distributed-learning-v1.mp4",
+          "sha256": "053545c0aed23c7975ae303822aa21b8b9d35872fc93c360bf04dd73552235c1"
+        },
+        {
+          "path": "/media/sage-distributed-learning-v2.mp4",
+          "sha256": "a7c9170e45b3688bfdc0da31b094a0a1cf3b9e18ad067d690cbc3f6fa5cd0cf4"
+        },
+        {
+          "path": "/media/sage-distributed-learning-v3.mp4",
+          "sha256": "d47e04587dd4252dc20ced3f78a2431d12b164624e4bcbdff9af07e8e33e8ca0"
+        },
+        {
+          "path": "/media/sage-simulation-replay-v4.mp4",
+          "sha256": "603d63ba31a67646bfa9c7339435ce4fdccae65da30f03f8b0590e4e2c683839"
+        },
+        {
+          "path": "/media/sage-simulation-replay-v5.mp4",
+          "sha256": "ad17b9a8e649cdc82fb2db0f6cb1491b37a32d0aa4e9ee8efa89b24f134f9918"
+        }
+      ],
+      "open": "/#simulation"
+    }
+  ]
+}

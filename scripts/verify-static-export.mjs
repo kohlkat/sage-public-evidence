@@ -6,6 +6,7 @@ import { clusterSamples, warmup } from "../lib/sensor-clusters.mjs";
 import { replayDecision } from "../lib/decision-replay.mjs";
 import { replayFleetOnline } from "../lib/fleet-online.mjs";
 import { verifyCellLoadPath } from "./verify-cell-load-path.mjs";
+import { recordCutReceipt } from "./cut-receipt-status.mjs";
 
 const outputDirectory = path.resolve("out");
 const configuredOrigin =
@@ -42,6 +43,7 @@ const requiredFiles = [
   "data/sage-public-cell-load-path-12mm-v1.json",
   "data/sage-public-arm-grid-refinement-v1.json",
   "data/sage-public-record-checksums-v1.txt",
+  "records/sage-execution-v1.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -1163,6 +1165,33 @@ assert(
   "Public simulation embedded hashes are stale.",
 );
 
+const executionPath = "records/sage-execution-v1.json";
+const executionText = read(executionPath);
+assert(executionText === fs.readFileSync(path.resolve("public", executionPath), "utf8"), "Execution record differs from the reviewed source");
+const execution = JSON.parse(executionText);
+// This version binds all cohort memberships, source digests and comparison results to the reviewed release.
+assert(sha256(executionText) === "48cf1b07d8e4930685b164a1c681b19a19e2df059a024e9da5c738b9c3fc88a9", "Execution record no longer matches the pinned comparison");
+assert(execution.schema === "sage-public-execution/v1" && execution.evidenceClass === "SIMULATED", "Invalid execution record");
+const executionAssets = new Set();
+for (const group of execution.groups) {
+  assert(group.name && group.backend && group.scope && group.releaseFiles.length, "Missing execution evidence");
+  for (const output of group.releaseFiles) {
+    assert(/^\/(?:data|media)\/[a-zA-Z0-9-]+\.(?:json|csv|mp4|webp|txt)$/.test(output.path), "Invalid execution asset path");
+    const bytes = fs.readFileSync(path.join(outputDirectory, output.path.slice(1)));
+    assert(sha256(bytes) === output.sha256, `Execution asset digest differs: ${output.path}`);
+    if (["byte-exact-rerun", "prior-replay"].includes(group.stage)) {
+      assert(output.rerunSha256 === output.sha256, "Rerun digest differs from release");
+    }
+    executionAssets.add(output.path);
+  }
+}
+for (const file of fs.readdirSync(path.join(outputDirectory, "media"))) {
+  if (file.endsWith(".mp4") || /^sage-cell-load-.*\.webp$/.test(file)) {
+    assert(executionAssets.has(`/media/${file}`), `Execution record omits ${file}`);
+  }
+}
+assert(read("simulation/index.html").includes('id="compute-record"') && read("index.html").includes('/simulation/#compute-record'), "Execution record missing from navigation");
+
 const recordFiles = fs.readdirSync(sourceDataDirectory).filter(name => /\.(csv|json)$/.test(name)).sort();
 const recordHashes = recordFiles.map(name => sha256(fs.readFileSync(path.join(sourceDataDirectory, name))) + "  " + name);
 assert(read("data/sage-public-record-checksums-v1.txt") === recordHashes.join("\n") + "\n", "Download manifest must cover every published JSON and CSV record.");
@@ -1387,6 +1416,7 @@ assert(
   "The simulated cut cycle must reference the same reviewed force trace and six source cases as the arm study.",
 );
 const cycleSeen = new Set();
+const cycleAccepted = new Set();
 const cycleLosses = Object.fromEntries(cycleForecasts.map((key) => [key, 0]));
 const cycleCounts = { matched: 0, duplicate: 0, invalid: 0, noForecast: 0, dropped: 0 };
 function verifyCycleDelivery(event, tick) {
@@ -1394,10 +1424,8 @@ function verifyCycleDelivery(event, tick) {
   assert(target && event.arrivalTick === tick && target.tick <= tick &&
     event.operation === target.operation && event.sample === target.sample,
   "Cycle delivery must retain its source identity and actual arrival tick.");
-  const status = cycleSeen.has(target.tick) ? "duplicate" : !event.valid ? "invalid" :
-    target.forecasts.phase === null ? "noForecast" : "matched";
+  const status = recordCutReceipt(cycleSeen, cycleAccepted, event, target.forecasts.phase !== null);
   assert(event.status === status, "Cycle feedback status must follow source identity, quality, and prior forecast availability.");
-  cycleSeen.add(target.tick);
   cycleCounts[status]++;
   if (status !== "matched") return;
   assert(Number.isFinite(event.value), "Matched cycle feedback must be a finite observation.");
