@@ -1,4 +1,4 @@
-import { armSearch } from "./arm-search-model";
+import { armCandidates, armSearch } from "./arm-search-model";
 
 const tau = 2 * Math.PI;
 const shell = [153, 176, 175];
@@ -134,15 +134,20 @@ function armMesh(model, cutaway) {
   tube(elbowAxis(0.52), elbowAxis(0.58), cutaway ? 0.20 : 0.36, 0, rim);
   tube(elbowAxis(-0.63), elbowAxis(-0.54), 0.31, 0, iron);
 
-  // Structural shell and inspection window. Only the near wall opens.
-  // Split long plates into sections so the interior occludes cleanly.
-  for (let i = 0; i < 12; i += 1) {
-    const a = i / 12;
-    const b = (i + 1) / 12;
+  // Remesh the shell at the bulkheads and the inspection-window edges.
+  const bulkheadStations = Array.from({ length: model.bulkheads }, (_, i) => (i + 1) / (model.bulkheads + 1));
+  const subdivisions = Array.from({ length: 13 }, (_, i) => i / 12);
+  const stations = [...new Set([...subdivisions, ...bulkheadStations])].sort((a, b) => a - b);
+  const openStart = 1 / 12;
+  const openEnd = 11 / 12;
+  const exposed = (a, b) => cutaway && a >= openStart && b <= openEnd;
+  for (let i = 1; i < stations.length; i += 1) {
+    const a = stations[i - 1];
+    const b = stations[i];
     block(forearm, a, b, -h, h, -w, -w + wall, inside);
     block(forearm, a, b, h - wall, h, -w + wall, w - wall, shell);
     block(forearm, a, b, -h, -h + wall, -w + wall, w - wall, shell);
-    if (!cutaway || i === 0 || i === 11) {
+    if (!exposed(a, b)) {
       block(forearm, a, b, -h, h, w - wall, w, shell);
     } else {
       block(forearm, a, b, h - wall, h, w - wall, w, rim);
@@ -151,8 +156,7 @@ function armMesh(model, cutaway) {
   }
   if (cutaway) {
     const thickness = armSearch.bulkheadThickness / armSearch.length;
-    for (let i = 0; i < model.bulkheads; i += 1) {
-      const t = (i + 1) / (model.bulkheads + 1);
+    for (const t of bulkheadStations) {
       const a = t - thickness / 2;
       const b = t + thickness / 2;
       block(forearm, a, b, -h + wall, h - wall, -w + wall, -w + wall + lip, bronze);
@@ -183,8 +187,27 @@ function armMesh(model, cutaway) {
   tube(forearm.at(1.31), forearm.at(1.38), 0.188, 0.074, rim);
   tube(forearm.at(1.37), forearm.at(1.43), 0.124, 0.069, iron);
 
+  const top = (t, z = w) => forearm.at(t, h, z);
+  const bottom = (t) => forearm.at(t, -h, w);
+  const meshPanels = [];
+  for (let i = 1; i < stations.length; i += 1) {
+    const a = stations[i - 1];
+    const b = stations[i];
+    meshPanels.push([top(a), top(a, -w), top(b, -w), top(b)]);
+    if (!exposed(a, b)) meshPanels.push([top(a), bottom(a), bottom(b), top(b)]);
+  }
+
+  const baseDepth = armCandidates[0].depth * factor / 2;
+  const frontProfile = (halfDepth, z = w) => [
+    forearm.at(0, halfDepth, z), forearm.at(1, halfDepth, z),
+    forearm.at(1, -halfDepth, z), forearm.at(0, -halfDepth, z),
+  ];
+
   return {
     faces,
+    meshPanels,
+    profile: frontProfile(h),
+    baseline: frontProfile(baseDepth),
     markers: [
       { point: elbowAxis(0.42), offset: [-0.27, -0.64] },
       { point: forearm.at(0.53, h * 0.72, w), offset: [0.10, -0.63] },
@@ -193,7 +216,7 @@ function armMesh(model, cutaway) {
   };
 }
 
-export function drawArmSearch(ctx, width, height, model, cutaway) {
+export function drawArmSearch(ctx, width, height, model, cutaway, showMesh) {
   const size = Math.min(width / 6.55, height / 4.74);
   const centerX = width / 2 - 2.02 * size;
   const centerY = height / 2 + 1.62 * size;
@@ -212,7 +235,7 @@ export function drawArmSearch(ctx, width, height, model, cutaway) {
   ctx.fillRect(ground[0] - size * 1.3, ground[1] - size * 1.3, size * 2.6, size * 2.6);
   ctx.restore();
 
-  const { faces, markers } = armMesh(model, cutaway);
+  const { faces, meshPanels, profile, baseline, markers } = armMesh(model, cutaway);
   const ranked = faces.map(({ points, material }) => ({
     points, material, depth: points.reduce((sum, p) => sum + dot(p, camera), 0) / points.length,
   })).sort((a, b) => a.depth - b.depth);
@@ -232,6 +255,38 @@ export function drawArmSearch(ctx, width, height, model, cutaway) {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+  }
+
+  if (showMesh) {
+    ctx.save();
+    const wire = (points, close = false) => {
+      ctx.beginPath();
+      ctx.moveTo(...project(points[0]));
+      for (const point of points.slice(1)) ctx.lineTo(...project(point));
+      if (close) ctx.closePath();
+      ctx.stroke();
+    };
+
+    ctx.strokeStyle = "rgba(34, 77, 77, .88)";
+    ctx.lineWidth = 0.9;
+    for (const panel of meshPanels) {
+      wire(panel, true);
+      wire([panel[0], panel[2]]);
+    }
+
+    ctx.strokeStyle = "#9fd3c7";
+    ctx.lineWidth = 1.2;
+    // Guide both live shell edges without covering the bearings at either end.
+    wire(profile.slice(0, 2));
+    wire(profile.slice(2));
+
+    if (Math.abs(model.depth - armCandidates[0].depth) > 0.0005) {
+      ctx.strokeStyle = "#dfb779";
+      ctx.setLineDash([4, 4]);
+      wire(baseline.slice(0, 2));
+      wire(baseline.slice(2));
+    }
+    ctx.restore();
   }
 
   if (!cutaway) return;

@@ -6,7 +6,7 @@ import { drawArmSearch } from "./arm-search-drawing";
 import styles from "./morphology-study.module.css";
 import armStyles from "./arm-search-study.module.css";
 
-function ArmViewport({ model, cutaway }) {
+function ArmViewport({ model, cutaway, showMesh }) {
   const ref = useRef(null);
   const shown = useRef(model);
 
@@ -26,7 +26,7 @@ function ArmViewport({ model, cutaway }) {
         canvas.height = pixelHeight;
       }
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      drawArmSearch(ctx, width, height, shown.current, cutaway);
+      drawArmSearch(ctx, width, height, shown.current, cutaway, showMesh);
     }
 
     const from = shown.current;
@@ -56,7 +56,7 @@ function ArmViewport({ model, cutaway }) {
       cancelAnimationFrame(frame);
       resize.disconnect();
     };
-  }, [model, cutaway]);
+  }, [model, cutaway, showMesh]);
 
   return (
     <canvas
@@ -73,6 +73,7 @@ function ArmViewport({ model, cutaway }) {
 export function ArmSearchStudy() {
   const [index, setIndex] = useState(0);
   const [cutaway, setCutaway] = useState(true);
+  const [showMesh, setShowMesh] = useState(true);
   const [status, setStatus] = useState("manual");
   const model = armCandidates[index];
   const running = status === "running";
@@ -95,6 +96,7 @@ export function ArmSearchStudy() {
       setStatus("manual");
     } else {
       setIndex(0);
+      setShowMesh(true);
       setStatus("running");
     }
   }
@@ -123,13 +125,21 @@ export function ArmSearchStudy() {
             <div className={armStyles.viewSwitch} role="group" aria-label="Arm view">
               <button type="button" aria-pressed={cutaway} onClick={() => setCutaway(true)}>Cutaway</button>
               <button type="button" aria-pressed={!cutaway} onClick={() => setCutaway(false)}>Exterior</button>
+              <button type="button" aria-pressed={showMesh} onClick={() => setShowMesh(!showMesh)}>Mesh edges</button>
             </div>
-            <ArmViewport model={model} cutaway={cutaway} />
-            <ol className={armStyles.legend} aria-label="Cutaway parts" hidden={!cutaway}>
-              <li>Elbow bearing seats</li>
-              <li>Forearm bulkheads</li>
-              <li>Wrist bearing pair</li>
-            </ol>
+            <ArmViewport model={model} cutaway={cutaway} showMesh={showMesh} />
+            {(cutaway || showMesh) && (
+              <div className={armStyles.legend}>
+                {cutaway && (
+                  <ol aria-label="Cutaway parts">
+                    <li>Elbow bearing seats</li>
+                    <li>Forearm bulkheads</li>
+                    <li>Wrist bearing pair</li>
+                  </ol>
+                )}
+                {showMesh && <span className={armStyles.meshKey}><i aria-hidden="true" />Baseline shell</span>}
+              </div>
+            )}
           </figure>
 
           <div className={styles.settings}>

@@ -37,8 +37,32 @@
   list-style-position: inside;
 }
 
-.legend:not([hidden]) { display: flex; flex-wrap: wrap; gap: 7px 17px; }
+.legend,
+.legend ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 17px;
+}
+
+.legend ol {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
 .legend li::marker { color: #dec39a; font-weight: 650; }
+
+.meshKey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meshKey i {
+  width: 15px;
+  border-top: 1px dashed #dfb779;
+}
 
 .choices {
   display: grid;
