@@ -78,6 +78,7 @@
   display: grid;
   min-height: clamp(330px, calc(100svh - 225px), 850px);
   isolation: isolate;
+  overflow: hidden;
   outline: none;
   background: var(--ground);
 }
@@ -95,6 +96,14 @@
   object-fit: cover;
   object-position: 53% 48%;
   filter: brightness(0.9) saturate(0.81);
+}
+
+/* The v5 recording has a baked caption across its upper margin. The
+   exhibit supplies the simulation label at every viewport width. */
+.stage .video[data-film="replay-v5"] {
+  top: -10%;
+  bottom: auto;
+  height: 111%;
 }
 
 .video[data-film^="distributed"] { object-fit: contain; object-position: center; }
