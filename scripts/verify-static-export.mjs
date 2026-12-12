@@ -33,6 +33,7 @@ const requiredFiles = [
   "data/SHA256SUMS.txt",
   "data/sage-public-arm-geometry-study-v1.json",
   "data/sage-public-arm-cutting-loads-v1.json",
+  "data/sage-public-arm-load-transfer-v1.json",
   "data/sage-public-whole-arm-topology-v1.json",
   "media/sage-whole-arm-gpu-replay-v1.mp4",
   "media/sage-whole-arm-gpu-poster-v1.jpg",
@@ -1109,7 +1110,31 @@ for (const page of [research, simulation]) {
       !/\scontrols(?:=|\s|>)/i.test(video),
     "The whole-arm replay must autoplay inline without native controls.",
   );
+  assert(page.includes('id="arm-load-transfer"') && page.includes('/data/sage-public-arm-load-transfer-v1.json'), "The public arm pages must link the load transfer record.");
 }
+
+const armTransfer = JSON.parse(read("data/sage-public-arm-load-transfer-v1.json"));
+const solverChecks = armTransfer.solver_validation;
+assert(
+  armTransfer.schema === "sage-public-arm-load-transfer/v1" &&
+    armTransfer.evidence_class === "SIMULATED" &&
+    armTransfer.source_sha256.geometry === sha256(exportedArmStudy) &&
+    armTransfer.source_sha256.loads === sha256(cuttingLoadText) &&
+    armTransfer.source_sha256.topology === sha256(read("data/sage-public-whole-arm-topology-v1.json")) &&
+    armTransfer.source_sha256.comparator_script === sha256(fs.readFileSync("scripts/whole-arm-load-transfer.py")) &&
+    armTransfer.source_sha256.surface_extractor_script === sha256(fs.readFileSync("scripts/whole-arm-topology-gpu.py")) &&
+    JSON.stringify(armTransfer.hardpoints_mm) === JSON.stringify(gpuArmSolve.hardpoints_mm) &&
+    solverChecks.passed === true && solverChecks.max_relative_residual < 1e-7 &&
+    solverChecks.cuda_receipt_crosscheck.max_relative_error < 1e-6 &&
+    armTransfer.operations.length === 3 && armTransfer.operations.every((operation, i) =>
+      operation.forces_n.length === 72 && JSON.stringify(operation.forces_n) === JSON.stringify(cuttingLoads.operations[i].samples_n)) &&
+    armTransfer.designs.map((design) => design.id).join(",") === "slot-only,all-operations" &&
+    armTransfer.designs.every((design) => Math.abs(design.volume_fraction - 0.5) < 1e-7 &&
+      design.faces.length > 0 && design.results.length === 3 && design.results.every((result, i) =>
+        result.operation === armTransfer.operations[i].id && result.compliance_n_mm.length === 72 &&
+        result.flange_displacement_mm.length === 72 && result.compliance_n_mm.every((value) => Number.isFinite(value) && value >= 0))),
+  "The load transfer comparison must preserve the fixed pose, complete force histories, equal material and CPU/CUDA consistency.",
+);
 
 const publicText = [
   home,

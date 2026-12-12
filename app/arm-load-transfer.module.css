@@ -1,0 +1,123 @@
+.section {
+  margin: 38px 0 20px;
+  scroll-margin-top: 72px;
+}
+
+.heading { margin-bottom: 14px; }
+.heading h3 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 32px); letter-spacing: -.045em; }
+.heading p { margin: 0; color: #46575e; font-size: 14px; line-height: 1.5; }
+
+.instrument {
+  background: #12191b;
+  color: #e6eded;
+  border: 1px solid #283639;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  padding-inline: 12px;
+  border-bottom: 1px solid #344447;
+}
+
+.switches, .cameras { display: flex; flex-wrap: wrap; gap: 2px; }
+.instrument button {
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c3ced0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.instrument button:hover { color: #fff; background: #1b282b; }
+.instrument button:focus-visible, .instrument input:focus-visible { outline: 2px solid #87cdd5; outline-offset: -2px; }
+.switches button[aria-pressed="true"] { color: #fff; border-bottom-color: #87cdd5; }
+.cameras button[aria-pressed="true"] { color: #a1dee4; }
+
+.meshPair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.design + .design { border-left: 1px solid #344447; }
+.meshStage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.88;
+  background: radial-gradient(ellipse at 55% 38%, #283a3e, #162224 64%, #11191b);
+}
+
+.meshStage canvas { display: block; width: 100%; height: 100%; }
+.hardpoint {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  background: linear-gradient(#e5faff, #e5faff) center / 1px 100% no-repeat,
+    linear-gradient(#e5faff, #e5faff) center / 100% 1px no-repeat;
+  filter: drop-shadow(0 0 1px #101719);
+  pointer-events: none;
+}
+
+.forceArrow {
+  position: absolute;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: #f7e27c;
+  box-shadow: 0 0 2px #131a1c;
+  pointer-events: none;
+}
+
+.forceArrow::after {
+  position: absolute;
+  right: 0;
+  top: -3px;
+  border-left: 6px solid #f7e27c;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  content: "";
+}
+
+.designCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 14px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-top: 1px solid #344447;
+  font-size: 13px;
+}
+
+.designCaption i { display: inline-block; width: 8px; height: 8px; margin-right: 7px; }
+.designCaption strong, .traceHeader, .scrub output { font: 500 11px/1.4 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+.traceArea { padding: 11px 12px 0; border-top: 1px solid #344447; }
+.traceHeader { display: flex; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; color: #c0ced0; }
+.trace { display: block; width: 100%; height: clamp(73px, 12vw, 108px); margin-top: 3px; }
+.scrub { display: flex; gap: 10px; align-items: center; }
+.scrub button { padding-inline: 0 6px; white-space: nowrap; }
+.scrub input { flex: 1; min-width: 0; height: 32px; accent-color: #87cdd5; cursor: pointer; }
+.scrub output { text-align: right; min-width: 4ch; }
+.readout { margin: 0; padding: 2px 0 11px; color: #b5c5c8; font-size: 12px; line-height: 1.5; }
+
+.placeholder { min-height: 180px; display: grid; place-items: center; background: #12191b; color: #c0ced0; font-size: 13px; }
+.notes { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; padding: 9px 0 12px; color: #46575e; font-size: 12px; line-height: 1.5; }
+.notes p { margin: 0; }
+.section a { color: #176362; text-decoration: underline; text-underline-offset: 3px; }
+.research { border-block: 1px solid #cdd5d3; color: #46575e; font-size: 13px; line-height: 1.55; }
+.research summary { padding: 10px 0; color: #152327; font-weight: 650; cursor: pointer; }
+.research dl { margin: 0 0 10px; }
+.research dl > div { border-top: 1px solid #dce2e0; padding: 7px 0; }
+.research dt { color: #152327; font-weight: 650; }
+.research dd { margin: 1px 0 0; }
+
+@media (max-width: 640px) {
+  .section { margin-top: 26px; }
+  .toolbar { padding-inline: 5px; }
+  .meshStage { aspect-ratio: 1.34; }
+  .designCaption { align-items: start; flex-direction: column; padding-inline: 8px; }
+  .traceArea { padding-inline: 8px; }
+}
