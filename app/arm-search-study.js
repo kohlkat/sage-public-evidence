@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { armCandidates, armStudy, bestArmIndex, interpolateArm } from "./arm-search-model";
 import { ArmGpuReplay } from "./arm-gpu-replay";
 import { ArmLoadTransfer } from "./arm-load-transfer";
+import { ArmJointSearch } from "./arm-joint-search";
 import { drawArmSearch } from "./arm-search-drawing";
 import styles from "./morphology-study.module.css";
 import armStyles from "./arm-search-study.module.css";
@@ -132,6 +133,7 @@ export function ArmSearchStudy() {
 
         <ArmGpuReplay />
         <ArmLoadTransfer />
+        <ArmJointSearch />
 
         <details className={styles.records} onToggle={(event) => setInspect(event.currentTarget.open)}>
           <summary>Open the earlier section study</summary>

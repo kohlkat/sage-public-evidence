@@ -13,8 +13,9 @@
     "check:showcase-path": "node scripts/showcase-path-v4.mjs",
     "check:proprietary": "node scripts/scan-public-proprietary.mjs",
     "check:morphology": "node scripts/vast-simulation-intake.mjs",
+    "check:arm-joints": "node scripts/generate-arm-joint-search.mjs --check",
     "check:seo": "node scripts/verify-static-export.mjs",
-    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run build && npm run check:seo && npm run check:export-integrity",
+    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run check:arm-joints && npm run build && npm run check:seo && npm run check:export-integrity",
     "check:export-integrity": "node scripts/test-export-integrity.mjs"
   },
   "dependencies": {

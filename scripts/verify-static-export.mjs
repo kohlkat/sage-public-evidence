@@ -34,6 +34,7 @@ const requiredFiles = [
   "data/sage-public-arm-geometry-study-v1.json",
   "data/sage-public-arm-cutting-loads-v1.json",
   "data/sage-public-arm-load-transfer-v1.json",
+  "data/sage-public-arm-joint-search-v1.json",
   "data/sage-public-whole-arm-topology-v1.json",
   "media/sage-whole-arm-gpu-replay-v1.mp4",
   "media/sage-whole-arm-gpu-poster-v1.jpg",
@@ -1111,9 +1112,11 @@ for (const page of [research, simulation]) {
     "The whole-arm replay must autoplay inline without native controls.",
   );
   assert(page.includes('id="arm-load-transfer"') && page.includes('/data/sage-public-arm-load-transfer-v1.json'), "The public arm pages must link the load transfer record.");
+  assert(page.includes('id="arm-joint-search"') && page.includes('/data/sage-public-arm-joint-search-v1.json'), "The public arm pages must link the joint layout search record.");
 }
 
-const armTransfer = JSON.parse(read("data/sage-public-arm-load-transfer-v1.json"));
+const armTransferText = read("data/sage-public-arm-load-transfer-v1.json");
+const armTransfer = JSON.parse(armTransferText);
 const solverChecks = armTransfer.solver_validation;
 assert(
   armTransfer.schema === "sage-public-arm-load-transfer/v1" &&
@@ -1134,6 +1137,26 @@ assert(
         result.operation === armTransfer.operations[i].id && result.compliance_n_mm.length === 72 &&
         result.flange_displacement_mm.length === 72 && result.compliance_n_mm.every((value) => Number.isFinite(value) && value >= 0))),
   "The load transfer comparison must preserve the fixed pose, complete force histories, equal material and CPU/CUDA consistency.",
+);
+
+const jointSearch = JSON.parse(read("data/sage-public-arm-joint-search-v1.json"));
+assert(
+  jointSearch.schema === "sage-public-arm-joint-search/v1" &&
+    jointSearch.evidence_class === "SIMULATED" && jointSearch.physical_authority === "non-actuating" &&
+    jointSearch.validation.passed === true &&
+    jointSearch.source_sha256.load_transfer === sha256(armTransferText) &&
+    jointSearch.source_sha256.geometry === sha256(exportedArmStudy) &&
+    jointSearch.source_sha256.cutting_loads === sha256(cuttingLoadText) &&
+    jointSearch.source_sha256.generator === sha256(fs.readFileSync("scripts/generate-arm-joint-search.mjs")) &&
+    jointSearch.feasible_candidates <= jointSearch.total_candidates &&
+    jointSearch.pareto.length > 1 && jointSearch.pareto.length <= jointSearch.feasible_candidates &&
+    ["lightest", "balanced", "stiffest"].every((kind) => jointSearch.pareto.some(({ id }) => id === jointSearch.selections[kind])) &&
+    jointSearch.pareto.every((layout, i, layouts) =>
+      (i === 0 || (layout.mass_kg > layouts[i - 1].mass_kg && layout.peak_mm < layouts[i - 1].peak_mm)) &&
+      armTransfer.designs.some((design) => design.id === layout.link_design) &&
+      ["shoulder", "elbow", "wrist"].every((joint) => jointSearch.packages[layout.package_ids[joint]]) &&
+      armTransfer.operations.every(({ id }) => Number.isFinite(layout.operations[id]?.peak_mm) && layout.operations[id].peak_mm > 0)),
+  "The joint layout search must preserve the simulated scope, link solutions and a valid mass/deflection frontier.",
 );
 
 const publicText = [
