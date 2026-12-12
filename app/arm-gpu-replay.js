@@ -77,7 +77,6 @@ export function ArmGpuReplay() {
         >
           <track kind="descriptions" src={media + "-descriptions-v1.vtt"} srcLang="en" label="English descriptions" />
         </video>
-        <span className={styles.gpuBadge}>SIMULATED · RTX CAPTURE</span>
       </div>
       <div className={styles.gpuFooter}>
         <div className={styles.gpuChapters} role="group" aria-label="Replay sections">
@@ -85,15 +84,15 @@ export function ArmGpuReplay() {
             <button type="button" key={label} aria-current={i === chapter ? "true" : undefined} onClick={() => seek(time)}>{label}</button>
           ))}
         </div>
-        <button type="button" onClick={togglePlayback}>{playing ? "Pause replay" : "Play replay"}</button>
+        <div className={styles.gpuPlayback}>
+          <span className={styles.gpuBadge}>SIMULATED · RTX CAPTURE</span>
+          <button type="button" onClick={togglePlayback}>{playing ? "Pause replay" : "Play replay"}</button>
+        </div>
       </div>
       <figcaption className={styles.gpuCaption}>
-        <span>The mesh changes as the CUDA solver redistributes material under simulated milling loads.</span>
-        <div className={styles.gpuData}>
-          <a href="/data/sage-public-arm-cutting-loads-v1.json" download>Cutting loads</a>
-          <a href="/data/sage-public-whole-arm-topology-v1.json" download>Solver mesh</a>
-          <a href={media + "-capture-v1.json"} download>Capture record</a>
-        </div>
+        <a href="/data/sage-public-arm-cutting-loads-v1.json" download>Cutting loads</a>
+        <a href="/data/sage-public-whole-arm-topology-v1.json" download>Solver mesh</a>
+        <a href={media + "-capture-v1.json"} download>Capture record</a>
       </figcaption>
     </figure>
   );
