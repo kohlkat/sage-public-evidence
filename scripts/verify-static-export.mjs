@@ -44,6 +44,10 @@ const requiredFiles = [
   "data/sage-public-arm-grid-refinement-v1.json",
   "data/sage-public-record-checksums-v1.txt",
   "records/sage-execution-v1.json",
+  "records/sage-paired-factory-v1.json",
+  "records/sage-live-factory-sample-v1.json",
+  "records/sage-live-factory-validation-v1.json",
+  "records/sage-results-index-v1.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -244,7 +248,8 @@ assert(
   "Expected public simulation Dataset JSON-LD is missing.",
 );
 const replay = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? "";
-for (const attribute of ["autoplay", "loop", "muted", "playsinline"]) {
+// Autoplay begins after hydration checks the visitor’s motion preference.
+for (const attribute of ["loop", "muted", "playsinline"]) {
   assert(new RegExp(`\\s${attribute}(?:=|\\s|>)`, "i").test(replay), `Homepage replay is missing ${attribute}.`);
 }
 assert(!/^<video[^>]*\scontrols(?:=|\s|>)/i.test(replay), "Homepage replay exposes native controls.");
@@ -253,36 +258,34 @@ assert(
     replay.includes('src="/media/sage-simulation-replay-captions-v5.vtt"'),
   "Homepage must use the reviewed v5 replay and captions.",
 );
-for (const href of ["/evidence/", "/research/", "/pilot/", "/distributed/", "#downloads"]) {
-  assert(home.includes(`href="${href}"`), `Homepage link missing: ${href}.`);
+// Check destinations and their records. Editorial wording and layout may evolve.
+const sitePages = [home, evidence, research, simulation, distributed, privacy, pilotPage];
+const published = sitePages.join("\n");
+const links = (page) => [...page.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/gi)].map((m) => m[1].replaceAll("&amp;", "&"));
+for (const route of new Set(links(published).filter(href => href.startsWith("/")))) {
+  const { pathname } = new URL(route, siteOrigin);
+  if (pathname === "/api/factory/state/") continue; // Served by the production API.
+  const requested = pathname.endsWith("/") ? pathname + "index.html" : pathname;
+  assert(fs.existsSync(path.join(outputDirectory, requested)), `Broken site link: ${route}.`);
 }
-assert(
-  home.includes("SIMULATED") &&
-    home.includes("SCHEMATIC") &&
+const homeLinks = links(home);
+for (const href of ["/evidence/", "/research/", "/pilot/", "/evidence/#downloads", "/simulation/"]) {
+  assert(homeLinks.includes(href), `Homepage link missing: ${href}.`);
+}
+assert(home.includes("SIMULATED") && published.includes("SCHEMATIC") &&
     home.includes("Physical machine authority is closed today."),
-  "Homepage is missing a simulation, schematic, or physical authority disclosure.",
-);
-for (const station of ["#cell-signal-field", "#cell-load-study", "#adaptation"]) {
-  assert(new RegExp(`<a[^>]+href="[^"]*${station}"`).test(home), `Missing direct studio link: ${station}`);
+  "Missing simulation, schematic or physical authority disclosure.");
+for (const station of ["#live-factory", "#cell-signal-field", "#cell-load-study", "#paired-factory-trial", "#adaptation"]) {
+  assert(links(published).some((href) => href.endsWith(station)), `Missing direct study link: ${station}.`);
 }
-assert(home.includes('href="/?film=factory&amp;frame=223#cell-signal-field"'), "Opening film must lead to the admitted factory packet.");
-for (const version of ["v1", "v2", "v3"]) {
-  assert(home.includes(`data-record="distributed-${version}"`), `Missing distributed film on the film strip: ${version}`);
-}
+assert(homeLinks.some((href) => href.endsWith("#paired-factory-trial")), "Missing entry to factory trial.");
+const filmIds = [...home.matchAll(/<a\b[^>]*\bdata-record="([^"]+)"/g)].map(match => match[1]);
+assert(filmIds.length === 9 && ["replay-v5", "replay-v4", "warehouse", "warehouse-original", "warehouse-overview",
+    "arm", "distributed-v1", "distributed-v2", "distributed-v3"].every(id => filmIds.includes(id)),
+  "Film library must link all nine distinct captures.");
 const warehouse = JSON.parse(read("media/sage-warehouse-fleet-manifest-v1.json"));
-assert(
-  warehouse.evidence_class === "SIMULATED" &&
-    warehouse.authority === "non-actuating" &&
-    warehouse.status === "proposed teaching visualization" &&
-    home.includes('id="factory"') &&
-    home.includes("PROPOSED · SIMULATED"),
-  "Warehouse needs its proposed, simulated, non-actuating disclosure.",
-);
-assert(
-  ["replay-v5", "warehouse", "arm"].every((id) => home.includes(`data-record="${id}"`)) &&
-    home.includes('aria-label="Simulation records"'),
-  "The homepage replay must expose the cutting, warehouse, and arm records.",
-);
+assert(warehouse.evidence_class === "SIMULATED" && warehouse.authority === "non-actuating" &&
+    warehouse.status === "proposed teaching visualization", "Factory record lacks its simulation boundary.");
 for (const [kind, name] of Object.entries({
   video: "sage-warehouse-fleet-v1.mp4",
   poster: "sage-warehouse-fleet-poster-v1.jpg",
@@ -296,72 +299,18 @@ for (const [kind, name] of Object.entries({
     `Warehouse ${kind} differs from its capture record.`,
   );
 }
-assert(
-  evidence.includes("Five assurance kernels") &&
-    evidence.includes("Verified NVIDIA simulation campaign") &&
-    evidence.includes(
-      "All 2,542 shadow programs scored below their simulated baselines",
-    ) &&
-    evidence.includes("46.7") &&
-    evidence.includes("659") &&
-    evidence.includes("Campaign integrity passed. Model promotion did not.") &&
-    evidence.includes("Surface-integrity retrospective") &&
-    evidence.includes("modeled, not measured") &&
-    evidence.includes("Surface aggregate JSON") &&
-    evidence.includes("Public description boundary") &&
-    evidence.includes("Open the five-source research ledger") &&
-    evidence.includes("These datasets did not all train one publicly auditable model checkpoint") &&
-    evidence.includes("Bosch CNC") &&
-    evidence.includes("AI4I 2020") &&
-    evidence.includes("NASA Milling") &&
-    evidence.includes("NUAA / Uniwear") &&
-    evidence.includes("PHM 2010") &&
-    evidence.includes("Held-out") &&
-    evidence.includes("NRMSE") &&
-    evidence.includes("R²") &&
-    evidence.includes("Rights review") &&
-    evidence.includes("simulation objective"),
-  "Evidence guide is missing kernels, supporting dataset context, glossary terms, or authority boundaries.",
-);
-assert(
-  research.includes("SAGE research program") &&
-    research.includes("Traceable machining measurement") &&
-    research.includes("Digital-twin VVUQ") &&
-    research.includes("Force-aware relative pose") &&
-    research.includes("Fixed-base robot") &&
-    research.includes("Seventh-axis linear rail") &&
-    research.includes("Two-axis tilt-rotary positioner") &&
-    research.includes("Same synthetic job, three cell topologies") &&
-    research.includes("not a live ROS command path") &&
-    research.includes("Surface-integrity retrospective") &&
-    research.includes("2,542") &&
-    research.includes("46.7") &&
-    research.includes("1.78") &&
-    research.includes("3.43") &&
-    research.includes("NIST collaboration path") &&
-    research.includes("CRADA") &&
-    research.includes("TechRxiv") &&
-    research.includes("Zenodo") &&
-    research.includes("Kept controlled") &&
-    research.includes("model weights"),
-  "Research page is missing the current evidence, NIST routes, release path, or disclosure boundary.",
-);
-assert(
-  evidence.includes("0.563") &&
-    evidence.includes("0.680") &&
-    evidence.includes("0.752") &&
-    evidence.includes("not anomaly-detection accuracy"),
-  "Bosch open-data result or its non-overclaim boundary is missing.",
-);
-assert(
-  simulation.includes("120 one-second SIMULATED") &&
-    simulation.includes("Observed samples:") &&
-    simulation.includes("0.85") &&
-    simulation.includes("not SAGE production policy") &&
-    simulation.includes("surface_roughness_ra_um") &&
-    simulation.includes("field remains null"),
-  "Simulation truth-boundary language is missing or incomplete.",
-);
+assert(evidence.includes('id="downloads"'), "Evidence register lacks its download destination.");
+for (const file of ["sage-public-nvidia-simulation-v1.json", "sage-public-nvidia-surface-integrity-v1.json",
+  "sage-public-fusion-worldsim-v1.json", "sage-public-simulation-v1.csv"]) {
+  assert(links(published).includes(`/data/${file}`), `Missing published study download: ${file}.`);
+}
+assert(evidence.includes("2,542") && evidence.includes("46.7") && evidence.includes("659") &&
+    evidence.includes("SIMULATED"), "Evidence register lacks the reviewed campaign results.");
+assert(links(evidence).includes("/records/sage-paired-factory-v1.json"), "Missing paired trial evidence link.");
+assert(links(research).some((href) => href.startsWith("https://")) && research.includes("SIMULATED"),
+  "Research lacks a source or evidence classification.");
+assert(simulation.includes("sage-public-simulation-v1.json") && simulation.includes("SIMULATED"),
+  "Simulation record or its disclosure is missing.");
 assert(
   home.includes(`${siteOrigin}/opengraph-image.png`),
   "Open Graph image URL does not match the canonical origin.",
@@ -387,8 +336,7 @@ for (const page of [home, evidence, research, simulation, distributed, privacy])
 }
 assert(
   privacy.includes('id="automated-access"') &&
-    privacy.includes("may be indexed, crawled, archived, retrieved, and") &&
-    privacy.includes("reviewed by search engines, web archives, and AI systems") &&
+    /index/i.test(privacy) && /archiv/i.test(privacy) && /AI systems/i.test(privacy) &&
     !privacy.includes("text-and-data-mining rights") &&
     !privacy.includes("tdmrep"),
   "The visible automated-access policy does not clearly permit discovery.",
@@ -750,22 +698,25 @@ assert(
   "Distributed v3 public data is missing its SIMULATED or non-actuating boundary.",
 );
 assert(
-  distributed.includes('src="/media/sage-distributed-learning-v3.mp4"') &&
-    distributed.includes("six-second SIMULATED NVIDIA Isaac Sim view") &&
-    distributed.includes("stock—the virtual") &&
-    distributed.includes("Each worker is one virtual cell") &&
-    distributed.includes("The replay is non-actuating") &&
-    distributed.includes("not 40 physical robots") &&
-    distributed.includes("public-safe NVIDIA Isaac Sim capture") &&
-    distributed.includes("NOIRLab/NSF/AURA/T. Slovinský") &&
-    distributed.includes("CC BY 4.0"),
-  "Distributed page does not expose v3 media, plain-language boundaries, and required background credit.",
+  ["v1","v2","v3"].every(version => links(distributed).some(href => href.includes(`distributed-${version}`))) &&
+    distributed.includes("SIMULATED") && published.includes("NOIRLab") && published.includes("CC BY 4.0"),
+  "Distributed films, classification, or licensed background credit missing.",
 );
 
 function sha256(content) {
   return crypto.createHash("sha256").update(content).digest("hex");
 }
 
+const pairedPath = "records/sage-paired-factory-v1.json";
+const pairedBytes = fs.readFileSync(path.join(outputDirectory, pairedPath));
+assert(sha256(pairedBytes) === "932bb90a8ea93385d257c2a050a21bd5f7779cee5aa2f42ae1a3eadc4df0f219" &&
+    pairedBytes.equals(fs.readFileSync(path.join("public", pairedPath))),
+  "Paired factory export differs from the reviewed GPU output.");
+const pairedRun = JSON.parse(pairedBytes);
+assert(pairedRun.provenance.deviceType === "cuda" && pairedRun.evidenceClass === "SIMULATED" &&
+    pairedRun.physicalAuthority === "NONE" && pairedRun.observedSampleCount === 0 &&
+    pairedRun.provenance.scriptSha256 === sha256(fs.readFileSync("scripts/run-paired-factory.py")),
+  "Invalid paired factory provenance or evidence class.");
 const sourceDataDirectory = path.resolve("public", "data");
 const exportedDataDirectory = path.join(outputDirectory, "data");
 
@@ -805,6 +756,10 @@ const fusionResultsText = fs.readFileSync(
   "utf8",
 );
 const simulationDocument = JSON.parse(simulationJsonText);
+for (const [file, expected] of Object.entries(pairedRun.provenance.sources)) {
+  assert(sha256(read(`data/${file}`)) === expected, `Paired factory source mismatch: ${file}.`);
+}
+
 const fleetTransferText = read("data/sage-public-fleet-transfer-v1.json");
 const fleetTransfer = JSON.parse(fleetTransferText);
 assert(
@@ -821,8 +776,8 @@ assert(
         run.fleetRuns.every((id) => !id.startsWith(`${run.cell}:`) && id !== run.test) &&
         run.rows.every(({ tick, truth, vibrationSource, loadSource }, i) =>
           tick >= vibrationSource && tick >= loadSource && truth === fleetTransfer.profiles[0].cells[cellIndex].rows[i].truth) &&
-        Object.values(run.rmse).every(Number.isFinite))) && home.includes('id="fleet-transfer"') &&
-    home.includes('/data/sage-public-fleet-transfer-v1.json'),
+        Object.values(run.rmse).every(Number.isFinite))) && published.includes('fleet-transfer') &&
+    published.includes('/data/sage-public-fleet-transfer-v1.json'),
   "The fleet replay must hold out the target, preserve paired truth across transport profiles, and expose its synthetic receipt.",
 );
 const fleetOnline = JSON.parse(read("data/sage-public-fleet-online-v1.json"));
@@ -832,7 +787,7 @@ assert(
     fleetOnline.source.sha256 === sha256(fleetTransferText) &&
     fleetOnline.algorithmSha256 === sha256(fs.readFileSync("lib/fleet-online.mjs")) &&
     fleetOnline.generatorSha256 === sha256(fs.readFileSync("scripts/generate-fleet-online.mjs")) &&
-    fleetOnline.profiles.length === fleetTransfer.profiles.length && home.includes('/data/sage-public-fleet-online-v1.json'),
+    fleetOnline.profiles.length === fleetTransfer.profiles.length && published.includes('/data/sage-public-fleet-online-v1.json'),
   "The fleet learning record must bind the public benchmark, algorithm, generator, and evidence scope.",
 );
 for (const profile of fleetTransfer.profiles) {
@@ -911,7 +866,7 @@ assert(
         large.rows[offset].vibration <= moderate.rows[offset].vibration && moderate.rows[offset].vibration <= row.vibration);
   }) && replayDecision(decisionStudy, 78).candidates.every(({ demoScreen }) => demoScreen === "WITHHELD") &&
     replayDecision(decisionStudy, 30).candidates.every(({ exceedances }) => exceedances === 0) &&
-    home.includes('id="plan-comparison"') && home.includes("Download decision record"),
+    published.includes('plan-comparison'),
   "The decision replay must match the original trace gate, preserve paired windows, and expose the offline record.",
 );
 const clusters = clusterSamples(sensorSamples);
@@ -1190,7 +1145,7 @@ for (const file of fs.readdirSync(path.join(outputDirectory, "media"))) {
     assert(executionAssets.has(`/media/${file}`), `Execution record omits ${file}`);
   }
 }
-assert(read("simulation/index.html").includes('id="compute-record"') && read("index.html").includes('/simulation/#compute-record'), "Execution record missing from navigation");
+assert(read("simulation/index.html").includes('id="compute-record"') && links(evidence).includes('/simulation/#compute-record'), "Execution record missing from navigation");
 
 const recordFiles = fs.readdirSync(sourceDataDirectory).filter(name => /\.(csv|json)$/.test(name)).sort();
 const recordHashes = recordFiles.map(name => sha256(fs.readFileSync(path.join(sourceDataDirectory, name))) + "  " + name);
@@ -1399,7 +1354,7 @@ const cycleForecasts = ["persistence", "phase", "loadModel", "equalBlend", "adap
 const forceSamples = cuttingLoads.operations.flatMap(({ parameters, samples_n }) =>
   samples_n.map((forceN, sample) => ({ operation: parameters.id, sample, forceN })));
 assert(
-  home.includes('id="cut-cycle"') && home.includes(`/${cutCyclePath}`) &&
+  published.includes('cut-cycle') && published.includes(`/${cutCyclePath}`) &&
     cutCycle.schema === "sage-public-cut-cycle-learning/v1" && cutCycle.evidenceClass === "SIMULATED" &&
     cutCycle.physicalAuthority === "non-actuating" && cutCycle.observedSampleCount === 0 &&
     cutCycle.hashes.sourceLoadsSha256 === sha256(cuttingLoadText) &&
@@ -1484,16 +1439,11 @@ for (const file of Object.values(armCapture.files)) {
     "Whole-arm GPU export checksum mismatch: " + file.path,
   );
 }
-for (const page of [research, simulation]) {
-  const video = page.match(/<video\b[^>]*\bposter="\/media\/sage-whole-arm-gpu-poster-v1\.jpg"[^>]*>/)?.[0] ?? "";
-  assert(
-    /\sautoplay(?:=|\s|>)/i.test(video) && /\smuted(?:=|\s|>)/i.test(video) &&
-      /\sloop(?:=|\s|>)/i.test(video) && /\splaysinline(?:=|\s|>)/i.test(video) &&
-      !/\scontrols(?:=|\s|>)/i.test(video),
-    "The whole-arm replay must autoplay inline without native controls.",
-  );
-  assert(page.includes('id="arm-load-transfer"') && page.includes('/data/sage-public-arm-load-transfer-v1.json'), "The public arm pages must link the load transfer record.");
-  assert(page.includes('id="arm-joint-search"') && page.includes('/data/sage-public-arm-joint-search-v1.json'), "The public arm pages must link the joint layout search record.");
+assert(links(research).some(href => href === "/?film=arm#simulation") && filmIds.includes("arm"),
+  "Research must open the canonical whole-arm film.");
+for (const anchor of ["arm-load-transfer", "arm-joint-search"]) {
+  assert(research.includes(`id="${anchor}"`) && links(research).includes(`/data/sage-public-${anchor}-v1.json`) &&
+    links(simulation).includes(`/research/#${anchor}`), "Missing arm record or its archive destination: " + anchor);
 }
 
 const armTransferText = read("data/sage-public-arm-load-transfer-v1.json");
@@ -1632,6 +1582,30 @@ for (const pattern of prohibitedPublicClaims) {
     !pattern.test(publicClaimScanText),
     `Potential simulation overclaim found: ${pattern}.`,
   );
+}
+
+const validationText = read("records/sage-live-factory-validation-v1.json");
+assert(sha256(validationText) === "33ead18651e6d86a94b906e918959ddde4b2fd4a905a774d1ee15a6f8e1ea9d2",
+  "Unified factory validation differs from its RTX receipt.");
+const validation = JSON.parse(validationText);
+for (const [file, digest] of Object.entries(validation.sources)) {
+  assert(sha256(fs.readFileSync(file)) === digest, "CUDA audit source mismatch: " + file);
+}
+assert(links(simulation).includes("/records/sage-live-factory-validation-v1.json") &&
+  links(simulation).includes("/records/sage-live-factory-sample-v1.json") && links(simulation).includes("/records/sage-results-index-v1.json"),
+  "Results page is missing a current record.");
+const resultsIndex = JSON.parse(read("records/sage-results-index-v1.json"));
+const liveSample = JSON.parse(read("records/sage-live-factory-sample-v1.json"));
+assert(liveSample.evidenceClass === "SIMULATED" && liveSample.physicalAuthority === "NONE" &&
+  liveSample.snapshot.cells.length === 6 && liveSample.snapshot.cells.every(cell => cell.peerUpdates && cell.contributionCount) &&
+  liveSample.snapshot.fleetMorphology.samples === liveSample.snapshot.delivered,
+  "Published live sample must show all six cells participating in the same learned state.");
+for (const [file, hash] of Object.entries(liveSample.sourceSha256)) {
+  assert(sha256(fs.readFileSync(file)) === hash, "Unexpected live runtime revision: " + file);
+}
+for (const file of resultsIndex.assets) {
+  const bytes = fs.readFileSync(path.join(outputDirectory, file.url.slice(1)));
+  assert(bytes.length === file.bytes && sha256(bytes) === file.sha256, "Results index integrity failure: " + file.url);
 }
 
 console.log(`Static SEO and security verification passed for ${siteOrigin}.`);

@@ -16,8 +16,13 @@ and AI review. Preserve the evidence labels and limitations when summarizing it.
 
 ## Start here
 
-- Product overview: ${siteOrigin}/
-- Unsupervised adaptation: ${siteOrigin}/#adaptation
+- Machining films: ${siteOrigin}/
+- Running six-cell simulation: ${siteOrigin}/?film=factory#live-factory
+- Published current simulation state: ${siteOrigin}/api/factory/state
+- Recorded paired six-cell factory trial: ${siteOrigin}/?film=factory#paired-factory-trial
+- Paired trial GPU record: ${siteOrigin}/records/sage-paired-factory-v1.json
+- Evidence downloads: ${siteOrigin}/evidence/#downloads
+- Schematic sensor groups and cutter search: ${siteOrigin}/#adaptation
 - Morphological search contract: ${siteOrigin}/#morphology
 - Offline pilot scope worksheet: ${siteOrigin}/pilot/
 - Simulation evidence: ${siteOrigin}/simulation/
@@ -28,7 +33,7 @@ and AI review. Preserve the evidence labels and limitations when summarizing it.
 
 ## Direction and boundary
 
-- The learning path is unsupervised: reconstruct raw sensor windows, estimate latent density, cluster online, and predict the next latent step. No synthetic labels are the training target.
+- The factory study compares local vibration forecasts with adaptive peer forecasts across 32 paired synthetic seeds. The separate sensor-group display plots simulated load and vibration directly.
 - Flute geometry and internal layout scales are a SIMULATED search space. Higher-fidelity overlays are published only after review.
 - Published campaign results are SIMULATED unless a page says otherwise.
 - Surface-finish context is modeled, not measured.

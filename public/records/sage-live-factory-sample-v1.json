@@ -1,0 +1,1385 @@
+{
+  "schema": "sage-live-factory-sample/v1",
+  "evidenceClass": "SIMULATED",
+  "physicalAuthority": "NONE",
+  "observedSampleCount": 0,
+  "sessionStartedAt": "2026-12-12T09:46:45.212Z",
+  "sampledAt": "2026-12-12T09:48:30.879Z",
+  "sourceSha256": {
+    "lib/live-factory.mjs": "5f243c5dd3c471e55425e47478050f97a6e9db8e4ebe3187bfc6ee39d5b7e4f9",
+    "lib/live-morphology.mjs": "5b305472304342702535e935950f775d3f89a36bde338d229f01fbf485dca06f",
+    "app/adaptation-drawing.js": "6cd454eaeb79d6a0d17a31d4275bba48c04bb92959a31d437ad51f2f0a12a7b8"
+  },
+  "snapshot": {
+    "schema": "sage-live-factory/v1",
+    "evidenceClass": "SIMULATED",
+    "observedSampleCount": 0,
+    "physicalAuthority": "NONE",
+    "unit": "g RMS",
+    "frame": 2536,
+    "cycle": 5,
+    "cycleFrame": 232,
+    "framesPerCycle": 576,
+    "fps": 24,
+    "seed": 41001,
+    "mode": "peer",
+    "disturbance": "shared",
+    "morphologyEnabled": true,
+    "maxDelayFrames": 12,
+    "fleetMorphology": {
+      "samples": 13935,
+      "feedback": 0.9890719282061239,
+      "sourceFrame": 2532,
+      "arrivalFrame": 2536,
+      "forceN": [
+        80.6566891174082,
+        -1.2816675596262581,
+        -6.0105989444914165
+      ],
+      "vibration": 0.210165124964782,
+      "learning": {
+        "maskedPrediction": 0.2134617438324335,
+        "maskedRmse": 0.018518738945416006,
+        "code": [
+          -0.5228822409142775,
+          -0.08131797953770432
+        ],
+        "reconstructionError": 0.09062147824030929,
+        "group": 1,
+        "groups": 4,
+        "density": 0.4427608577976654,
+        "novelty": 0.16064662061841242,
+        "patterns": [
+          {
+            "id": 1,
+            "weight": 0.2964635701449195,
+            "code": [
+              -0.4066386302944678,
+              -0.11791166932483965
+            ]
+          },
+          {
+            "id": 4,
+            "weight": 0.3278234983941457,
+            "code": [
+              -0.40462231207128946,
+              0.223666872949798
+            ]
+          },
+          {
+            "id": 7,
+            "weight": 0.22624946610243848,
+            "code": [
+              0.807109749526439,
+              -0.02461690239673962
+            ]
+          },
+          {
+            "id": 47,
+            "weight": 0.14946346535849628,
+            "code": [
+              0.26606672768090844,
+              -0.13732378372183265
+            ]
+          }
+        ]
+      },
+      "arm": {
+        "id": "alternate",
+        "cases": [
+          {
+            "id": "baseline",
+            "displacementUm": 2.7119372186550077
+          },
+          {
+            "id": "alternate",
+            "displacementUm": 2.619122394779302
+          }
+        ]
+      },
+      "cutter": {
+        "flutes": 3,
+        "cost": 1.0259205331912615,
+        "chipCost": 0.364007207735561,
+        "supportCost": 0.6619133254557006,
+        "costs": [
+          {
+            "flutes": 3,
+            "cost": 1.0259205331912615,
+            "chipCost": 0.364007207735561,
+            "supportCost": 0.6619133254557006
+          },
+          {
+            "flutes": 5,
+            "cost": 1.307250251881594,
+            "chipCost": 1.0111311325987806,
+            "supportCost": 0.2961191192828134
+          },
+          {
+            "flutes": 2,
+            "cost": 1.0692427983728137,
+            "chipCost": 0.16178098121580492,
+            "supportCost": 0.9074618171570087
+          },
+          {
+            "flutes": 4,
+            "cost": 1.0414881725062188,
+            "chipCost": 0.6471239248632197,
+            "supportCost": 0.3943642476429991
+          }
+        ]
+      },
+      "enabled": true,
+      "sourceCounts": [
+        2330,
+        2336,
+        2325,
+        2323,
+        2314,
+        2307
+      ],
+      "lastSourceCell": 3
+    },
+    "cells": [
+      {
+        "id": 1,
+        "kind": "CNC",
+        "phase": "finish",
+        "feed": 1.1152575805795144,
+        "plan": 1.1156705867177321,
+        "forecast": 0.2145535247060576,
+        "localForecast": 0.21777438878725566,
+        "issuedNominal": 0.25081332106598825,
+        "measurement": 0.2027836253932488,
+        "vibration": 0.2027836253932488,
+        "forceN": [
+          64.47181552943721,
+          30.593169468415894,
+          -32.395145855997974
+        ],
+        "loadN": 78.37092886278928,
+        "lastIssuedForecast": 0.2265158315771865,
+        "lastIssuedLocalForecast": 0.22679504324797506,
+        "morphology": {
+          "samples": 2330,
+          "feedback": 0.9880914215133956,
+          "sourceFrame": 2529,
+          "arrivalFrame": 2536,
+          "forceN": [
+            64.47181552943721,
+            30.593169468415894,
+            -32.395145855997974
+          ],
+          "vibration": 0.2027836253932488,
+          "learning": {
+            "maskedPrediction": 0.21110124182507403,
+            "maskedRmse": 0.020560871042909844,
+            "code": [
+              -0.16190228116971528,
+              -0.004530058304066623
+            ],
+            "reconstructionError": 0.15822159981134115,
+            "group": 1,
+            "groups": 4,
+            "density": 0.4572449935786523,
+            "novelty": 0.134298511018837,
+            "patterns": [
+              {
+                "id": 1,
+                "weight": 0.1283201208384192,
+                "code": [
+                  -0.18179230315038022,
+                  0.07631056466955385
+                ]
+              },
+              {
+                "id": 2,
+                "weight": 0.17647378002229014,
+                "code": [
+                  1.0701347482537515,
+                  0.07254601162280794
+                ]
+              },
+              {
+                "id": 3,
+                "weight": 0.04218089328497425,
+                "code": [
+                  0.4729767917282181,
+                  0.5668007860477944
+                ]
+              },
+              {
+                "id": 4,
+                "weight": 0.6530252058543163,
+                "code": [
+                  0.021567619817993645,
+                  -0.008718823474421343
+                ]
+              }
+            ]
+          },
+          "arm": {
+            "id": "alternate",
+            "cases": [
+              {
+                "id": "baseline",
+                "displacementUm": 11.010457339888934
+              },
+              {
+                "id": "alternate",
+                "displacementUm": 10.262221137654175
+              }
+            ]
+          },
+          "cutter": {
+            "flutes": 4,
+            "cost": 1.0329466384803816,
+            "chipCost": 0.6269674309023144,
+            "supportCost": 0.4059792075780671,
+            "costs": [
+              {
+                "flutes": 3,
+                "cost": 1.0340774184841703,
+                "chipCost": 0.35266917988255175,
+                "supportCost": 0.6814082386016185
+              },
+              {
+                "flutes": 5,
+                "cost": 1.284477138580327,
+                "chipCost": 0.9796366107848661,
+                "supportCost": 0.30484052779546095
+              },
+              {
+                "flutes": 2,
+                "cost": 1.090930571937475,
+                "chipCost": 0.1567418577255786,
+                "supportCost": 0.9341887142118963
+              },
+              {
+                "flutes": 4,
+                "cost": 1.0329466384803816,
+                "chipCost": 0.6269674309023144,
+                "supportCost": 0.4059792075780671
+              }
+            ]
+          },
+          "enabled": true,
+          "appliedGain": 0.9819961364279399,
+          "mentorGain": 0.9888927046196944,
+          "mentorWeight": 0.2,
+          "mentorSamples": 11605
+        },
+        "lastArrival": 2536,
+        "lastSourceFrame": 2529,
+        "peerWeight": 0.42127167019291695,
+        "donorIds": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "donors": [
+          {
+            "id": 2,
+            "weight": 0.08645341814250511,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2533
+          },
+          {
+            "id": 3,
+            "weight": 0.053873524765917905,
+            "sourceFrame": 2532,
+            "arrivalFrame": 2536
+          },
+          {
+            "id": 4,
+            "weight": 0.12818808204011997,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2532
+          },
+          {
+            "id": 5,
+            "weight": 0.11725225570823482,
+            "sourceFrame": 2534,
+            "arrivalFrame": 2535
+          },
+          {
+            "id": 6,
+            "weight": 0.03550438953613918,
+            "sourceFrame": 2530,
+            "arrivalFrame": 2531
+          }
+        ],
+        "sent": 2537,
+        "received": 2330,
+        "localUpdates": 1028,
+        "peerUpdates": 3576,
+        "contributionCount": 3702,
+        "rmse": 0.022571286790318664,
+        "localRmse": 0.023864073062176062
+      },
+      {
+        "id": 2,
+        "kind": "Robot",
+        "phase": "engaged",
+        "feed": 1.0300973795192747,
+        "plan": 1.0301088126240612,
+        "forecast": 0.2556523592700236,
+        "localForecast": 0.25837157428433755,
+        "issuedNominal": 0.29015788735087666,
+        "measurement": 0.23269856179213988,
+        "vibration": 0.23269856179213988,
+        "forceN": [
+          121.82417204641958,
+          18.306989929394085,
+          -70.91601383612213
+        ],
+        "loadN": 142.14554440247377,
+        "lastIssuedForecast": 0.2580661804731088,
+        "lastIssuedLocalForecast": 0.2554595833632796,
+        "morphology": {
+          "samples": 2336,
+          "feedback": 0.9689910588209428,
+          "sourceFrame": 2530,
+          "arrivalFrame": 2536,
+          "forceN": [
+            121.82417204641958,
+            18.306989929394085,
+            -70.91601383612213
+          ],
+          "vibration": 0.23269856179213988,
+          "learning": {
+            "maskedPrediction": 0.24602362789085103,
+            "maskedRmse": 0.019972865321274555,
+            "code": [
+              -0.3877890242414987,
+              -0.05688124029736334
+            ],
+            "reconstructionError": 0.11048715508086326,
+            "group": 4,
+            "groups": 4,
+            "density": 0.31358650564384927,
+            "novelty": 0.3851653419286737,
+            "patterns": [
+              {
+                "id": 1,
+                "weight": 0.06923032045844053,
+                "code": [
+                  -0.3634983857606268,
+                  0.5104380402576546
+                ]
+              },
+              {
+                "id": 2,
+                "weight": 0.3171011740567688,
+                "code": [
+                  0.4095140519491718,
+                  0.4394039733716547
+                ]
+              },
+              {
+                "id": 3,
+                "weight": 0.14673987071881892,
+                "code": [
+                  -0.8351758228990985,
+                  0.4083672188033342
+                ]
+              },
+              {
+                "id": 4,
+                "weight": 0.46692863476597185,
+                "code": [
+                  -0.060004236193718204,
+                  -0.13340611417257023
+                ]
+              }
+            ]
+          },
+          "arm": {
+            "id": "alternate",
+            "cases": [
+              {
+                "id": "baseline",
+                "displacementUm": 15.792620317976889
+              },
+              {
+                "id": "alternate",
+                "displacementUm": 13.342842370723343
+              }
+            ]
+          },
+          "cutter": {
+            "flutes": 2,
+            "cost": 1.2838954511250338,
+            "chipCost": 0.28429108880494763,
+            "supportCost": 0.9996043623200861,
+            "costs": [
+              {
+                "flutes": 3,
+                "cost": 1.3687781317387242,
+                "chipCost": 0.639654949811132,
+                "supportCost": 0.7291231819275923
+              },
+              {
+                "flutes": 5,
+                "cost": 2.10300599168274,
+                "chipCost": 1.7768193050309222,
+                "supportCost": 0.32618668665181766
+              },
+              {
+                "flutes": 2,
+                "cost": 1.2838954511250338,
+                "chipCost": 0.28429108880494763,
+                "supportCost": 0.9996043623200861
+              },
+              {
+                "flutes": 4,
+                "cost": 1.571571858471043,
+                "chipCost": 1.1371643552197905,
+                "supportCost": 0.4344075032512524
+              }
+            ]
+          },
+          "enabled": true,
+          "appliedGain": 0.9696722402680653,
+          "mentorGain": 0.9888850036871776,
+          "mentorWeight": 0.2,
+          "mentorSamples": 11599
+        },
+        "lastArrival": 2536,
+        "lastSourceFrame": 2530,
+        "peerWeight": 0.30542845996597734,
+        "donorIds": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "donors": [
+          {
+            "id": 1,
+            "weight": 0.08052406948597819,
+            "sourceFrame": 2533,
+            "arrivalFrame": 2534
+          },
+          {
+            "id": 3,
+            "weight": 0.016118190463168675,
+            "sourceFrame": 2532,
+            "arrivalFrame": 2536
+          },
+          {
+            "id": 4,
+            "weight": 0.08092685598125407,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2532
+          },
+          {
+            "id": 5,
+            "weight": 0.1151793834217212,
+            "sourceFrame": 2534,
+            "arrivalFrame": 2535
+          },
+          {
+            "id": 6,
+            "weight": 0.012679960613855222,
+            "sourceFrame": 2530,
+            "arrivalFrame": 2531
+          }
+        ],
+        "sent": 2537,
+        "received": 2336,
+        "localUpdates": 1002,
+        "peerUpdates": 3530,
+        "contributionCount": 3718,
+        "rmse": 0.021744101308180618,
+        "localRmse": 0.022669011081321043
+      },
+      {
+        "id": 3,
+        "kind": "CNC",
+        "phase": "finish",
+        "feed": 1.0900944186766308,
+        "plan": 1.0951356560509393,
+        "forecast": 0.2202390695086676,
+        "localForecast": 0.22268860197497728,
+        "issuedNominal": 0.2577002324279421,
+        "measurement": 0.210165124964782,
+        "vibration": 0.210165124964782,
+        "forceN": [
+          80.6566891174082,
+          -1.2816675596262581,
+          -6.0105989444914165
+        ],
+        "loadN": 80.89049060790245,
+        "lastIssuedForecast": 0.22830309012069344,
+        "lastIssuedLocalForecast": 0.23807916205616844,
+        "morphology": {
+          "samples": 2325,
+          "feedback": 0.9886024857745009,
+          "sourceFrame": 2532,
+          "arrivalFrame": 2536,
+          "forceN": [
+            80.6566891174082,
+            -1.2816675596262581,
+            -6.0105989444914165
+          ],
+          "vibration": 0.210165124964782,
+          "learning": {
+            "maskedPrediction": 0.2098013926704068,
+            "maskedRmse": 0.02004711124034527,
+            "code": [
+              -0.2620116462026093,
+              0.27572341390612864
+            ],
+            "reconstructionError": 0.052560200825464816,
+            "group": 2,
+            "groups": 3,
+            "density": 0.441231400027658,
+            "novelty": 0.23078981565335763,
+            "patterns": [
+              {
+                "id": 1,
+                "weight": 0.2572826098462835,
+                "code": [
+                  0.8182402815450835,
+                  -0.08004082350537192
+                ]
+              },
+              {
+                "id": 2,
+                "weight": 0.501088346061534,
+                "code": [
+                  -0.1723686947735245,
+                  0.08345313432327336
+                ]
+              },
+              {
+                "id": 3,
+                "weight": 0.24162904409218272,
+                "code": [
+                  0.280791219739444,
+                  -0.2921580234178347
+                ]
+              }
+            ]
+          },
+          "arm": {
+            "id": "alternate",
+            "cases": [
+              {
+                "id": "baseline",
+                "displacementUm": 2.7119372186550077
+              },
+              {
+                "id": "alternate",
+                "displacementUm": 2.619122394779302
+              }
+            ]
+          },
+          "cutter": {
+            "flutes": 3,
+            "cost": 1.005720105400763,
+            "chipCost": 0.364007207735561,
+            "supportCost": 0.6417128976652019,
+            "costs": [
+              {
+                "flutes": 3,
+                "cost": 1.005720105400763,
+                "chipCost": 0.364007207735561,
+                "supportCost": 0.6417128976652019
+              },
+              {
+                "flutes": 5,
+                "cost": 1.298213218396371,
+                "chipCost": 1.0111311325987806,
+                "supportCost": 0.28708208579759037
+              },
+              {
+                "flutes": 2,
+                "cost": 1.041548663498743,
+                "chipCost": 0.16178098121580492,
+                "supportCost": 0.879767682282938
+              },
+              {
+                "flutes": 4,
+                "cost": 1.0294528709020665,
+                "chipCost": 0.6471239248632197,
+                "supportCost": 0.3823289460388469
+              }
+            ]
+          },
+          "enabled": true,
+          "appliedGain": 0.9768177110669181,
+          "mentorGain": 0.9598058782271642,
+          "mentorWeight": 0.2,
+          "mentorSamples": 11610
+        },
+        "lastArrival": 2536,
+        "lastSourceFrame": 2532,
+        "peerWeight": 0.5554703637752639,
+        "donorIds": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "donors": [
+          {
+            "id": 1,
+            "weight": 0.13869939162374978,
+            "sourceFrame": 2533,
+            "arrivalFrame": 2534
+          },
+          {
+            "id": 2,
+            "weight": 0.0959348172520115,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2533
+          },
+          {
+            "id": 4,
+            "weight": 0.1171443742845798,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2532
+          },
+          {
+            "id": 5,
+            "weight": 0.1491323172083584,
+            "sourceFrame": 2534,
+            "arrivalFrame": 2535
+          },
+          {
+            "id": 6,
+            "weight": 0.05455946340656444,
+            "sourceFrame": 2530,
+            "arrivalFrame": 2531
+          }
+        ],
+        "sent": 2537,
+        "received": 2325,
+        "localUpdates": 1018,
+        "peerUpdates": 3663,
+        "contributionCount": 3734,
+        "rmse": 0.02196494323223597,
+        "localRmse": 0.022885876022221977
+      },
+      {
+        "id": 4,
+        "kind": "Robot",
+        "phase": "entry",
+        "feed": 1.0700968629527288,
+        "plan": 1.0680603507132942,
+        "forecast": 0.2393913064026933,
+        "localForecast": 0.2380528327544135,
+        "issuedNominal": 0.2833832739300468,
+        "measurement": 0.22208192849205852,
+        "vibration": 0.22208192849205852,
+        "forceN": [
+          118.9265977300498,
+          0.5002374826022833,
+          -31.426010688059442
+        ],
+        "loadN": 123.00967455021625,
+        "lastIssuedForecast": 0.23940850633400756,
+        "lastIssuedLocalForecast": 0.2363157582845167,
+        "morphology": {
+          "samples": 2323,
+          "feedback": 0.9730143113727333,
+          "sourceFrame": 2527,
+          "arrivalFrame": 2536,
+          "forceN": [
+            118.9265977300498,
+            0.5002374826022833,
+            -31.426010688059442
+          ],
+          "vibration": 0.22208192849205852,
+          "learning": {
+            "maskedPrediction": 0.2266009346690435,
+            "maskedRmse": 0.020201723898722088,
+            "code": [
+              0.47641437467540626,
+              0.04659910546270645
+            ],
+            "reconstructionError": 0.11389888550743606,
+            "group": 6,
+            "groups": 4,
+            "density": 0.2930078375776044,
+            "novelty": 0.5379445191813788,
+            "patterns": [
+              {
+                "id": 2,
+                "weight": 0.04624671114135543,
+                "code": [
+                  1.2570528228812172,
+                  0.2164983979187422
+                ]
+              },
+              {
+                "id": 3,
+                "weight": 0.8219454102218176,
+                "code": [
+                  -0.04219497679917107,
+                  -0.06292267288847037
+                ]
+              },
+              {
+                "id": 5,
+                "weight": 0.012290072893420663,
+                "code": [
+                  1.9640085443338113,
+                  -0.2092620332047058
+                ]
+              },
+              {
+                "id": 6,
+                "weight": 0.11951780574340641,
+                "code": [
+                  0.48494447638628985,
+                  -0.06244209226048322
+                ]
+              }
+            ]
+          },
+          "arm": {
+            "id": "alternate",
+            "cases": [
+              {
+                "id": "baseline",
+                "displacementUm": 7.509031744715011
+              },
+              {
+                "id": "alternate",
+                "displacementUm": 6.394803660890141
+              }
+            ]
+          },
+          "cutter": {
+            "flutes": 2,
+            "cost": 1.1980465244287952,
+            "chipCost": 0.24601934910043252,
+            "supportCost": 0.9520271753283627,
+            "costs": [
+              {
+                "flutes": 3,
+                "cost": 1.2479633574801907,
+                "chipCost": 0.553543535475973,
+                "supportCost": 0.6944198220042176
+              },
+              {
+                "flutes": 5,
+                "cost": 1.8482824311953792,
+                "chipCost": 1.537620931877703,
+                "supportCost": 0.3106614993176763
+              },
+              {
+                "flutes": 2,
+                "cost": 1.1980465244287952,
+                "chipCost": 0.24601934910043252,
+                "supportCost": 0.9520271753283627
+              },
+              {
+                "flutes": 4,
+                "cost": 1.3978088324089157,
+                "chipCost": 0.9840773964017301,
+                "supportCost": 0.41373143600718565
+              }
+            ]
+          },
+          "enabled": true,
+          "appliedGain": 0.9684064377980618,
+          "mentorGain": 0.9893516839974905,
+          "mentorWeight": 0.2,
+          "mentorSamples": 11612
+        },
+        "lastArrival": 2536,
+        "lastSourceFrame": 2527,
+        "peerWeight": 0.18604649357514508,
+        "donorIds": [
+          1,
+          2,
+          5
+        ],
+        "donors": [
+          {
+            "id": 1,
+            "weight": 0.038069869796946425,
+            "sourceFrame": 2533,
+            "arrivalFrame": 2534
+          },
+          {
+            "id": 2,
+            "weight": 0.04583961203969759,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2533
+          },
+          {
+            "id": 5,
+            "weight": 0.10213701173850105,
+            "sourceFrame": 2534,
+            "arrivalFrame": 2535
+          }
+        ],
+        "sent": 2537,
+        "received": 2323,
+        "localUpdates": 1000,
+        "peerUpdates": 3687,
+        "contributionCount": 3710,
+        "rmse": 0.022242198531825207,
+        "localRmse": 0.023330113118726344
+      },
+      {
+        "id": 5,
+        "kind": "CNC",
+        "phase": "entry",
+        "feed": 1.000048675915705,
+        "plan": 1.0080982805102952,
+        "forecast": 0.2590249780066845,
+        "localForecast": 0.2576948182007906,
+        "issuedNominal": 0.3005807006138358,
+        "measurement": 0.25002450012111727,
+        "vibration": 0.25002450012111727,
+        "forceN": [
+          179.17041095045232,
+          43.26053975450633,
+          -81.3473969407766
+        ],
+        "loadN": 201.47185770981878,
+        "lastIssuedForecast": 0.2748885522650238,
+        "lastIssuedLocalForecast": 0.2752542673367009,
+        "morphology": {
+          "samples": 2314,
+          "feedback": 0.9605067246873897,
+          "sourceFrame": 2530,
+          "arrivalFrame": 2536,
+          "forceN": [
+            179.17041095045232,
+            43.26053975450633,
+            -81.3473969407766
+          ],
+          "vibration": 0.25002450012111727,
+          "learning": {
+            "maskedPrediction": 0.2689042720667889,
+            "maskedRmse": 0.019716843724608597,
+            "code": [
+              0.8366940209391716,
+              0.030118293206684077
+            ],
+            "reconstructionError": 0.06459019090964983,
+            "group": 3,
+            "groups": 4,
+            "density": 0.17595605863734987,
+            "novelty": 0.2782526268395851,
+            "patterns": [
+              {
+                "id": 1,
+                "weight": 0.3583143293901974,
+                "code": [
+                  -0.9812859069814316,
+                  0.03471942080768395
+                ]
+              },
+              {
+                "id": 2,
+                "weight": 0.37514654681136056,
+                "code": [
+                  -0.20829146075913482,
+                  -0.016163532679886194
+                ]
+              },
+              {
+                "id": 3,
+                "weight": 0.22543925181255545,
+                "code": [
+                  0.5890981006273579,
+                  -0.03915443754582064
+                ]
+              },
+              {
+                "id": 4,
+                "weight": 0.041099871985886584,
+                "code": [
+                  -0.12105525603992873,
+                  0.05081323136309695
+                ]
+              }
+            ]
+          },
+          "arm": {
+            "id": "alternate",
+            "cases": [
+              {
+                "id": "baseline",
+                "displacementUm": 22.556300080705395
+              },
+              {
+                "id": "alternate",
+                "displacementUm": 20.16494092352927
+              }
+            ]
+          },
+          "cutter": {
+            "flutes": 2,
+            "cost": 1.43833228538391,
+            "chipCost": 0.40294371541963764,
+            "supportCost": 1.0353885699642724,
+            "costs": [
+              {
+                "flutes": 3,
+                "cost": 1.6618479636681245,
+                "chipCost": 0.9066233596941845,
+                "supportCost": 0.75522460397394
+              },
+              {
+                "flutes": 5,
+                "cost": 2.8562618599926552,
+                "chipCost": 2.5183982213727347,
+                "supportCost": 0.3378636386199206
+              },
+              {
+                "flutes": 2,
+                "cost": 1.43833228538391,
+                "chipCost": 0.40294371541963764,
+                "supportCost": 1.0353885699642724
+              },
+              {
+                "flutes": 4,
+                "cost": 2.0617334458219028,
+                "chipCost": 1.6117748616785506,
+                "supportCost": 0.44995858414335205
+              }
+            ]
+          },
+          "enabled": true,
+          "appliedGain": 0.9671613123922194,
+          "mentorGain": 0.9890987136126954,
+          "mentorWeight": 0.2,
+          "mentorSamples": 11621
+        },
+        "lastArrival": 2536,
+        "lastSourceFrame": 2530,
+        "peerWeight": 0.2141240525002494,
+        "donorIds": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "donors": [
+          {
+            "id": 1,
+            "weight": 0.0689858617963365,
+            "sourceFrame": 2533,
+            "arrivalFrame": 2534
+          },
+          {
+            "id": 2,
+            "weight": 0.04417597077289064,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2533
+          },
+          {
+            "id": 3,
+            "weight": 0.04101140712709724,
+            "sourceFrame": 2532,
+            "arrivalFrame": 2536
+          },
+          {
+            "id": 4,
+            "weight": 0.04994760913163054,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2532
+          },
+          {
+            "id": 6,
+            "weight": 0.010003203672294455,
+            "sourceFrame": 2530,
+            "arrivalFrame": 2531
+          }
+        ],
+        "sent": 2537,
+        "received": 2314,
+        "localUpdates": 1014,
+        "peerUpdates": 3790,
+        "contributionCount": 3284,
+        "rmse": 0.02206389745630166,
+        "localRmse": 0.023831217486815964
+      },
+      {
+        "id": 6,
+        "kind": "Robot",
+        "phase": "return",
+        "feed": 1.1426789812224547,
+        "plan": 1.143834665720976,
+        "forecast": 0.2004852681273736,
+        "localForecast": 0.19380210316988253,
+        "issuedNominal": 0.24071760198721354,
+        "measurement": 0.20788524204651984,
+        "vibration": 0.20788524204651984,
+        "forceN": [
+          57.94090739202651,
+          25.061669598220107,
+          -5.327949690921143
+        ],
+        "loadN": 63.35316156570822,
+        "lastIssuedForecast": 0.21724176290315764,
+        "lastIssuedLocalForecast": 0.22256410276727837,
+        "morphology": {
+          "samples": 2307,
+          "feedback": 0.9870294735013585,
+          "sourceFrame": 2525,
+          "arrivalFrame": 2535,
+          "forceN": [
+            57.94090739202651,
+            25.061669598220107,
+            -5.327949690921143
+          ],
+          "vibration": 0.20788524204651984,
+          "learning": {
+            "maskedPrediction": 0.2063804051496588,
+            "maskedRmse": 0.020293737861447413,
+            "code": [
+              -0.436858366403178,
+              -0.025322904528323833
+            ],
+            "reconstructionError": 0.03045505125633986,
+            "group": 1,
+            "groups": 3,
+            "density": 0.34642694755403275,
+            "novelty": 0.3659128244257478,
+            "patterns": [
+              {
+                "id": 1,
+                "weight": 0.49760854720413067,
+                "code": [
+                  -0.07990904622761005,
+                  -0.03412762778419904
+                ]
+              },
+              {
+                "id": 2,
+                "weight": 0.057823844997387186,
+                "code": [
+                  1.0448742181625346,
+                  0.07748720484265481
+                ]
+              },
+              {
+                "id": 3,
+                "weight": 0.44456760779848215,
+                "code": [
+                  0.35719887538306877,
+                  0.21504260183339408
+                ]
+              }
+            ]
+          },
+          "arm": {
+            "id": "baseline",
+            "cases": [
+              {
+                "id": "baseline",
+                "displacementUm": 6.551740542123708
+              },
+              {
+                "id": "alternate",
+                "displacementUm": 6.913369469200741
+              }
+            ]
+          },
+          "cutter": {
+            "flutes": 4,
+            "cost": 0.8807378490294603,
+            "chipCost": 0.5068252925256659,
+            "supportCost": 0.3739125565037944,
+            "costs": [
+              {
+                "flutes": 3,
+                "cost": 0.9126757924716635,
+                "chipCost": 0.28508922704568695,
+                "supportCost": 0.6275865654259766
+              },
+              {
+                "flutes": 5,
+                "cost": 1.0726769304198158,
+                "chipCost": 0.7919145195713527,
+                "supportCost": 0.2807624108484632
+              },
+              {
+                "flutes": 2,
+                "cost": 0.9871072596025132,
+                "chipCost": 0.12670632313141647,
+                "supportCost": 0.8604009364710967
+              },
+              {
+                "flutes": 4,
+                "cost": 0.8807378490294603,
+                "chipCost": 0.5068252925256659,
+                "supportCost": 0.3739125565037944
+              }
+            ]
+          },
+          "enabled": true,
+          "appliedGain": 0.9816919963677565,
+          "mentorGain": 0.9888898783552142,
+          "mentorWeight": 0.2,
+          "mentorSamples": 11628
+        },
+        "lastArrival": 2535,
+        "lastSourceFrame": 2525,
+        "peerWeight": 0.6978925167869356,
+        "donorIds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "donors": [
+          {
+            "id": 1,
+            "weight": 0.18185811443317784,
+            "sourceFrame": 2533,
+            "arrivalFrame": 2534
+          },
+          {
+            "id": 2,
+            "weight": 0.14038277641046368,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2533
+          },
+          {
+            "id": 3,
+            "weight": 0.10284032013112035,
+            "sourceFrame": 2532,
+            "arrivalFrame": 2536
+          },
+          {
+            "id": 4,
+            "weight": 0.11773123212286193,
+            "sourceFrame": 2531,
+            "arrivalFrame": 2532
+          },
+          {
+            "id": 5,
+            "weight": 0.1550800736893119,
+            "sourceFrame": 2534,
+            "arrivalFrame": 2535
+          }
+        ],
+        "sent": 2537,
+        "received": 2307,
+        "localUpdates": 999,
+        "peerUpdates": 3590,
+        "contributionCount": 3688,
+        "rmse": 0.02207996411987242,
+        "localRmse": 0.023134234588673672
+      }
+    ],
+    "delivered": 13935,
+    "dropped": 1250,
+    "inFlight": 37,
+    "edges": [
+      {
+        "from": 2,
+        "to": 1,
+        "weight": 0.08645341814250511,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2533
+      },
+      {
+        "from": 3,
+        "to": 1,
+        "weight": 0.053873524765917905,
+        "sourceFrame": 2532,
+        "arrivalFrame": 2536
+      },
+      {
+        "from": 4,
+        "to": 1,
+        "weight": 0.12818808204011997,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2532
+      },
+      {
+        "from": 5,
+        "to": 1,
+        "weight": 0.11725225570823482,
+        "sourceFrame": 2534,
+        "arrivalFrame": 2535
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "weight": 0.03550438953613918,
+        "sourceFrame": 2530,
+        "arrivalFrame": 2531
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "weight": 0.08052406948597819,
+        "sourceFrame": 2533,
+        "arrivalFrame": 2534
+      },
+      {
+        "from": 3,
+        "to": 2,
+        "weight": 0.016118190463168675,
+        "sourceFrame": 2532,
+        "arrivalFrame": 2536
+      },
+      {
+        "from": 4,
+        "to": 2,
+        "weight": 0.08092685598125407,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2532
+      },
+      {
+        "from": 5,
+        "to": 2,
+        "weight": 0.1151793834217212,
+        "sourceFrame": 2534,
+        "arrivalFrame": 2535
+      },
+      {
+        "from": 6,
+        "to": 2,
+        "weight": 0.012679960613855222,
+        "sourceFrame": 2530,
+        "arrivalFrame": 2531
+      },
+      {
+        "from": 1,
+        "to": 3,
+        "weight": 0.13869939162374978,
+        "sourceFrame": 2533,
+        "arrivalFrame": 2534
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "weight": 0.0959348172520115,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2533
+      },
+      {
+        "from": 4,
+        "to": 3,
+        "weight": 0.1171443742845798,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2532
+      },
+      {
+        "from": 5,
+        "to": 3,
+        "weight": 0.1491323172083584,
+        "sourceFrame": 2534,
+        "arrivalFrame": 2535
+      },
+      {
+        "from": 6,
+        "to": 3,
+        "weight": 0.05455946340656444,
+        "sourceFrame": 2530,
+        "arrivalFrame": 2531
+      },
+      {
+        "from": 1,
+        "to": 4,
+        "weight": 0.038069869796946425,
+        "sourceFrame": 2533,
+        "arrivalFrame": 2534
+      },
+      {
+        "from": 2,
+        "to": 4,
+        "weight": 0.04583961203969759,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2533
+      },
+      {
+        "from": 5,
+        "to": 4,
+        "weight": 0.10213701173850105,
+        "sourceFrame": 2534,
+        "arrivalFrame": 2535
+      },
+      {
+        "from": 1,
+        "to": 5,
+        "weight": 0.0689858617963365,
+        "sourceFrame": 2533,
+        "arrivalFrame": 2534
+      },
+      {
+        "from": 2,
+        "to": 5,
+        "weight": 0.04417597077289064,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2533
+      },
+      {
+        "from": 3,
+        "to": 5,
+        "weight": 0.04101140712709724,
+        "sourceFrame": 2532,
+        "arrivalFrame": 2536
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "weight": 0.04994760913163054,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2532
+      },
+      {
+        "from": 6,
+        "to": 5,
+        "weight": 0.010003203672294455,
+        "sourceFrame": 2530,
+        "arrivalFrame": 2531
+      },
+      {
+        "from": 1,
+        "to": 6,
+        "weight": 0.18185811443317784,
+        "sourceFrame": 2533,
+        "arrivalFrame": 2534
+      },
+      {
+        "from": 2,
+        "to": 6,
+        "weight": 0.14038277641046368,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2533
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "weight": 0.10284032013112035,
+        "sourceFrame": 2532,
+        "arrivalFrame": 2536
+      },
+      {
+        "from": 4,
+        "to": 6,
+        "weight": 0.11773123212286193,
+        "sourceFrame": 2531,
+        "arrivalFrame": 2532
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "weight": 0.1550800736893119,
+        "sourceFrame": 2534,
+        "arrivalFrame": 2535
+      }
+    ]
+  }
+}

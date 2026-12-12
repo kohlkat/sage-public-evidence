@@ -8,8 +8,8 @@ export default function manifest() {
       "Compare difficult CNC process plans before machine time is committed, with simulation-backed alternatives, evidence, limits, and qualified human review.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8faf7",
-    theme_color: "#071115",
+    background_color: "#101211",
+    theme_color: "#101211",
     icons: [
       {
         src: "/icon.svg",

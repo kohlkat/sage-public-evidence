@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import styles from "../study-register.module.css";
 
 const consentKey = "sage-analytics-consent";
 
@@ -18,7 +19,7 @@ export default function AnalyticsControls() {
   };
 
   return (
-    <div className="privacy-controls">
+    <div className={styles.privacyControls}>
       <p>
         Current browser preference:{" "}
         <strong>
@@ -36,7 +37,6 @@ export default function AnalyticsControls() {
           Decline analytics
         </button>
         <button
-          className="analytics-accept"
           type="button"
           onClick={() => chooseConsent("granted")}
         >

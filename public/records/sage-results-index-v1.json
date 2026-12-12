@@ -1,0 +1,753 @@
+{
+  "schema": "sage-results-index/v1",
+  "publishedOn": "2026-12-12",
+  "evidenceClass": "SIMULATED",
+  "physicalAuthority": "NONE",
+  "scope": "Synthetic studies and their published records. The running state changes. Hashes identify the fixed downloadable files.",
+  "runs": [
+    {
+      "id": "live-factory",
+      "title": "Running six-cell factory",
+      "kind": "running synthetic simulation",
+      "study": "/?film=factory#live-factory",
+      "currentState": "/api/factory/state/",
+      "recordedSample": "/records/sage-live-factory-sample-v1.json",
+      "validation": "/records/sage-live-factory-validation-v1.json"
+    },
+    {
+      "id": "unified-validation",
+      "title": "Unified plant and learning validation",
+      "kind": "matched synthetic controls on a Vast host",
+      "study": "/simulation/#unified-validation",
+      "record": "/records/sage-live-factory-validation-v1.json",
+      "plant": "Node CPU",
+      "audit": "PyTorch cuda",
+      "device": "NVIDIA GeForce RTX 3060",
+      "trials": 48,
+      "seeds": 8,
+      "forecasts": 331776,
+      "donorWeights": 1990656,
+      "cohorts": [
+        {
+          "adaptiveRmse": 0.022891305636645962,
+          "control": "integrated",
+          "disturbance": "shared",
+          "localRmse": 0.024028796294665204,
+          "matched": 50478
+        },
+        {
+          "adaptiveRmse": 0.02402949644993097,
+          "control": "localOnly",
+          "disturbance": "shared",
+          "localRmse": 0.02402949644993097,
+          "matched": 50478
+        },
+        {
+          "adaptiveRmse": 0.023329959383825243,
+          "control": "morphologyOff",
+          "disturbance": "shared",
+          "localRmse": 0.02448945620698355,
+          "matched": 50478
+        },
+        {
+          "adaptiveRmse": 0.024264539630737218,
+          "control": "integrated",
+          "disturbance": "independent",
+          "localRmse": 0.024132700183391382,
+          "matched": 50478
+        },
+        {
+          "adaptiveRmse": 0.024131760673453108,
+          "control": "localOnly",
+          "disturbance": "independent",
+          "localRmse": 0.024131760673453108,
+          "matched": 50478
+        },
+        {
+          "adaptiveRmse": 0.024732500002018022,
+          "control": "morphologyOff",
+          "disturbance": "independent",
+          "localRmse": 0.024596469288592375,
+          "matched": 50478
+        }
+      ]
+    },
+    {
+      "id": "online-morphology",
+      "title": "Online sensor groups and morphology selection",
+      "kind": "saved synthetic observation",
+      "study": "/?film=factory#live-factory",
+      "record": "/records/sage-live-factory-sample-v1.json",
+      "sampledAt": "2026-12-12T09:48:30.879Z",
+      "frame": 2536,
+      "admittedReadings": 13935,
+      "sourceCounts": [
+        2330,
+        2336,
+        2325,
+        2323,
+        2314,
+        2307
+      ],
+      "patterns": 4,
+      "armAlternatives": [
+        "baseline",
+        "alternate"
+      ],
+      "cutterFlutes": [
+        3,
+        5,
+        2,
+        4
+      ],
+      "basis": "Online representation and masked vibration prediction. Fixed-pose arm response matrices and a schematic cutter cost guide subsequent simulated steps.",
+      "historicalCutterIntake": {
+        "record": "/data/sage-public-morphology-intake-v1.json",
+        "statusAsRecorded": "awaiting_reviewed_runs"
+      }
+    },
+    {
+      "id": "paired-factory",
+      "title": "Paired vibration forecasts",
+      "kind": "recorded GPU experiment",
+      "study": "/?film=factory#paired-factory-trial",
+      "record": "/records/sage-paired-factory-v1.json",
+      "unit": "g RMS",
+      "device": "NVIDIA GeForce RTX 3060",
+      "seeds": 32,
+      "conditions": [
+        {
+          "id": "shared",
+          "adaptiveRmse": 0.026523419104863187,
+          "localRmse": 0.02676807344011941,
+          "matched": 26798,
+          "seedsFavoringAdaptive": 23
+        },
+        {
+          "id": "independent",
+          "adaptiveRmse": 0.02779853484967516,
+          "localRmse": 0.026973747249413565,
+          "matched": 26798,
+          "seedsFavoringAdaptive": 0
+        }
+      ],
+      "pairedEffect": {
+        "ci95": [
+          0.0008430571092351523,
+          0.0012892549543375832
+        ],
+        "definition": "Per-seed (local RMSE minus adaptive RMSE) for shared minus independent drift.",
+        "interval": "Two-sided Student t interval across 32 paired seeds; unit g RMS.",
+        "mean": 0.0010661560317863678
+      }
+    },
+    {
+      "id": "fixed-pose-arm",
+      "title": "Fixed-pose arm under cutting force",
+      "kind": "recorded structural solves",
+      "study": "/?film=factory&frame=223&packet=4%3A216#cell-load-study",
+      "record": "/data/sage-public-arm-grid-refinement-v1.json",
+      "packet": "4:216",
+      "frame": 223,
+      "forceN": [
+        43.488889,
+        10.367115,
+        -32.273226
+      ],
+      "grids": [
+        {
+          "stepMm": 24,
+          "displacementUm": {
+            "baseline": 9.255272267360276,
+            "alternate": 7.310809267224234
+          },
+          "candidate": "alternate",
+          "laterWins": 103,
+          "laterLoads": 135
+        },
+        {
+          "stepMm": 16,
+          "displacementUm": {
+            "baseline": 7.929965161489657,
+            "alternate": 6.4837907863546915
+          },
+          "candidate": "alternate",
+          "laterWins": 100,
+          "laterLoads": 135
+        },
+        {
+          "stepMm": 12,
+          "displacementUm": {
+            "baseline": 7.195342349173461,
+            "alternate": 6.0923536148752016
+          },
+          "candidate": "alternate",
+          "laterWins": 99,
+          "laterLoads": 135
+        }
+      ]
+    },
+    {
+      "id": "joint-layouts",
+      "title": "Shoulder, elbow and wrist packages",
+      "kind": "simulation design search",
+      "study": "/research/#arm-joint-search",
+      "record": "/data/sage-public-arm-joint-search-v1.json",
+      "candidates": 1458,
+      "feasible": 144,
+      "pareto": 20
+    },
+    {
+      "id": "cell-sensors",
+      "title": "Six-cell packet benchmark",
+      "kind": "recorded synthetic benchmark",
+      "study": "/?film=factory&frame=223#cell-signal-field",
+      "record": "/data/sage-public-cell-cut-sensors-v1.json",
+      "benchmark": {
+        "matched": 2784,
+        "rmse": {
+          "adaptive": 0.0117938235,
+          "edgeAdaptive": 0.0116815352,
+          "frozen": 0.0179706523,
+          "local": 0.0109238773
+        }
+      },
+      "unit": "g RMS"
+    },
+    {
+      "id": "fusion-campaign",
+      "title": "Asynchronous sensor fusion",
+      "kind": "historical simulated campaign",
+      "study": "/simulation/#campaign-results",
+      "record": "/data/sage-public-fusion-worldsim-v1.json",
+      "episodes": 497834,
+      "workerRuns": 53
+    },
+    {
+      "id": "machining-campaign",
+      "title": "Machining campaign",
+      "kind": "historical simulated campaign",
+      "study": "/evidence/#simulation-results",
+      "record": "/data/sage-public-nvidia-simulation-v1.json",
+      "programs": 2542,
+      "archives": 659
+    }
+  ],
+  "assets": [
+    {
+      "url": "/data/SHA256SUMS.txt",
+      "bytes": 193,
+      "sha256": "a8ce55da3fe574a392d76ddf6a9ab465bb9b633555730efa030dc139288f8a43"
+    },
+    {
+      "url": "/data/sage-public-arm-cutting-loads-v1.json",
+      "bytes": 19907,
+      "sha256": "6ff7d8183fe28fb1042221bb89a8131d5fc305bcfc5431cd680d925baa3d7a9e"
+    },
+    {
+      "url": "/data/sage-public-arm-geometry-study-v1.json",
+      "bytes": 11299,
+      "sha256": "3066bb5744350af6d5846343b9efcb60529f857b7de83e06e8a5306ccd834e6b"
+    },
+    {
+      "url": "/data/sage-public-arm-grid-refinement-v1.json",
+      "bytes": 4498,
+      "sha256": "451ec83b144a4b3ca67589fb7175f75f5d3f578cd81da0de68c2c1764d569a2c"
+    },
+    {
+      "url": "/data/sage-public-arm-joint-search-v1.json",
+      "bytes": 90298,
+      "sha256": "32f813bc5b07d4215a61f00e3271774133ffb892a94d225ad2c79cac7ef786c6"
+    },
+    {
+      "url": "/data/sage-public-arm-load-transfer-v1.json",
+      "bytes": 1075923,
+      "sha256": "3d3aec98d47a21bac0d70034a6a25f22d36dea49f98d237a3d84fdbe70b18e41"
+    },
+    {
+      "url": "/data/sage-public-cell-cut-sensors-v1.json",
+      "bytes": 232767,
+      "sha256": "e14791bdbd3ca3d6ecdd8374b53d7c0b08f064d005d094ad27a34a675880bf85"
+    },
+    {
+      "url": "/data/sage-public-cell-load-path-12mm-v1.json",
+      "bytes": 5861049,
+      "sha256": "f921bf8b3ba95067adfd927ec626388565b093e3402d03ac17aa200642fadfe7"
+    },
+    {
+      "url": "/data/sage-public-cell-load-path-v1.json",
+      "bytes": 3414326,
+      "sha256": "49c04053ada20998eeae37685efb4a1232063c67ce417dff687667975a52e6b5"
+    },
+    {
+      "url": "/data/sage-public-cut-cycle-learning-v1.json",
+      "bytes": 100086,
+      "sha256": "53f1082d142661d50c7cb0694874e4022bb219c83745cc70186c8a88965599e8"
+    },
+    {
+      "url": "/data/sage-public-distributed-learning-v1.json",
+      "bytes": 1872,
+      "sha256": "b67681cca5b61f4b768e2a9c16144c0611f225ceb53d49d07a5c81fe76ea04ff"
+    },
+    {
+      "url": "/data/sage-public-distributed-learning-v2.json",
+      "bytes": 2204,
+      "sha256": "75bf0227fef6dd60d569b2cc2ccb77e3843b2ebc84cf0865d1899068e005f7d2"
+    },
+    {
+      "url": "/data/sage-public-distributed-learning-v3.json",
+      "bytes": 2218,
+      "sha256": "e078b249df4100396ef9118a0840ab56aa7e012cdf428e05d6d5f1d76913043c"
+    },
+    {
+      "url": "/data/sage-public-factory-fusion-v1.json",
+      "bytes": 332312,
+      "sha256": "af19475933416b9356c70e52e2fc00386abdae22b91030a2c462b639969419d1"
+    },
+    {
+      "url": "/data/sage-public-factory-part-cycle-v2.json",
+      "bytes": 183883,
+      "sha256": "dda374307f5689e023b74f8fb19bc528abdd23ca542876601f5c8d19d0d9f8cb"
+    },
+    {
+      "url": "/data/sage-public-fleet-online-v1.json",
+      "bytes": 126485,
+      "sha256": "0a9d0900409fd9ec49957b6a0abb873ec5b0e091cc4d3b1f00d98a3fda0ec8e2"
+    },
+    {
+      "url": "/data/sage-public-fleet-transfer-v1.json",
+      "bytes": 139358,
+      "sha256": "9e3f62b9aef9e9e80f72ce5045634ec2799d0b7cc221699fe4da8e1397cc8593"
+    },
+    {
+      "url": "/data/sage-public-fusion-worldsim-v1.json",
+      "bytes": 4858,
+      "sha256": "60c4ee7f4fd7d94b7a28fab1ca02962a90d7ad404da61acc2673cf1ad86c9e10"
+    },
+    {
+      "url": "/data/sage-public-morphology-intake-v1.json",
+      "bytes": 1484,
+      "sha256": "cf28563ccdae90931c03ad3e3bcfb3f5eec12e601068e4849729b8b8635542aa"
+    },
+    {
+      "url": "/data/sage-public-nvidia-simulation-v1.json",
+      "bytes": 4171,
+      "sha256": "5a05ce9e948d5994fd461948a2d11adf7f114975b8a546f8ad84eee39be27817"
+    },
+    {
+      "url": "/data/sage-public-nvidia-surface-integrity-v1.json",
+      "bytes": 2843,
+      "sha256": "bf3bd81577d1b039c47aac67f72ed6ab17f3adc06a88e1de7e313140bbc1b93f"
+    },
+    {
+      "url": "/data/sage-public-record-checksums-v1.txt",
+      "bytes": 2383,
+      "sha256": "c5b6a4c3f1bae1d707a243593e75f6838e247611f944f451da2a38f0f214d7f7"
+    },
+    {
+      "url": "/data/sage-public-simulation-v1.csv",
+      "bytes": 7328,
+      "sha256": "8f78ce451a490709007a8aa1ea1809ee6f3857e31ff7e485e61a9897e0ffc860"
+    },
+    {
+      "url": "/data/sage-public-simulation-v1.json",
+      "bytes": 43876,
+      "sha256": "89157e7f2d004c183bedc250e8b003b0f552506dbcb8c6cc4fdd3418bfadaaa2"
+    },
+    {
+      "url": "/data/sage-public-whole-arm-topology-v1.json",
+      "bytes": 733422,
+      "sha256": "ccbbd8ff5b55cd810c5e665b47455f38d607f36638f797e4ac0c563e867d642a"
+    },
+    {
+      "url": "/media/README.md",
+      "bytes": 979,
+      "sha256": "ae39dd8d6ca6480f188abb4577be79c208d8b07fb47d4d79318132bed2f4d329"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-00-section-v1.webp",
+      "bytes": 34098,
+      "sha256": "792f160a65de309dcb5237c699aff816103883f1a87928e11596c6d35356a6f9"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-00-solid-v1.webp",
+      "bytes": 40370,
+      "sha256": "7b8af553eec0fcc3fe88557d81f08f6cece43afdceeb251448b9280daa974280"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-02-section-v1.webp",
+      "bytes": 34150,
+      "sha256": "a487e3c7ae3ef76cc270f4be8398423e7d1c16319a0bdc07f139b72ec12e260d"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-02-solid-v1.webp",
+      "bytes": 40062,
+      "sha256": "923ada6afdd89afc8758fa17e176a1245926693d866abbadc8b3d17d3fa40ddc"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-07-section-v1.webp",
+      "bytes": 40424,
+      "sha256": "6ec565c3070684d61bd1316de43e044ae9059e0d399b27564a89e101ba58a0c4"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-07-solid-v1.webp",
+      "bytes": 37308,
+      "sha256": "5bae349b604fd0cf68b0d9e87fc272332abc8f720d5e711d4563a6c03f165b30"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-14-section-v1.webp",
+      "bytes": 41138,
+      "sha256": "1178a54991a4ec45943fc2b901442e9f4b60077a4a06462a274f8a6c36513614"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-alternate-14-solid-v1.webp",
+      "bytes": 37500,
+      "sha256": "8e3c3a505801df1108afd845c615ed33990153eab348878f7a8e760ecf16c445"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-00-section-v1.webp",
+      "bytes": 34098,
+      "sha256": "e1a7d2d9b5978bd8a430c404d8a6cb166074a28d98872d740ec2fb8a5f128d21"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-00-solid-v1.webp",
+      "bytes": 40368,
+      "sha256": "26688b8192020667559f114839f2d2be7f7b8b25938a8bc3440e839213109db9"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-02-section-v1.webp",
+      "bytes": 34148,
+      "sha256": "4524ed3c00932e26bf6a2068268eb296e3ae5bcd5761b854720c9dd93c5ea74f"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-02-solid-v1.webp",
+      "bytes": 40082,
+      "sha256": "10ddb8d56d25922797b68a39dcbc2ad6a4f48f8fcaff603e461ec781b4c536d5"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-07-section-v1.webp",
+      "bytes": 40672,
+      "sha256": "9f6601c0af8f420dac291025aa0cd5b82d9de27ebc7685de8c150faefe283a52"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-07-solid-v1.webp",
+      "bytes": 38288,
+      "sha256": "9e5927d63bdd8af1bc672dc232332b036b0045ce7dd676afab78a71bdd40f6b7"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-14-section-v1.webp",
+      "bytes": 41032,
+      "sha256": "37fedc11b5312c77ec0f5ca934238c2d1ff15746735fd175adae76c28d8527a0"
+    },
+    {
+      "url": "/media/sage-cell-load-12mm-baseline-14-solid-v1.webp",
+      "bytes": 37444,
+      "sha256": "3a7c43e398618a760c95efaa58ca7f8a9a0bd67b85a8553db2dd88c2493bcf63"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-00-section-v1.webp",
+      "bytes": 35228,
+      "sha256": "3e8a465c895c56719f378c1ef498c4c3ed1b701bf5b44dc376b6ea437cf34d32"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-00-solid-v1.webp",
+      "bytes": 38458,
+      "sha256": "def9d5fcc5f466f8cf8a704eae3f7dc55b12956986ca638883c54e2047958b75"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-02-section-v1.webp",
+      "bytes": 35376,
+      "sha256": "3adf7b0d17bc774aa0125777af46fc4972c4c9a24401b1424e082ff79fd47ba8"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-02-solid-v1.webp",
+      "bytes": 38650,
+      "sha256": "91caf9c9d1bbd1e21df8bb3d880f038996d7c82a5be7a6e95971ad2636320dfd"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-07-section-v1.webp",
+      "bytes": 40900,
+      "sha256": "8c0458867bd2200848dc8f687b8b405baac232fdff30068e685600c6c17f9e73"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-07-solid-v1.webp",
+      "bytes": 36668,
+      "sha256": "aeaf3fb6cce304bd07192986223bf6154d2e94f0f72eb687fde2ec1e74bc3f07"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-14-section-v1.webp",
+      "bytes": 42490,
+      "sha256": "91ad7ebfd59f0d81ddb2c05d65a49734869ba0833272202562bead3ef2d547e1"
+    },
+    {
+      "url": "/media/sage-cell-load-alternate-14-solid-v1.webp",
+      "bytes": 37050,
+      "sha256": "e6e76154a01eafb37c3977372b6107ea45d73c20788f11ce2b0cabda5978f669"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-00-section-v1.webp",
+      "bytes": 35228,
+      "sha256": "3e8a465c895c56719f378c1ef498c4c3ed1b701bf5b44dc376b6ea437cf34d32"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-00-solid-v1.webp",
+      "bytes": 38474,
+      "sha256": "025161b99f506e42eac05999785da5c96108d72a9d88bd1403152360cbc61390"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-02-section-v1.webp",
+      "bytes": 35376,
+      "sha256": "d1591d4a6449da1510b75b585cf117e9ff64f39f2c668b7458267d8f66c71150"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-02-solid-v1.webp",
+      "bytes": 38620,
+      "sha256": "c66125c81e96683eb2908d02b730b77e71a45ee9d6a445fae4fe8e231b2f77c2"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-07-section-v1.webp",
+      "bytes": 41440,
+      "sha256": "0c56b0f7bdd48a5225fa87d129cb0e8233ae4910eeeeabeab9bcc743022ea61a"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-07-solid-v1.webp",
+      "bytes": 37102,
+      "sha256": "dab9102c48222a9f64193463e29bf6c8f35e8f9b8ca57d7c9ae07410ef2ed1c0"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-14-section-v1.webp",
+      "bytes": 41888,
+      "sha256": "01a54e57751a9c413887ae50f634671964cb2118e8647ae7cdb8befd64e1e3cf"
+    },
+    {
+      "url": "/media/sage-cell-load-baseline-14-solid-v1.webp",
+      "bytes": 37704,
+      "sha256": "c73bb567878c329a3d72db4d65a6356a2ab8ac8283bedc27bdf1468eaf2610ca"
+    },
+    {
+      "url": "/media/sage-distributed-learning-captions-v1.vtt",
+      "bytes": 113,
+      "sha256": "836702cb7815b1784498db14d883b5462cc9313527d7b01680cab47174f8fc94"
+    },
+    {
+      "url": "/media/sage-distributed-learning-captions-v2.vtt",
+      "bytes": 113,
+      "sha256": "836702cb7815b1784498db14d883b5462cc9313527d7b01680cab47174f8fc94"
+    },
+    {
+      "url": "/media/sage-distributed-learning-captions-v3.vtt",
+      "bytes": 161,
+      "sha256": "2ac169080783f7d8e55531c2e4cb722306f9d939a1fdaee4ec12aaf104b7361a"
+    },
+    {
+      "url": "/media/sage-distributed-learning-manifest-v1.json",
+      "bytes": 1158,
+      "sha256": "e26edc38ee45762218599ca7669ba238171b4dfaddd84f4f6cd81c6fdc9afd49"
+    },
+    {
+      "url": "/media/sage-distributed-learning-manifest-v2.json",
+      "bytes": 1786,
+      "sha256": "99e96223f530f6d805f8500122a2ddab25c6df3c3ebab2eac45590c056d245d9"
+    },
+    {
+      "url": "/media/sage-distributed-learning-manifest-v3.json",
+      "bytes": 2078,
+      "sha256": "600458ad0e3e9a735394785651c822cb8814bfc4731e0f29ab386e0de335c762"
+    },
+    {
+      "url": "/media/sage-distributed-learning-poster-v1.jpg",
+      "bytes": 41821,
+      "sha256": "450ca4db73770004a451ec651cba8f95ac41969b2784c1cfbdc13fd857ee04dc"
+    },
+    {
+      "url": "/media/sage-distributed-learning-poster-v2.jpg",
+      "bytes": 174376,
+      "sha256": "490ecc0df9e347f59c8d1a558d71915e91b699e029924f30513212522310f40f"
+    },
+    {
+      "url": "/media/sage-distributed-learning-poster-v3.jpg",
+      "bytes": 150189,
+      "sha256": "84a05fd60dd436d598535872d0ea9a775738a89768beaf9fe147c8ebf3c51396"
+    },
+    {
+      "url": "/media/sage-distributed-learning-v1.mp4",
+      "bytes": 804767,
+      "sha256": "053545c0aed23c7975ae303822aa21b8b9d35872fc93c360bf04dd73552235c1"
+    },
+    {
+      "url": "/media/sage-distributed-learning-v2.mp4",
+      "bytes": 2923412,
+      "sha256": "a7c9170e45b3688bfdc0da31b094a0a1cf3b9e18ad067d690cbc3f6fa5cd0cf4"
+    },
+    {
+      "url": "/media/sage-distributed-learning-v3.mp4",
+      "bytes": 4248566,
+      "sha256": "d47e04587dd4252dc20ced3f78a2431d12b164624e4bcbdff9af07e8e33e8ca0"
+    },
+    {
+      "url": "/media/sage-isaac-capture-manifest-v4.json",
+      "bytes": 8265,
+      "sha256": "d1e4327585d9c4004038ef12732ae8b23da0cd3efe55b3c2b598f77722e6682d"
+    },
+    {
+      "url": "/media/sage-isaac-capture-manifest-v5.json",
+      "bytes": 11346,
+      "sha256": "65f5b9d8e927063060e1e5a436c90b542307f743e5acb8962d9fc44062c1c965"
+    },
+    {
+      "url": "/media/sage-isaac-distributed-capture-manifest-v3.json",
+      "bytes": 3781,
+      "sha256": "1004acb9c305a7926637f0cb485accdc02e706686f9a49ecd94768f54db4e76e"
+    },
+    {
+      "url": "/media/sage-simulation-replay-captions-v4.vtt",
+      "bytes": 558,
+      "sha256": "f87685098c89127f974d376ef22d9426e99296a1991239e49a6691970e6ea2d8"
+    },
+    {
+      "url": "/media/sage-simulation-replay-captions-v5.vtt",
+      "bytes": 716,
+      "sha256": "e7d0156c73be807436eb7f3587a7ee0ebd6d49fd4be319caef3a95ab93e071da"
+    },
+    {
+      "url": "/media/sage-simulation-replay-manifest-v4.json",
+      "bytes": 2616,
+      "sha256": "0d8feaa7295f06498a5dc76cab4aa2c14e4d4180c45bcd8f46248aaaf42b3c31"
+    },
+    {
+      "url": "/media/sage-simulation-replay-manifest-v5.json",
+      "bytes": 3025,
+      "sha256": "ff4079f68a7521eacb0fe7bffe95d20a74af195f2a7fbe0617edb33ac8afaef5"
+    },
+    {
+      "url": "/media/sage-simulation-replay-poster-v4.jpg",
+      "bytes": 45255,
+      "sha256": "9315e1aeaaabfe341134e5e4b6363f2e9ee13627a8d24a796397fa10737bbfec"
+    },
+    {
+      "url": "/media/sage-simulation-replay-poster-v5.jpg",
+      "bytes": 109011,
+      "sha256": "75b3ce478c57d61b5fcb8dbe973d1021f56e3be446106bb95b69d3bd991a8ad7"
+    },
+    {
+      "url": "/media/sage-simulation-replay-v4.mp4",
+      "bytes": 5213016,
+      "sha256": "603d63ba31a67646bfa9c7339435ce4fdccae65da30f03f8b0590e4e2c683839"
+    },
+    {
+      "url": "/media/sage-simulation-replay-v5.mp4",
+      "bytes": 13676049,
+      "sha256": "ad17b9a8e649cdc82fb2db0f6cb1491b37a32d0aa4e9ee8efa89b24f134f9918"
+    },
+    {
+      "url": "/media/sage-warehouse-fleet-captions-v1.vtt",
+      "bytes": 818,
+      "sha256": "1e1ccbc54b9327e5b0fd6c37fd1e016ff51275580b1a15dce07f8eb2e7489478"
+    },
+    {
+      "url": "/media/sage-warehouse-fleet-manifest-v1.json",
+      "bytes": 4073,
+      "sha256": "445208a5f1906d88fb5c0ec05a1d281d90849e8e89c8d8269f4483cd74d8c538"
+    },
+    {
+      "url": "/media/sage-warehouse-fleet-poster-v1.jpg",
+      "bytes": 187109,
+      "sha256": "00d59c906a958ca513f119223e2c37c4684af60e02fc84644d59414995cdc449"
+    },
+    {
+      "url": "/media/sage-warehouse-fleet-v1.mp4",
+      "bytes": 11399656,
+      "sha256": "5427e393d832ce297b32bba6e06ff680d8579cf4a26cd630ac960dcd5fa1787d"
+    },
+    {
+      "url": "/media/sage-warehouse-fusion-captions-v3.vtt",
+      "bytes": 891,
+      "sha256": "e7d9399045ca837bd10a562642cad007a17d3a5e44d0723d753796f542c4b874"
+    },
+    {
+      "url": "/media/sage-warehouse-fusion-manifest-v3.json",
+      "bytes": 2118,
+      "sha256": "4f7d3199493080299cc37747331911725e6e7d50cc155914acb3b01f69f8237d"
+    },
+    {
+      "url": "/media/sage-warehouse-fusion-poster-v3.jpg",
+      "bytes": 373675,
+      "sha256": "b0da17863d0426bd5ba6719915c848c5ef81b8722cf18805f2af0bdc39113209"
+    },
+    {
+      "url": "/media/sage-warehouse-fusion-v3.mp4",
+      "bytes": 22424311,
+      "sha256": "b60d84705c73c4c5122037346939c33ed6dc96dba0ea4e076e1a726b54abaa8a"
+    },
+    {
+      "url": "/media/sage-warehouse-part-cycle-captions-v2.vtt",
+      "bytes": 863,
+      "sha256": "c3ebbf51b005f41efce3de7e7247206015081107a5ad8d464edf6cb2c370692b"
+    },
+    {
+      "url": "/media/sage-warehouse-part-cycle-manifest-v2.json",
+      "bytes": 1722,
+      "sha256": "b364f3c4bc16f9c1321124acb0a12b29181225cef117a0f6e4686882a25d2471"
+    },
+    {
+      "url": "/media/sage-warehouse-part-cycle-poster-v2.jpg",
+      "bytes": 125313,
+      "sha256": "da727813e6dcac0bc7bc0914e2c1ec7e624214cf3e585975a9ffb65e556051a3"
+    },
+    {
+      "url": "/media/sage-warehouse-part-cycle-v2.mp4",
+      "bytes": 9768555,
+      "sha256": "d26ec4284c4380e5979f5f473e8be3a57d040f4f55688a2d734ef51aea495bdf"
+    },
+    {
+      "url": "/media/sage-whole-arm-gpu-capture-v1.json",
+      "bytes": 6157,
+      "sha256": "6c50f7b4ffe79f4c052b2edfb0c73c975f391eee45bd9ee1caa9002e82a3cfb1"
+    },
+    {
+      "url": "/media/sage-whole-arm-gpu-descriptions-v1.vtt",
+      "bytes": 660,
+      "sha256": "2b364213fd0d0a8c08e8a766fb812c372ca8e0095d89f4ddee73994bf9bb325e"
+    },
+    {
+      "url": "/media/sage-whole-arm-gpu-poster-v1.jpg",
+      "bytes": 45460,
+      "sha256": "5981e8e0050a3ce3269b305ec3701455251f9ccec82f8c85f2732d0bceea1914"
+    },
+    {
+      "url": "/media/sage-whole-arm-gpu-replay-v1.mp4",
+      "bytes": 1383769,
+      "sha256": "fd989dfdee8793bdcc4f69b353e65ec97d4a7dc87527c0d84f74c3587428ebfd"
+    },
+    {
+      "url": "/media/third-party/noirlab-machine-shop-360-4096.jpg",
+      "bytes": 1987749,
+      "sha256": "81567867610c186e79157077c2e758cca109d3c5048882ebfc6e227f017bc76f"
+    },
+    {
+      "url": "/media/third-party/noirlab-machine-shop-credit.md",
+      "bytes": 588,
+      "sha256": "f3556d285194f1f55424beea7c3add848897d4a2eefb7370ddfe5e73f7f92cd7"
+    },
+    {
+      "url": "/records/sage-execution-v1.json",
+      "bytes": 16677,
+      "sha256": "48cf1b07d8e4930685b164a1c681b19a19e2df059a024e9da5c738b9c3fc88a9"
+    },
+    {
+      "url": "/records/sage-live-factory-sample-v1.json",
+      "bytes": 38169,
+      "sha256": "b2751ed1a2eab7f9d6a5e276e5ba206d087cbfbb331935eaf9ed6eb200a81ca7"
+    },
+    {
+      "url": "/records/sage-live-factory-validation-v1.json",
+      "bytes": 5741,
+      "sha256": "33ead18651e6d86a94b906e918959ddde4b2fd4a905a774d1ee15a6f8e1ea9d2"
+    },
+    {
+      "url": "/records/sage-paired-factory-v1.json",
+      "bytes": 311799,
+      "sha256": "932bb90a8ea93385d257c2a050a21bd5f7779cee5aa2f42ae1a3eadc4df0f219"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ const outPath = outArg ? outArg.slice(6) : null;
 
 const textExt = new Set([
   ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".json", ".md", ".css",
-  ".html", ".txt", ".vtt", ".yml", ".yaml", ".svg", ".csv", ".webmanifest",
+  ".py", ".html", ".txt", ".vtt", ".yml", ".yaml", ".svg", ".csv", ".webmanifest",
 ]);
 
 const patterns = [

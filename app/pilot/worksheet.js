@@ -33,11 +33,10 @@ export default function PilotWorksheet() {
     link.download = "sage-pilot-scope.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMessage("Worksheet download requested. Nothing was submitted. Keep the file for your pilot scoping discussion.");
+    setMessage("Worksheet download requested. Keep the JSON file for the scoping discussion.");
   }
   return (
     <form className={styles.form} onSubmit={download} onReset={() => setMessage("")}>
-      <h2>Your pilot scope</h2>
       {fields.map(([key, label, max, hint]) => (
         <div key={key} className={styles.field}>
           <label htmlFor={key}>{label}</label>
@@ -47,8 +46,8 @@ export default function PilotWorksheet() {
             : <input id={key} name={key} maxLength={max} required aria-describedby={`${key}-hint`} />}
         </div>
       ))}
-      <p className={styles.note}>A reference records a declaration; it does not verify permission. Form values stay on this page until you clear, reload, or leave. Download saves a local JSON file.</p>
-      <div className={styles.actions}><button className="button" type="submit">Download scope worksheet</button><button type="reset" className={styles.clear}>Clear form</button></div>
+      <p className={styles.note}>Use nonconfidential descriptions. Entries stay in this tab until you clear, reload, or leave. Download saves a local JSON file.</p>
+      <div className={styles.actions}><button type="submit">Download scope worksheet</button><button type="reset" className={styles.clear}>Clear form</button></div>
       <p role="status" aria-live="polite" className={styles.status}>{message}</p>
       <noscript>Enable JavaScript to download a worksheet, or use the scoping email link below.</noscript>
     </form>

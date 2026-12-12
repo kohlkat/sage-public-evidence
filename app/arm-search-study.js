@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { armCandidates, armStudy, bestArmIndex, interpolateArm } from "./arm-search-model";
-import { ArmGpuReplay } from "./arm-gpu-replay";
 import { ArmLoadTransfer } from "./arm-load-transfer";
 import { ArmJointSearch } from "./arm-joint-search";
 import { drawArmSearch } from "./arm-search-drawing";
@@ -131,7 +130,7 @@ export function ArmSearchStudy() {
           <p>Loads from three simulated milling operations drive the mesh search. The joint centers and tool flange stay fixed.</p>
         </header>
 
-        <ArmGpuReplay />
+        <a href="/?film=arm#simulation">Watch the fixed-pose topology film ↗</a>
         <ArmLoadTransfer />
         <ArmJointSearch />
 

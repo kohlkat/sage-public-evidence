@@ -17,11 +17,14 @@
     "check:fleet-transfer": "node scripts/generate-fleet-transfer.mjs --check",
     "check:fleet-online": "node scripts/generate-fleet-online.mjs --check",
     "check:seo": "node scripts/verify-static-export.mjs",
-    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run check:arm-joints && npm run check:fleet-transfer && npm run check:fleet-online && npm run build && npm run check:seo && npm run check:export-integrity",
-    "check:export-integrity": "node scripts/test-export-integrity.mjs"
+    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run check:arm-joints && npm run check:fleet-transfer && npm run check:fleet-online && npm run check:live && npm run check:results && SAGE_ARCHIVE_CHECK=1 npm run build && npm run check:seo && npm run check:export-integrity",
+    "check:export-integrity": "node scripts/test-export-integrity.mjs",
+    "check:live": "node --test scripts/test-live-factory.mjs scripts/test-live-morphology.mjs scripts/test-live-relay.mjs",
+    "check:results": "node scripts/generate-results-index.mjs --check"
   },
   "dependencies": {
     "@react-spring/web": "^10.1.2",
+    "@vercel/functions": "^4.0.0",
     "animejs": "3.2.2",
     "gsap": "^3.15.0",
     "motion": "^13.4.2",

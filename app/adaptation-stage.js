@@ -152,7 +152,7 @@ export function AdaptationStage({ sensorModel, onInspect }) {
               <input type="range" min="1" max={samples.length} value={sampleIndex + 1} aria-label="Sensor replay sample" aria-valuetext={`Sample ${sampleIndex + 1} of ${samples.length}, ${snapshot.status}`} onChange={e => { setAllowed(false); seek(Number(e.target.value) - 1); }} />
             </div>
           </div>
-          <figcaption>Three nearby arrivals within ten samples confirm a group in this synthetic trace.</figcaption>
+          <figcaption>Axes show simulated load and vibration. Three nearby arrivals in ten samples confirm a group.</figcaption>
           <button className={panel.inspect} type="button" onClick={() => { setAllowed(false); onInspect(sampleIndex); }}>Compare this sample <span aria-hidden="true">↓</span></button>
         </figure>
         <figure className={panel.morph} id="morphology">
@@ -162,7 +162,7 @@ export function AdaptationStage({ sensorModel, onInspect }) {
           <div className={panel.options} role="group" aria-label="Cutter candidates">
             {candidates.map((entry, index) => <button type="button" key={entry.flutes} aria-pressed={index === model.index} aria-label={`View cutter candidate ${index + 1}`} onClick={() => select(index)}>{String(index + 1).padStart(2, "0")}</button>)}
           </div>
-          <figcaption>Independent geometry study of cutter profiles and internal layouts.</figcaption>
+          <figcaption>Schematic cutter candidates vary flute geometry, motor spacing and bearing support.</figcaption>
         </figure>
       </div>
     </section>

@@ -16,18 +16,11 @@ npm run dev
 
 ## Product journey
 
-The homepage still opens on a decision a manufacturer can defend, then leads
-with the direction SAGE is actually built toward: continuous unsupervised
-adaptation on raw sensor windows and simulation. That story covers latent
-reconstruction, masked prediction, energy-based density, online clustering,
-and next-step prediction, plus unsupervised search of flute geometry and
-internal layout scales. The closed physical gate remains visible as today's
-operational limit, not as the permanent product definition.
+The original Isaac v5 machining film opens the site. Enter the live factory to see six simulated cells exchange delayed sensor readings, make local and peer-assisted forecasts, and adapt their next simulated plans. All visitors inspect the same line. The current state comes from a continuously running synthetic producer. The read-only public response at `/api/factory/state` advances the producer’s latest checkpoint on the same deterministic clock. It returns HTTP 503 when that checkpoint expires. Private producer state and pending observations stay out of the response.
 
-Simulation, open-data research, and the five public-safe assurance checks
-still support that story. Every published campaign number stays labeled
-SIMULATED. The site does not claim physical actuation, measured surface
-quality, or a finished density model.
+The separate RTX trial compares local and adaptive forecasting under shared and independent drift across 32 paired synthetic seeds. Open the evidence register for the numerical records, archived films and checksums. The simulation archive contains the original 120-sample teaching trace.
+
+`npm run verify` builds and verifies the offline evidence export. `npm run build` builds the production site including its live API. A static archive can display the records without a publisher. Live synthetic state requires the running producer and its authenticated relay.
 
 ## Higher-fidelity morphology results
 

@@ -53,6 +53,18 @@ for (const fileName of files) {
   assert.ok(fs.readFileSync(path.join(sourceDirectory, fileName)).equals(sourceBytes),
     `Reviewed source changed: ${fileName}`);
 }
+const pairedFile = path.resolve("out/records/sage-paired-factory-v1.json");
+const pairedOriginal = fs.readFileSync(pairedFile);
+try {
+  const altered = JSON.parse(pairedOriginal);
+  altered.conditions[0].scores.adaptiveRmse = 0;
+  fs.writeFileSync(pairedFile, JSON.stringify(altered));
+  const tampered = verify();
+  assert.notEqual(tampered.status, 0, "Verifier accepted fabricated paired-trial improvement");
+  assert.match(tampered.stderr, /Paired factory export differs from the reviewed GPU output/);
+} finally {
+  fs.writeFileSync(pairedFile, pairedOriginal);
+}
 const restored = verify();
 assert.equal(restored.status, 0, restored.stderr || restored.stdout);
-console.log(`Export integrity regression passed: ${files.length} altered downloads rejected; original copies restored.`);
+console.log(`Export integrity regression passed: ${files.length + 1} altered downloads rejected; original copies restored.`);

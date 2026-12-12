@@ -1,4 +1,21 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-regular.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
 :root {
+  --sage-display: "Instrument Serif", Georgia, serif;
+  --sage-ground: #101211;
+  --sage-surface: #191c1a;
+  --sage-text: #f4f2e9;
+  --sage-muted: #b5b9af;
+  --sage-rule: #41453e;
+  --sage-accent: #e9ed75;
+  --sage-gutter: clamp(20px, 4.5vw, 80px);
+  --sage-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sage-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ink: #071115;
   --ink-soft: #122127;
   --slate: #52656c;
@@ -1846,4 +1863,9 @@ footer p {
   50% {
     box-shadow: 0 0 0 7px rgba(25, 215, 208, 0.05);
   }
+}
+
+html:has(header[data-secondary]) { scroll-behavior: auto; scroll-padding-top: 76px; }
+@media (max-width: 650px) {
+  html:has(header[data-secondary]) { scroll-padding-top: 62px; }
 }

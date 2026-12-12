@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject, type MouseEvent } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject, type MouseEvent } from "react";
 import { FactoryFusion, useFilmFrame } from "./factory-fusion";
 import { FactorySignalField } from "./factory-signal-field";
+import { PairedFactoryTrial } from "./paired-factory-trial";
 import { CellLoadStudy } from "./cell-load-study";
 import { FactoryReplayContext, PartReadout } from "./factory-replay";
 import styles from "./exhibit.module.css";
+
+const LiveFactory = dynamic(() => import("./live-factory").then(module => module.LiveFactory), {
+  loading: () => <p className={styles.liveLoading} role="status">Opening live factory…</p>,
+});
 
 type Chapter = readonly [start: number, label: string];
 type Film = {
@@ -19,7 +25,6 @@ type Film = {
   detail?: string;
   heading?: string;
   chapters?: readonly Chapter[];
-  evidence?: readonly [href: string, label: string];
 };
 
 function replay(version: string, title: string): Film {
@@ -32,11 +37,10 @@ function replay(version: string, title: string): Film {
   };
 }
 
-function distributed(version: string, detail: string): Film {
+function distributed(version: string, title: string, detail: string): Film {
   return {
     id: `distributed-${version}`,
-    title: `Distributed learning ${version}`,
-    heading: "Fleet learning studies",
+    title,
     detail,
     renderer: version === "v3" ? "NVIDIA Isaac Sim" : "WebGL teaching render",
     src: `/media/sage-distributed-learning-${version}.mp4`,
@@ -50,7 +54,6 @@ const showcase: Film = {
   ...replay("v5", "CNC and robot teaching replay"),
   chapters: [[0, "CNC circle"], [20, "CNC rectangle"], [40, "CNC slot"], [60, "Robot circle"], [80, "Robot rectangle"], [100, "Robot slot"]],
   heading: "CNC and robot machining",
-  evidence: ["/?film=factory&frame=223#cell-signal-field", "Trace Cell 04’s cut"],
 };
 const warehouseOverview: Film = {
   id: "warehouse-overview", title: "Proposed learning factory", renderer: "Proposed factory · RTX",
@@ -60,7 +63,6 @@ const warehouseOverview: Film = {
   captions: "/media/sage-warehouse-fleet-captions-v1.vtt",
   record: "/media/sage-warehouse-fleet-manifest-v1.json",
   chapters: [[0, "Warehouse"], [3.8, "Machining"], [7.9, "Tool change"], [13.4, "Conveyor handoff"], [18.3, "Arm cutaway"], [23, "Edge-to-fusion"]],
-  evidence: ["#factory", "Trace the sensor path"],
 };
 const warehouseOriginal: Film = {
   id: "warehouse-original", title: "Cell 02 part cycle", renderer: "ABB IRB 7600 · RTX",
@@ -70,7 +72,6 @@ const warehouseOriginal: Film = {
   captions: "/media/sage-warehouse-part-cycle-captions-v2.vtt",
   record: "/media/sage-warehouse-part-cycle-manifest-v2.json",
   chapters: [[0, "Machining"], [11, "Tool exchange"], [14, "Inspection"], [16, "Pickup"], [19, "Conveyor"]],
-  evidence: ["#factory-fusion", "Trace the fleet signals"],
 };
 const warehouse: Film = {
   ...warehouseOriginal,
@@ -79,7 +80,6 @@ const warehouse: Film = {
   poster: "/media/sage-warehouse-fusion-poster-v3.jpg",
   captions: "/media/sage-warehouse-fusion-captions-v3.vtt",
   record: "/media/sage-warehouse-fusion-manifest-v3.json",
-  evidence: ["#cell-signal-field", "Follow the cutting signals"],
 };
 const arm: Film = {
   id: "arm", title: "Fixed-pose topology search", renderer: "RTX capture",
@@ -89,27 +89,38 @@ const arm: Film = {
   captions: "/media/sage-whole-arm-gpu-descriptions-v1.vtt",
   record: "/media/sage-whole-arm-gpu-capture-v1.json",
   chapters: [[0, "Whole arm"], [6, "Shoulder"], [10, "Elbow"], [14, "Wrist"], [18, "Final mesh"]],
-  evidence: ["/?film=factory#cell-load-study", "Inspect the fixed-pose search"],
 };
 const distributedFilms = [
-  distributed("v1", "40 cells · WebGL"),
-  distributed("v2", "40 cells · WebGL shop view"),
-  distributed("v3", "40 cells · Isaac Sim"),
+  distributed("v1", "Distributed v1 · Packet flow", "40 cells · WebGL"),
+  distributed("v2", "Distributed v2 · Shop floor", "40 cells · WebGL shop view"),
+  distributed("v3", "Distributed v3 · Isaac Sim factory", "40 cells · Isaac Sim"),
 ];
 const archive = replay("v4", "CNC + robot replay v4");
 
-const featured = [
-  [showcase, "Machining replay"], [warehouse, "Six-cell factory"], [arm, "Arm design"],
-  ...distributedFilms.map((film, index) => [film, `Distributed v${index + 1}`] as const),
-] as const;
 const films = [showcase, warehouse, arm, ...distributedFilms, archive, warehouseOriginal, warehouseOverview];
-const studio = [
-  ["films", "Films", "#simulation"],
-  ["signals", "Fleet signals", "#cell-signal-field"],
-  ["arm", "Arm search", "#cell-load-study"],
-  ["adaptation", "Cutter & feed", "#adaptation"],
+const studyViews = [
+  ["live", "Live line", "live-factory"],
+  ["trial", "RTX trial", "paired-factory-trial"],
+  ["signals", "Cut signals", "cell-signal-field"],
+  ["arm", "Arm search", "cell-load-study"],
 ] as const;
+const liveHref = "/?film=factory#live-factory";
+const trialHref = "/?film=factory#paired-factory-trial";
+const trialRecord = "/records/sage-paired-factory-v1.json";
+
+function subscribeToMotion(update: () => void) {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  preference.addEventListener("change", update);
+  return () => preference.removeEventListener("change", update);
+}
+
+function clock(seconds: number) {
+  const elapsed = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
+  return String(Math.floor(elapsed / 60)).padStart(2, "0") + ":" + String(elapsed % 60).padStart(2, "0");
+}
+
 const scenes: Record<string, string> = {
+  "live-factory": "live", "paired-factory-trial": "trial",
   "cell-signal-field": "signals", "cell-load-study": "arm", "factory-fusion": "fusion",
   "factory": "benchmarks", "cut-cycle": "benchmarks", "fleet-transfer": "benchmarks",
   "adaptation": "adaptation", "morphology": "adaptation", "plan-comparison": "adaptation",
@@ -126,12 +137,13 @@ function readLocation(url: URL) {
   const scene = Object.hasOwn(scenes, anchor) ? scenes[anchor] : "films";
   const slug = url.searchParams.get("film");
   let film = slug === "factory" ? warehouse : slug === "factory-original" ? warehouseOriginal : films.find(item => item.id === slug) ?? showcase;
-  if (scene === "arm" || scene === "signals" || (scene === "fusion" && film !== warehouseOriginal)) film = warehouse;
+  if (studyViews.some(([id]) => id === scene) || (scene === "fusion" && film !== warehouseOriginal)) film = warehouse;
   const requested = url.searchParams.get("frame") ?? "";
-  const frame = film === warehouse && /^\d{1,3}$/.test(requested) && Number(requested) < 576 ? Number(requested) : null;
+  const recordedClock = scene !== "live" && scene !== "trial" && film === warehouse;
+  const frame = recordedClock && /^\d{1,3}$/.test(requested) && Number(requested) < 576 ? Number(requested) : null;
   const key = url.searchParams.get("packet") ?? "";
   const packet = frame !== null && /^[1-6]:\d{1,3}$/.test(key) ? key : null;
-  const grid: 12 | 16 = url.searchParams.get("grid") === "16" ? 16 : 12;
+  const grid: 12 | 16 = recordedClock && url.searchParams.get("grid") === "16" ? 16 : 12;
   return { anchor, scene, film, frame, packet, grid };
 }
 
@@ -143,7 +155,9 @@ function FactoryStudy({ video, fallback, scene, packet, grid, onGridChange, onSe
   return scene === "arm" ? <CellLoadStudy frame={frame} grid={grid} onGridChange={onGridChange} packetId={packet} onSeek={onSeek} /> : <FactorySignalField frame={frame} packetId={packet} onSeek={onSeek} />;
 }
 
-export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks: ReactNode; adaptation: ReactNode; downloads: ReactNode }) {
+type PairedFinding = { seeds: number; shared: string; independent: string; device: string };
+
+export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: ReactNode; adaptation: ReactNode; paired: PairedFinding }) {
   const [route, setRoute] = useState({ anchor: "", scene: "films", film: showcase, frame: null as number | null, packet: null as string | null, grid: 12 as 12 | 16 });
   const { film, scene } = route;
   const [chapter, setChapter] = useState(0);
@@ -152,9 +166,15 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
   const [failed, setFailed] = useState(false);
   const [factoryFrame, setFactoryFrame] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const headingRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const libraryRef = useRef<HTMLDetailsElement>(null);
+  const lastFullFilm = useRef<Film>(showcase);
+  const explicitPlayback = useRef<boolean | null>(null);
+  const moveFocus = useRef(false);
+  const [clockTime, setClockTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const reducedMotion = useSyncExternalStore(subscribeToMotion, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => true);
   const detail = film.chapters?.[chapter]?.[1] ?? film.title;
-  const evidence = film.evidence ?? ["/distributed/", "Open distributed studies"];
   const followsFactory = film === warehouse || film === warehouseOriginal;
   const compact = scene === "signals" || scene === "arm" || scene === "fusion" || (scene === "benchmarks" && followsFactory);
   const visibleFilm = scene === "films" || compact;
@@ -163,22 +183,51 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
   const held = followsFactory && heldFrame !== null ? `&frame=${heldFrame}` : "";
   const receipt = held && route.packet ? `&packet=${encodeURIComponent(route.packet)}` : "";
   const gridParam = route.grid === 16 ? "&grid=16" : "";
-  const factoryHref = (anchor: string) => `/?film=factory${held}${receipt}${gridParam}#${anchor}`;
+  function factoryHref(anchor: string) {
+    if (anchor === "live-factory") return liveHref;
+    if (anchor === "paired-factory-trial") return trialHref;
+    // Historical signals and arm loads share a recording. The live line and
+    // RTX trial have separate clocks, so enter the recording at its own cut.
+    const context = scene === "live" || scene === "trial" ? "&frame=223" : held + receipt + gridParam;
+    return `/?film=factory${context}#${anchor}`;
+  }
   const fullFilmHref = film === warehouse ? factoryHref("simulation") : filmUrl(film);
 
   useEffect(() => {
-    const sync = () => setRoute(readLocation(new URL(location.href)));
+    const sync = () => {
+      if (location.hash === "#downloads") {
+        location.replace("/evidence/#downloads");
+        return;
+      }
+      setRoute(readLocation(new URL(location.href)));
+    };
+    function followShortcut(event: globalThis.MouseEvent) {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-home-study]") : null;
+      if (!link) return;
+      event.preventDefault();
+      open(link.href);
+      headingRef.current?.focus({ preventScroll: true });
+    }
     sync();
+    document.addEventListener("click", followShortcut);
     window.addEventListener("popstate", sync);
     window.addEventListener("hashchange", sync);
     return () => {
+      document.removeEventListener("click", followShortcut);
       window.removeEventListener("popstate", sync);
       window.removeEventListener("hashchange", sync);
     };
   }, []);
 
   useEffect(() => {
+    if (scene === "films") lastFullFilm.current = film;
+  }, [film, scene]);
+
+  useEffect(() => {
     setChapter(0);
+    setClockTime(0);
+    setDuration(videoRef.current?.duration || 0);
     setFactoryFrame(0);
     setFailed(false);
     setCaptions(false);
@@ -198,13 +247,19 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
       else video.addEventListener("loadedmetadata", hold, { once: true });
       return () => video.removeEventListener("loadedmetadata", hold);
     }
-    video.play().catch(() => {});
-  }, [film, visibleFilm, route.frame]);
+    if (explicitPlayback.current ?? !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  }, [film, visibleFilm, route.frame, reducedMotion]);
 
   useEffect(() => {
     const id = route.anchor;
-    // The studio stations start below the same navigation. Preserve old
-    // deep links to specific controls inside the two historical experiments.
+    if (moveFocus.current || Object.hasOwn(scenes, id)) {
+      headingRef.current?.focus({ preventScroll: true });
+      moveFocus.current = false;
+    }
     const subtarget = ["films", "fleet-transfer", "cut-cycle", "plan-comparison", "morphology"].includes(id);
     const node = subtarget ? document.getElementById(id) : null;
     if (node) {
@@ -221,7 +276,7 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
     if (url.href !== location.href) history.pushState(null, "", url);
     const next = readLocation(url);
     setRoute(next);
-    if (focus) headingRef.current?.focus({ preventScroll: true });
+    moveFocus.current = focus;
   }
   function visit(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
@@ -262,12 +317,14 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
     const video = videoRef.current;
     if (!video) return;
     if (!video.paused) {
+      explicitPlayback.current = false;
       if (compact && film === warehouse) inspect(Math.min(575, Math.floor(video.currentTime * 24)));
       else video.pause();
       return;
     }
+    explicitPlayback.current = true;
     releaseHold();
-    video.play().catch(() => {});
+    video.play().catch(() => setPlaying(false));
   }
   function toggleCaptions() {
     const track = videoRef.current?.textTracks[0];
@@ -275,23 +332,31 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
   }
   function seek(time: number) {
     const player = videoRef.current;
-    if (player) { releaseHold(); player.currentTime = time; player.play().catch(() => {}); }
+    if (player) {
+      releaseHold();
+      player.currentTime = time;
+      if (playing) player.play().catch(() => setPlaying(false));
+    }
   }
-  const activeStation = scene === "fusion" || scene === "benchmarks" ? "signals" : scene;
-  const stationHref = (id: string, hash: string) => id === "films" ? fullFilmHref : id === "signals" || id === "arm" ? factoryHref(hash.slice(1)) : "/#adaptation";
-  return <>
-    <nav ref={headingRef} tabIndex={-1} aria-label="Simulation studies" className={styles.stations}>
-      {studio.map(([id, label, hash]) => <a key={id} href={stationHref(id, hash)} onClick={visit} aria-current={activeStation === id ? "page" : undefined}>{label}</a>)}
-    </nav>
+  const studyPath = studyViews.some(([id]) => id === scene);
+  return <div ref={headingRef} tabIndex={-1} className={styles.workspace}>
+    {scene !== "films" && <div className={styles.studyBar}>
+      <a className={styles.returnLink} href={filmUrl(lastFullFilm.current)} onClick={visit}><span aria-hidden="true">←</span> Back to films</a>
+      {studyPath && <nav className={styles.studyNav} aria-label="Factory study views">
+        {studyViews.map(([id, label, anchor]) => <a key={id} href={factoryHref(anchor)} onClick={visit} aria-current={scene === id ? "page" : undefined}>{label}</a>)}
+      </nav>}
+    </div>}
     <div className={styles.frameLayout} data-scene={scene}>
     <section className={compact ? styles.reference : styles.stage} hidden={!visibleFilm}
       id="simulation" data-wide={film !== showcase || undefined} aria-label="Simulation replay">
       <video key={film.id} className={styles.video} data-film={film.id} ref={videoRef}
-        autoPlay={visibleFilm && route.frame === null} muted loop playsInline disablePictureInPicture disableRemotePlayback
+        autoPlay={visibleFilm && route.frame === null && (explicitPlayback.current ?? !reducedMotion)} muted loop playsInline disablePictureInPicture disableRemotePlayback
         preload="metadata" poster={film.poster} aria-label={`SIMULATED ${film.title}`}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)}
+        onLoadedMetadata={event => setDuration(event.currentTarget.duration)}
         onTimeUpdate={event => {
           const time = event.currentTarget.currentTime;
+          setClockTime(Math.floor(time));
           if (film.chapters) setChapter(Math.max(0, film.chapters.findLastIndex(([start]) => time >= start)));
           if (followsFactory) setFactoryFrame(Math.min(575, Math.floor(time * 24)));
         }}>
@@ -299,49 +364,72 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
         <track kind="captions" src={film.captions} srcLang="en" label="English" />
       </video>
       {compact ? <><div className={styles.referenceInfo}>
-        <div><a href={fullFilmHref} onClick={visit}>Factory film ↗</a><h1>{detail}</h1></div>
+        <div><a href={fullFilmHref} onClick={visit}>Open factory film</a><h1>{detail}</h1></div>
         <span>Frame <b>{String(factoryFrame).padStart(3, "0")}</b> / 575</span>
         <button type="button" onClick={togglePlayback} disabled={failed}>{playing ? "Pause" : "Play"}</button>
       </div>
       {scene === "signals" && <div className={styles.referencePart}><PartReadout frame={factoryFrame} showArrivals={false} /></div>}
-      </> : <>
-        <div className={styles.shade} aria-hidden="true" />
-        <div className={styles.stageContent}>
-          <div className={styles.stageLabel}><span>SIMULATED</span>{film.renderer}</div>
-          <div className={`${styles.stageBottom} ${captions ? styles.withCaptions : ""}`}>
-            <div className={styles.stageTitle}><p>{detail}</p><h1>{film.heading ?? film.title}</h1></div>
-            <a className={styles.stageLink} href={evidence[0]} onClick={visit}>{evidence[1]} <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </>}
+      </> : null}
     </section>
-    <section hidden={scene !== "films"} id="films" className={styles.filmShelf} aria-label="Simulation records">
-      <div className={styles.contactStrip}>
-        {featured.map(([record, title]) => <a key={record.id} data-record={record.id} href={filmUrl(record)} onClick={visit}
-          aria-current={film === record ? "true" : undefined} className={styles.filmPrint}>
-          <img src={record.poster} alt="" width="160" height="90" /><span>{title}</span>
-        </a>)}
-      </div>
-      <div className={styles.replayTimeline}>
-        <div className={styles.factoryChapters} role="group" aria-label="Replay chapters">
-          {film.chapters?.map(([time, label], index) => <button key={time} type="button" aria-current={index === chapter ? "true" : undefined} onClick={() => seek(time)}>{label}</button>)}
+    {scene === "films" && <>
+      <div className={styles.filmDeck}>
+      <div className={styles.transport}>
+        <div className={styles.nowPlaying}>
+          <p className={styles.provenance}>SIMULATED <span aria-hidden="true">/</span> {film.renderer}</p>
+          <p className={styles.filmTitle}>{film.heading ?? film.title}</p>
+          <span className={styles.timecode}>{clock(clockTime)} <span>/</span> {duration ? clock(duration) : "–:––"}</span>
         </div>
-        <div className={styles.filmTools} role="group" aria-label="Replay options">
-          <button type="button" onClick={togglePlayback} disabled={failed}>{playing ? "Pause replay" : "Play replay"}</button>
+        <div className={styles.playerTools} role="group" aria-label="Film controls">
+          <button type="button" onClick={togglePlayback} disabled={failed} aria-label={playing ? "Pause replay" : "Play replay"}>
+            <span aria-hidden="true" className={playing ? styles.pauseIcon : styles.playIcon} />{playing ? "Pause" : "Play"}
+          </button>
+          {film.chapters && <label className={styles.chapterSelect}>
+            <span>Chapter</span>
+            <select aria-label="Replay chapter" value={chapter} onChange={event => seek(film.chapters![Number(event.target.value)][0])}>
+              {film.chapters.map(([time, label], index) => <option key={time} value={index}>{label}</option>)}
+            </select>
+          </label>}
           <button type="button" onClick={toggleCaptions} aria-pressed={captions}>Captions</button>
         </div>
       </div>
-      {followsFactory && scene === "films" && <PartReadout frame={factoryFrame} />}
-      <details className={styles.archive}>
-        <summary>Film archive and capture records</summary>
-        <div className={styles.filmArchive}>
-          {([ [archive, "Replay v4"], [warehouseOriginal, "Original ABB replay"], [warehouseOverview, "Warehouse overview"] ] as const).map(([record, label]) =>
-            <a key={record.id} href={filmUrl(record)} onClick={visit}>{label}</a>)}
-          <a href={film.src} download>Current film ↓</a><a href={film.record} download>Capture record ↓</a><a href="/distributed/">Distributed studies ↗</a>
+      <details id="films" ref={libraryRef} className={styles.library} aria-label="Simulation records">
+        <summary aria-label={`Browse all ${films.length} films`}>{films.length} films <span aria-hidden="true">+</span></summary>
+        <div className={styles.catalog}>
+          {films.map(record => <a key={record.id} data-record={record.id} href={filmUrl(record)} onClick={event => {
+            if (!event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && record !== film) {
+              explicitPlayback.current = true;
+            }
+            visit(event);
+            if (event.defaultPrevented && libraryRef.current) libraryRef.current.open = false;
+          }} aria-current={film === record ? "true" : undefined}>
+            <img src={record.poster} alt="" width="100" height="56" loading="lazy" />
+            <span>{record.title}</span><small>{record.detail ?? record.renderer}</small>
+            <span className={styles.filmAction}>{film === record ? "Selected" : "Play"}</span>
+          </a>)}
         </div>
-        <p>Shop panorama by <a href="https://commons.wikimedia.org/wiki/File:360-degree_Panorama_of_Machine_Shop_at_NOIRLab_(360Pano_Machine_room_2-CC).jpg">NOIRLab/NSF/AURA/T. Slovinský</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+        <div className={styles.filmFiles}><a href={film.src} download>Current film ↓</a><a href={film.record} download>Capture record ↓</a><a href={film.captions} download>English captions ↓</a></div>
       </details>
-    </section>
+      </div>
+      {failed && <p className={styles.mediaError} role="status">This replay could not play. <a href={film.src} download>Download the film</a>.</p>}
+      {followsFactory && <div className={styles.partBar}><PartReadout frame={factoryFrame} /></div>}
+      <section className={styles.finding} aria-labelledby="factory-question">
+        <div className={styles.question}>
+          <h1 id="factory-question">What can one machining cell learn from another?</h1>
+          <p>Six simulated cells share sensor readings and update their forecasts.</p>
+          <a className={styles.entry} href={liveHref} onClick={visit}>Enter live factory <span aria-hidden="true">→</span></a>
+        </div>
+        <div className={styles.result}>
+          <h2>Simulated vibration forecast error</h2>
+          <p>Adaptive peer model compared with each cell’s local-only forecast.</p>
+          <dl>
+            <div><dt>Shared drift</dt><dd>{paired.shared}</dd></div>
+            <div><dt>Independent drift</dt><dd>{paired.independent}</dd></div>
+          </dl>
+          <div className={styles.sourceLine}><a href={trialHref} onClick={visit}>Recorded RTX trial →</a><span>{paired.seeds} paired synthetic seeds · {paired.device}</span><a href={trialRecord} download>Trial JSON ↓</a></div>
+        </div>
+      </section>
+    </>}
+    {scene !== "films" && !compact && <h1 className={styles.srOnly}>{scene === "live" ? "Live simulated factory" : scene === "trial" ? "Recorded RTX factory trial" : scene === "adaptation" ? "Cutter and feed study" : "Factory benchmarks"}</h1>}
     {(scene === "signals" || scene === "arm") && <div className={styles.studyPane}>
       <FactoryStudy video={videoRef} fallback={factoryFrame} scene={scene} packet={route.packet} grid={route.grid} onGridChange={changeGrid} onSeek={inspect} />
       <nav className={styles.continueStudy} aria-label="Related factory studies">
@@ -350,6 +438,8 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
         <a href={filmUrl(navFilm, "cut-cycle")} onClick={visit}>Machining cycle ↗</a>
       </nav>
     </div>}
+    {scene === "live" && <LiveFactory />}
+    {scene === "trial" && <PairedFactoryTrial />}
     {scene === "fusion" && <div className={styles.studyPane}><FactoryFusion video={videoRef} frame={factoryFrame} /></div>}
     <div hidden={scene !== "benchmarks"}>
       <FactoryReplayContext.Provider value={{ frame: followsFactory ? factoryFrame : null, open: () => open(filmUrl(warehouse)) }}>
@@ -357,7 +447,7 @@ export function ReplayStage({ benchmarks, adaptation, downloads }: { benchmarks:
       </FactoryReplayContext.Provider>
     </div>
     <div hidden={scene !== "adaptation"}>{adaptation}</div>
-    <div hidden={scene !== "downloads"}>{downloads}</div>
+    <noscript><p className={styles.mediaError}><a href={showcase.src}>Watch the machining replay (MP4)</a> · <a id="downloads" href="/evidence/#downloads">Browse reviewed downloads</a></p></noscript>
     </div>
-  </>;
+  </div>;
 }

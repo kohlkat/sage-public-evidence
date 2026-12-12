@@ -1,0 +1,80 @@
+.header, .footer {
+  color-scheme: dark;
+  box-sizing: border-box;
+  color: var(--sage-text);
+  background: var(--sage-ground);
+  font-family: var(--sage-sans);
+}
+.header {
+  position: relative;
+  z-index: 8;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--sage-gutter);
+  border-bottom: 1px solid var(--sage-rule);
+}
+.header[data-secondary] { position: sticky; top: 0; }
+.skip { position: absolute; left: var(--sage-gutter); top: -80px; padding: 12px; color: var(--sage-ground); background: var(--sage-accent); z-index: 1; }
+.skip:focus { top: 6px; }
+.brand {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  align-self: center;
+  min-height: 44px;
+  width: fit-content;
+  color: var(--sage-text);
+  white-space: nowrap;
+}
+.mark { width: 31px; height: 35px; stroke: var(--sage-accent); stroke-width: 1.6; }
+.brand > span { font-size: 25px; font-weight: 750; letter-spacing: -.065em; line-height: 1; }
+.brand small { margin-left: 2px; color: var(--sage-muted); font-weight: 450; font-size: 17px; letter-spacing: -.05em; }
+.nav { display: flex; align-items: stretch; align-self: stretch; gap: clamp(17px,2.7vw,46px); font: 500 14px/1.1 var(--sage-sans); }
+.nav a { display: inline-flex; align-items: center; position: relative; min-height: 44px; color: var(--sage-text); }
+.nav a:hover, .nav a[aria-current] { color: var(--sage-accent); }
+.nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; }
+.header a:focus-visible, .footer :is(a,summary):focus-visible { outline: 2px solid var(--sage-accent); outline-offset: 3px; }
+.footer {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(225px,.9fr) minmax(0,1.1fr);
+  align-items: start;
+  gap: 24px 40px;
+  margin: 0;
+  padding: clamp(32px,4.5vw,66px) var(--sage-gutter) 22px;
+  border-top: 1px solid var(--sage-rule);
+  text-align: left;
+}
+.identity p { margin: 10px 0 0; color: var(--sage-muted); font: 13px/1.65 var(--sage-sans); }
+.footerLinks { display: flex; align-items: baseline; justify-content: flex-end; flex-wrap: wrap; gap: 0 25px; }
+.footerLinks a, .credits a, .credits summary { display: inline-flex; align-items: center; min-height: 44px; font: 13px/1.4 var(--sage-sans); color: var(--sage-muted); }
+.footer :is(a,summary):hover { color: var(--sage-accent); }
+.credits { grid-column: 1/-1; border-top: 1px solid var(--sage-rule); }
+.credits summary { display: list-item; width: fit-content; padding-block: 13px; cursor: pointer; }
+.credits div { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.credits a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .header { min-height: 57px; gap: 12px; }
+  .nav { gap: clamp(8px,1.8vw,16px); font-size: 12px; }
+  .brand > span { font-size: 22px; }
+  .brand small { font-size: 14px; }
+  .mark { width: 25px; }
+  .footer { grid-template-columns: 1fr; gap: 17px; }
+  .footerLinks { justify-content: flex-start; }
+}
+.menu { display: none; }
+@media (max-width: 650px) {
+  .header { min-height: 58px; }
+  .nav { display: none; }
+  .menu { display: block; color: var(--sage-text); font-size: 14px; }
+  .menu summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 2px 0 15px; cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
+  .menu[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+  .menu nav { display: grid; position: absolute; top: 100%; right: 0; left: 0; gap: 0; background: var(--sage-ground); border-bottom: 1px solid var(--sage-rule); padding: 4px var(--sage-gutter) 12px; }
+  .menu nav a { display: flex; align-items: center; min-height: 46px; border-top: 1px solid var(--sage-rule); color: var(--sage-text); }
+  .menu nav a:hover, .menu nav a[aria-current] { color: var(--sage-accent); }
+}

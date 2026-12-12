@@ -1,0 +1,167 @@
+{
+  "auditScope": "CPU runs complete plants, communication, representation, clusters, local and peer-only design learners. The tensor audit recreates seeded physics, transport, donor trust, forecasts and receipt-matched scores. It checks reported learner counts, arm/cutter choice from CPU latent diagnostics, and next-frame actuation with CPU mentor gains. It does not independently fit the representation or mentor models.",
+  "cohorts": [
+    {
+      "adaptiveRmse": 0.022891305636645962,
+      "control": "integrated",
+      "disturbance": "shared",
+      "localRmse": 0.024028796294665204,
+      "matched": 50478
+    },
+    {
+      "adaptiveRmse": 0.02402949644993097,
+      "control": "localOnly",
+      "disturbance": "shared",
+      "localRmse": 0.02402949644993097,
+      "matched": 50478
+    },
+    {
+      "adaptiveRmse": 0.023329959383825243,
+      "control": "morphologyOff",
+      "disturbance": "shared",
+      "localRmse": 0.02448945620698355,
+      "matched": 50478
+    },
+    {
+      "adaptiveRmse": 0.024264539630737218,
+      "control": "integrated",
+      "disturbance": "independent",
+      "localRmse": 0.024132700183391382,
+      "matched": 50478
+    },
+    {
+      "adaptiveRmse": 0.024131760673453108,
+      "control": "localOnly",
+      "disturbance": "independent",
+      "localRmse": 0.024131760673453108,
+      "matched": 50478
+    },
+    {
+      "adaptiveRmse": 0.024732500002018022,
+      "control": "morphologyOff",
+      "disturbance": "independent",
+      "localRmse": 0.024596469288592375,
+      "matched": 50478
+    }
+  ],
+  "designInputsSha256": "c84c5de0b13778b273c7cd1b876ff5112fbc7030a31affbfb36efc371d55680d",
+  "donorWeightsCompared": 1990656,
+  "evidenceClass": "SIMULATED",
+  "execution": {
+    "audit": "PyTorch cuda",
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 3060",
+    "driver": "610.57.04",
+    "node": "v22.16.0",
+    "numpy": "2.3.2",
+    "plant": "Node CPU",
+    "python": "3.11.13",
+    "torch": "2.8.0+cu128"
+  },
+  "fps": 24,
+  "framesPerTrial": 1152,
+  "hostTraceSha256": "99ae8577c89d3881b9e89afd13e86219d82d64332c6cb3c5c9482bf6c37e610b",
+  "maximumAbsoluteDeviation": {
+    "adaptiveForecast": 1.6653345369377348e-16,
+    "allDonorWeights": 6.652664530371055e-16,
+    "deliveredCounts": 0.0,
+    "deliveredLoadN": 1.9895196601282805e-13,
+    "deliveredSignedForceN": 3.694822225952521e-13,
+    "deliveredVibration": 1.1102230246251565e-16,
+    "feedAppliedNextTick": 2.220446049250313e-16,
+    "fleetLearnerCounts": 0.0,
+    "fleetSourceCounts": 0.0,
+    "initialFeed": 0.0,
+    "initialMechanicalFeedback": 0.0,
+    "lastDeliveredSource": 0.0,
+    "lastDeliveryFrame": 0.0,
+    "leaveOneOutMentorCounts": 0.0,
+    "localArmCutterGain": 2.220446049250313e-16,
+    "localForecast": 1.6653345369377348e-16,
+    "localLearnerCounts": 0.0,
+    "mentorMix": 0.0,
+    "nextPlan": 2.220446049250313e-16,
+    "nextTickMechanicalFeedback": 2.220446049250313e-16,
+    "nominal": 1.1102230246251565e-16,
+    "runningLocalRmse": 3.469446951953614e-17,
+    "runningRmse": 3.469446951953614e-17,
+    "selectedArm": 0.0,
+    "selectedCutter": 0.0
+  },
+  "observedSampleCount": 0,
+  "pairedChanges": {
+    "localOnly": {
+      "feed": {
+        "maxAbsoluteDifference": 0.05454967031239111,
+        "minimumChangedPerCellAndTrial": 1146,
+        "rowsChanged": 110221
+      },
+      "forecast": {
+        "maxAbsoluteDifference": 0.039714936726464145,
+        "minimumChangedPerCellAndTrial": 1147,
+        "rowsChanged": 110320
+      },
+      "load": {
+        "maxAbsoluteDifference": 8.972115007450697,
+        "minimumChangedPerCellAndTrial": 1139,
+        "rowsChanged": 109802
+      },
+      "vibration": {
+        "maxAbsoluteDifference": 0.005124329459217591,
+        "minimumChangedPerCellAndTrial": 1137,
+        "rowsChanged": 109752
+      }
+    },
+    "morphologyOff": {
+      "feed": {
+        "maxAbsoluteDifference": 0.00893391465077209,
+        "minimumChangedPerCellAndTrial": 1147,
+        "rowsChanged": 110243
+      },
+      "forecast": {
+        "maxAbsoluteDifference": 0.004832616105486687,
+        "minimumChangedPerCellAndTrial": 1148,
+        "rowsChanged": 110338
+      },
+      "load": {
+        "maxAbsoluteDifference": 5.04087939037737,
+        "minimumChangedPerCellAndTrial": 1140,
+        "rowsChanged": 109828
+      },
+      "vibration": {
+        "maxAbsoluteDifference": 0.006025307114989054,
+        "minimumChangedPerCellAndTrial": 1140,
+        "rowsChanged": 109825
+      }
+    }
+  },
+  "physicalAuthority": "NONE",
+  "publicDesignSourceSha256": "f921bf8b3ba95067adfd927ec626388565b093e3402d03ac17aa200642fadfe7",
+  "replay": [
+    "node scripts/run-live-factory-validation.mjs --prepare scratch",
+    "node scripts/run-live-factory-validation.mjs --run scratch",
+    "python scripts/check-live-factory-cuda.py scratch --device cuda --output validation.json"
+  ],
+  "schema": "sage-live-factory-validation/v1",
+  "scoreScope": "Every packet delivered by the final tick. In-flight and dropped packets excluded from both forecasts.",
+  "seedCount": 8,
+  "seeds": [
+    51201,
+    51202,
+    51203,
+    51204,
+    51205,
+    51206,
+    51207,
+    51208
+  ],
+  "sixCellForecasts": 331776,
+  "sources": {
+    "app/adaptation-drawing.js": "6cd454eaeb79d6a0d17a31d4275bba48c04bb92959a31d437ad51f2f0a12a7b8",
+    "lib/live-factory.mjs": "5f243c5dd3c471e55425e47478050f97a6e9db8e4ebe3187bfc6ee39d5b7e4f9",
+    "lib/live-morphology.mjs": "5b305472304342702535e935950f775d3f89a36bde338d229f01fbf485dca06f",
+    "scripts/check-live-factory-cuda.py": "ab62142b56fb9305b3cfd68c304c008540b80d95acb600bac707740874a47e0e",
+    "scripts/run-live-factory-validation.mjs": "d208c996acd1b50628677df45e6fa38d158d958a5b35a4953675f6fb4a78b98c"
+  },
+  "trialCount": 48
+}
