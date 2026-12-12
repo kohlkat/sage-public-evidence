@@ -59,8 +59,8 @@ const warehouseOverview: Film = {
   chapters: [[0, "Warehouse"], [3.8, "Machining"], [7.9, "Tool change"], [13.4, "Conveyor handoff"], [18.3, "Arm cutaway"], [23, "Edge-to-fusion"]],
   evidence: ["#factory", "Trace the sensor path"],
 };
-const warehouse: Film = {
-  id: "warehouse", title: "Cell 02 part cycle", renderer: "ABB IRB 7600 · RTX",
+const warehouseOriginal: Film = {
+  id: "warehouse-original", title: "Cell 02 part cycle", renderer: "ABB IRB 7600 · RTX",
   heading: "Follow one part",
   src: "/media/sage-warehouse-part-cycle-v2.mp4",
   poster: "/media/sage-warehouse-part-cycle-poster-v2.jpg",
@@ -68,6 +68,14 @@ const warehouse: Film = {
   record: "/media/sage-warehouse-part-cycle-manifest-v2.json",
   chapters: [[0, "Machining"], [11, "Tool exchange"], [14, "Inspection"], [16, "Pickup"], [19, "Conveyor"]],
   evidence: ["#factory-fusion", "Trace the fleet signals"],
+};
+const warehouse: Film = {
+  ...warehouseOriginal,
+  id: "warehouse", title: "Six-cell factory", heading: "Six cells. One line.",
+  src: "/media/sage-warehouse-fusion-v3.mp4",
+  poster: "/media/sage-warehouse-fusion-poster-v3.jpg",
+  captions: "/media/sage-warehouse-fusion-captions-v3.vtt",
+  record: "/media/sage-warehouse-fusion-manifest-v3.json",
 };
 const arm: Film = {
   id: "arm", title: "Fixed-pose topology search", renderer: "RTX capture",
@@ -102,9 +110,12 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const detail = film.chapters?.[chapter]?.[1] ?? film.title;
   const evidence = film.evidence ?? ["/distributed/", "Open the evidence"];
+  const followsFactory = film === warehouse || film === warehouseOriginal;
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("film") === "factory") setFilm(warehouse);
+    const selected = new URLSearchParams(window.location.search).get("film");
+    if (selected === "factory") setFilm(warehouse);
+    if (selected === "factory-original") setFilm(warehouseOriginal);
   }, []);
 
   function togglePlayback() {
@@ -125,7 +136,7 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
     const player = videoRef.current;
     if (!player) return;
     player.currentTime = time;
-    if (film === warehouse) setFactoryFrame(Math.floor(time * 24));
+    if (followsFactory) setFactoryFrame(Math.floor(time * 24));
     player.play().catch(() => {});
   }
 
@@ -167,7 +178,7 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
           onTimeUpdate={(event) => {
             const time = event.currentTarget.currentTime;
             if (film.chapters) setChapter(Math.max(0, film.chapters.findLastIndex(([start]) => time >= start)));
-            if (film === warehouse) setFactoryFrame(Math.min(575, Math.floor(time * 24)));
+            if (followsFactory) setFactoryFrame(Math.min(575, Math.floor(time * 24)));
           }}
         >
           <source src={film.src} type="video/mp4" onError={() => setFailed(true)} />
@@ -204,7 +215,7 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
             <button type="button" onClick={toggleCaptions} aria-pressed={captions}>Captions</button>
           </div>
         </div>
-        {film === warehouse && <><FactoryFusion video={videoRef} frame={factoryFrame} /><PartReadout frame={factoryFrame} /></>}
+        {followsFactory && <><FactoryFusion key={film.id} video={videoRef} frame={factoryFrame} /><PartReadout frame={factoryFrame} /></>}
       </div>
       <section className={styles.filmstrip} id="films" aria-labelledby="films-heading">
         <div className={styles.sectionHeading}>
@@ -227,6 +238,7 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
           <div className={styles.filmArchive}>
             <button type="button" onClick={() => selectFilm(showcase)}>Teaching replay v5 <span aria-hidden="true">↗</span></button>
             <button type="button" onClick={() => selectFilm(archive)}>Replay v4 <span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={() => selectFilm(warehouseOriginal)}>Original ABB replay <span aria-hidden="true">↗</span></button>
             <button type="button" onClick={() => selectFilm(warehouseOverview)}>Warehouse overview <span aria-hidden="true">↗</span></button>
             <a href={film.record} download>Capture record <span aria-hidden="true">↓</span></a>
             <a href="/distributed/">Distributed studies <span aria-hidden="true">↗</span></a>
@@ -234,7 +246,7 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
           <p>Separate simulated records. Shop backdrop <a href="https://commons.wikimedia.org/wiki/File:360-degree_Panorama_of_Machine_Shop_at_NOIRLab_(360Pano_Machine_room_2-CC).jpg">NOIRLab/NSF/AURA/T. Slovinský</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
         </div>
       </section>
-      <FactoryReplayContext.Provider value={{ frame: film === warehouse ? factoryFrame : null, open: () => selectFilm(warehouse) }}>
+      <FactoryReplayContext.Provider value={{ frame: followsFactory ? factoryFrame : null, open: () => selectFilm(warehouse) }}>
         {children}
       </FactoryReplayContext.Provider>
     </>

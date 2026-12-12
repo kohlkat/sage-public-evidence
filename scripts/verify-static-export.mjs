@@ -80,6 +80,10 @@ const requiredFiles = [
   "media/sage-warehouse-part-cycle-v2.mp4",
   "media/sage-warehouse-part-cycle-poster-v2.jpg",
   "media/sage-warehouse-part-cycle-captions-v2.vtt",
+  "media/sage-warehouse-fusion-v3.mp4",
+  "media/sage-warehouse-fusion-manifest-v3.json",
+  "media/sage-warehouse-fusion-poster-v3.jpg",
+  "media/sage-warehouse-fusion-captions-v3.vtt",
   "media/third-party/noirlab-machine-shop-360-4096.jpg",
   "media/third-party/noirlab-machine-shop-credit.md",
   "sitemap.xml",
@@ -1185,7 +1189,9 @@ const cycle = cutCycle.representative;
 const partRunPath = "data/sage-public-factory-part-cycle-v2.json";
 const partRunText = read(partRunPath);
 const partRun = JSON.parse(partRunText);
-const fusion = JSON.parse(read("data/sage-public-factory-fusion-v1.json"));
+const fusionPath = "data/sage-public-factory-fusion-v1.json";
+const fusionText = read(fusionPath);
+const fusion = JSON.parse(fusionText);
 verifyFactoryFusion(fusion, partRun, sha256(partRunText));
 
 function verifyFactoryFusion(trace, part, partHash) {
@@ -1290,6 +1296,27 @@ for (const [kind, file] of Object.entries({
   const bytes = fs.readFileSync(path.join(outputDirectory, "media", file));
   assert(artifact?.path === `/media/${file}` && artifact.bytes === bytes.length && artifact.sha256 === sha256(bytes),
     `Part-cycle ${kind} differs from the GPU capture receipt.`);
+}
+const fleetCapture = JSON.parse(read("media/sage-warehouse-fusion-manifest-v3.json"));
+assert(fleetCapture.schema === "sage-public-warehouse-fusion-capture/v3" &&
+  fleetCapture.evidence_class === "SIMULATED" && fleetCapture.authority === "non-actuating" &&
+  fleetCapture.fleet.source_path === `/${fusionPath}` && fleetCapture.fleet.trace_sha256 === sha256(fusionText) &&
+  fleetCapture.fleet.cell_count === fusion.cells.length && fleetCapture.fleet.edge_admitted === fusion.score.matched &&
+  fleetCapture.source.sha256 === sha256(partRunText) && fleetCapture.source.frames_sha256 === partRun.hashes.framesSha256 &&
+  fleetCapture.duration_seconds === partRun.frameCount / partRun.fps && fleetCapture.render.renderer === "Cycles OptiX" &&
+  fleetCapture.render.frames === partRun.frameCount && fleetCapture.render.fps === partRun.fps &&
+  fleetCapture.render.cpu_enabled === false && fleetCapture.render.resolution.join() === "1920,1080" &&
+  JSON.stringify(fleetCapture.robot_geometry) === JSON.stringify(partCapture.robot_geometry),
+"The new warehouse cut must preserve the ABB stage and use the six-cell replay data on the original clock.");
+for (const [kind, file] of Object.entries({
+  video: "sage-warehouse-fusion-v3.mp4",
+  poster: "sage-warehouse-fusion-poster-v3.jpg",
+  captions: "sage-warehouse-fusion-captions-v3.vtt",
+})) {
+  const artifact = fleetCapture.files[kind];
+  const bytes = fs.readFileSync(path.join(outputDirectory, "media", file));
+  assert(artifact?.path === `/media/${file}` && artifact.bytes === bytes.length && artifact.sha256 === sha256(bytes),
+    `The new warehouse ${kind} differs from the GPU capture receipt.`);
 }
 const cutDeliveries = [...cycle.rows.flatMap((row) => row.deliveries), ...cycle.tailDeliveries];
 assert(partRun.packetEvents.length === cutDeliveries.length && partRun.packetEvents.every((event, index) => {

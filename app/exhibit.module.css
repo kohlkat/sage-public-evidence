@@ -101,6 +101,7 @@
 
 .video[data-film^="distributed"] { object-fit: contain; object-position: center; }
 .video[data-film="arm"] { object-position: center; }
+.video[data-film="warehouse"] { filter: none; }
 
 .video::cue {
   color: white;

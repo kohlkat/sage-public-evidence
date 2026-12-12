@@ -1,0 +1,61 @@
+{
+  "schema": "sage-public-warehouse-fusion-capture/v3",
+  "evidence_class": "SIMULATED",
+  "authority": "non-actuating",
+  "status": "proposed warehouse with six time-aligned simulated cell sources",
+  "duration_seconds": 24.0,
+  "robot_geometry": {
+    "model": "ABB IRB 7600-150/3.50",
+    "cells": 6,
+    "visual_meshes_per_cell": 8,
+    "mesh_revision": "eefdf01c956a6f2129aacb88d598201feff3cf19",
+    "source": "https://github.com/ros-industrial/abb/tree/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb7600_support",
+    "license": "/licenses/abb-ros-industrial-apache-2.0.txt"
+  },
+  "source": {
+    "path": "/data/sage-public-factory-part-cycle-v2.json",
+    "sha256": "dda374307f5689e023b74f8fb19bc528abdd23ca542876601f5c8d19d0d9f8cb",
+    "frames_sha256": "c4704a5a46532ed6c2635a6f1733a0804861c87a0e87ac744aed158682664668"
+  },
+  "render": {
+    "renderer": "Cycles OptiX",
+    "runtime": "Blender 4.5.17 LTS",
+    "device": "NVIDIA GeForce RTX 5090",
+    "cpu_enabled": false,
+    "fps": 24,
+    "frames": 576,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "verified_continuity_frames": 11,
+    "segments": []
+  },
+  "files": {
+    "video": {
+      "path": "/media/sage-warehouse-fusion-v3.mp4",
+      "bytes": 22424311,
+      "sha256": "b60d84705c73c4c5122037346939c33ed6dc96dba0ea4e076e1a726b54abaa8a"
+    },
+    "poster": {
+      "path": "/media/sage-warehouse-fusion-poster-v3.jpg",
+      "bytes": 373675,
+      "sha256": "b0da17863d0426bd5ba6719915c848c5ef81b8722cf18805f2af0bdc39113209"
+    },
+    "captions": {
+      "path": "/media/sage-warehouse-fusion-captions-v3.vtt",
+      "bytes": 891,
+      "sha256": "e7d9399045ca837bd10a562642cad007a17d3a5e44d0723d753796f542c4b874"
+    }
+  },
+  "fleet": {
+    "trace_sha256": "af19475933416b9356c70e52e2fc00386abdae22b91030a2c462b639969419d1",
+    "opening": "cross-aisle",
+    "samples": 48,
+    "source_path": "/data/sage-public-factory-fusion-v1.json",
+    "cell_count": 6,
+    "reference_cell": 2,
+    "edge_admitted": 834,
+    "signal_basis": "Valid simulated edge receipts animate the uplink. The rack light marks current admissions."
+  }
+}
