@@ -74,6 +74,7 @@ const structuredData = {
         "Aggregate NVIDIA Isaac Sim campaign evidence",
         "Modeled surface-integrity context",
         "Unsupervised adaptation on raw sensor windows",
+        "Simulated packet-only online blending across cells",
         "Latent density, clustering, and next-step prediction",
         "Simulated flute and internal-layout search",
         "Qualified human approval",

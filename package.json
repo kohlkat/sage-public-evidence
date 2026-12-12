@@ -15,8 +15,9 @@
     "check:morphology": "node scripts/vast-simulation-intake.mjs",
     "check:arm-joints": "node scripts/generate-arm-joint-search.mjs --check",
     "check:fleet-transfer": "node scripts/generate-fleet-transfer.mjs --check",
+    "check:fleet-online": "node scripts/generate-fleet-online.mjs --check",
     "check:seo": "node scripts/verify-static-export.mjs",
-    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run check:arm-joints && npm run check:fleet-transfer && npm run build && npm run check:seo && npm run check:export-integrity",
+    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run check:arm-joints && npm run check:fleet-transfer && npm run check:fleet-online && npm run build && npm run check:seo && npm run check:export-integrity",
     "check:export-integrity": "node scripts/test-export-integrity.mjs"
   },
   "dependencies": {

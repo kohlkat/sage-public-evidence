@@ -1,20 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { replayFleetOnline } from "../lib/fleet-online.mjs";
 import styles from "./fleet-transfer.module.css";
 
 const dataUrl = "/data/sage-public-fleet-transfer-v1.json";
+const onlineUrl = "/data/sage-public-fleet-online-v1.json";
 const lines = [
   ["truth", "Synthetic truth", "#e0ebe6"],
   ["held", "Last vibration packet", "#749092"],
   ["local", "Cell-only fit", "#e9b07e"],
   ["fleet", "Shared fit", "#8bded0"],
+  ["online", "Packet-adapted blend", "#d9b6ff"],
 ] as const;
 type ResultField = (typeof lines)[number][0];
-type Row = Record<ResultField, number> & { tick: number; vibrationSource: number; loadSource: number };
-type CellRun = { cell: number; rows: Row[]; rmse: Record<Exclude<ResultField, "truth">, number>; trainSamplesPerFit: number };
+type BaseRow = Record<Exclude<ResultField, "online">, number> & { tick: number; vibrationSource: number; loadSource: number };
+type Row = BaseRow & { online: number; fleetWeight: number; updates: number; status: string };
+type CellRun = { cell: number; test: string; rows: BaseRow[]; rmse: Record<"held" | "local" | "fleet", number>; trainSamplesPerFit: number };
 type Profile = { id: string; label: string; vibrationDelay: number; jitter: number; cells: CellRun[] };
 type FleetStudy = { schema: string; profiles: Profile[] };
+type OnlineScores = Record<"online" | "local" | "fleet" | "equalBlend", number>;
+type OnlineStudy = {
+  profiles: { id: string; cells: { cell: number; test: string; rmse: OnlineScores }[] }[];
+  summary: { runs: number; lowerThanBoth: number; lowerThanEqualBlend: number; pooledRmse: OnlineScores };
+};
 
 function Trace({ rows, current, delayBound }: { rows: Row[]; current: number; delayBound: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -65,8 +74,8 @@ function Trace({ rows, current, delayBound }: { rows: Row[]; current: number; de
       ctx.fillText(String(rows.at(-1)?.tick ?? ""), inset.right, height - 5);
       for (const [key, , color] of lines) {
         ctx.strokeStyle = color;
-        ctx.setLineDash(key === "held" ? [3, 3] : []);
-        ctx.lineWidth = key === "fleet" || key === "local" ? 1.65 : 1;
+        ctx.setLineDash(key === "held" ? [3, 3] : key === "online" ? [7, 3] : []);
+        ctx.lineWidth = key === "online" ? 2.2 : key === "truth" || key === "held" ? 1 : 1.65;
         ctx.beginPath();
         rows.forEach((row, i) => i === 0 ? ctx.moveTo(x(i), y(row[key])) : ctx.lineTo(x(i), y(row[key])));
         ctx.stroke();
@@ -94,14 +103,22 @@ function Trace({ rows, current, delayBound }: { rows: Row[]; current: number; de
   return <canvas ref={ref} className={styles.plot} role="img" aria-label={`Synthetic and estimated vibration on a shared scale. Current tick ${rows[current].tick}.`} />;
 }
 
-function TransferBench({ study }: { study: FleetStudy }) {
+function TransferBench({ study, onlineStudy, gradingFailed }: { study: FleetStudy; onlineStudy: OnlineStudy | null; gradingFailed: boolean }) {
   const [profile, chooseProfile] = useState("burst");
   const [cell, chooseCell] = useState(3);
   const [tick, setTick] = useState(24);
   const [playing, setPlaying] = useState(false);
   const index = study.profiles.find((item) => item.id === profile) ?? study.profiles[0];
   const run = index.cells.find((item) => item.cell === cell) ?? index.cells[0];
-  const row = run.rows[tick];
+  const rows: Row[] = useMemo(() => {
+    const packets = run.rows.map(({ tick, vibrationSource, held, local, fleet }) => ({ tick, vibrationSource, held, local, fleet }));
+    const online = replayFleetOnline(packets);
+    return run.rows.map((base, i) => ({ ...base, ...online[i] }));
+  }, [run]);
+  const row = rows[tick];
+  const onlineRun = onlineStudy?.profiles.find((item) => item.id === index.id)?.cells.find((item) => item.cell === run.cell && item.test === run.test);
+  const scores = { ...run.rmse, online: onlineRun?.rmse.online };
+  const summary = onlineStudy?.summary;
   const delayBound = index.vibrationDelay + index.jitter;
   const comparisons = study.profiles.flatMap((item) => item.cells);
   const improved = comparisons.filter((item) => item.rmse.fleet < item.rmse.local).length;
@@ -127,7 +144,7 @@ function TransferBench({ study }: { study: FleetStudy }) {
         <span data-stale={row.tick - row.vibrationSource > delayBound}>Vibration packet age <b>{row.tick - row.vibrationSource}</b> ticks</span>
         <span>Load packet age <b>{row.tick - row.loadSource}</b> ticks</span>
       </div>
-      <Trace rows={run.rows} current={tick} delayBound={delayBound} />
+      <Trace rows={rows} current={tick} delayBound={delayBound} />
       <div className={styles.plotFooter}>
         <div className={styles.legend}>
           {lines.map(([key, text, color]) => <span key={key}><i aria-hidden="true" style={{ background: color }} />{text}</span>)}
@@ -139,11 +156,22 @@ function TransferBench({ study }: { study: FleetStudy }) {
           <output>Tick {row.tick}</output>
         </div>
       </div>
+      <dl className={styles.feedback} aria-label="Packet adaptation at the selected tick">
+        <div><dt>Shared weight</dt><dd>{(100 * row.fleetWeight).toFixed(1)}%</dd></div>
+        <div><dt>Packets matched so far</dt><dd>{row.updates}</dd></div>
+        <div><dt>Feedback at tick {row.tick}</dt><dd>{
+          row.status === "reconciled" ? `Matched prediction from tick ${row.vibrationSource}` :
+          row.status === "repeated" ? `Holding packet from tick ${row.vibrationSource}` : `No prior prediction for tick ${row.vibrationSource}`
+        }</dd></div>
+      </dl>
       <div className={styles.scores}>
-        <span>Run error · RMSE</span>
-        {lines.slice(1).map(([key, text, color]) => <div key={key}><i aria-hidden="true" style={{ background: color }} /><span>{text}</span><strong>{run.rmse[key as Exclude<ResultField, "truth">].toFixed(4)}</strong></div>)}
+        <span>Run RMSE · synthetic truth</span>
+        {lines.map(([key, text, color]) => key !== "truth" && <div key={key}><i aria-hidden="true" style={{ background: color }} /><span>{text}</span><strong>{scores[key]?.toFixed(4) ?? "—"}</strong></div>)}
+        {onlineRun && <div><span>Fixed 50/50 blend</span><strong>{onlineRun.rmse.equalBlend.toFixed(4)}</strong></div>}
       </div>
-      <p className={styles.summary}>The shared fit had lower error in {improved} of {comparisons.length} comparisons. This run scores {run.rows.length} ticks after calibration.</p>
+      <p className={styles.summary}>Each run scores {run.rows.length} ticks after calibration. The shared fit beat the cell-only fit in {improved} of {comparisons.length} cell and transport comparisons.</p>
+      {summary && <p className={styles.summary}>Across {summary.runs} replays, the adapter beat both base fits in {summary.lowerThanBoth} and the fixed 50/50 blend in {summary.lowerThanEqualBlend}. Pooled RMSE was {summary.pooledRmse.online.toFixed(4)} for the adapter, {summary.pooledRmse.local.toFixed(4)} for cell-only, {summary.pooledRmse.fleet.toFixed(4)} for shared and {summary.pooledRmse.equalBlend.toFixed(4)} for 50/50.</p>}
+      {gradingFailed && <p className={styles.summary} role="status">Packet replay is available. Its retrospective score record could not load.</p>}
     </div>
   );
 }
@@ -151,6 +179,8 @@ function TransferBench({ study }: { study: FleetStudy }) {
 export function FleetTransfer() {
   const ref = useRef<HTMLElement>(null);
   const [study, setStudy] = useState<FleetStudy | null>(null);
+  const [onlineStudy, setOnlineStudy] = useState<OnlineStudy | null>(null);
+  const [gradingFailed, setGradingFailed] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -158,10 +188,13 @@ export function FleetTransfer() {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      fetch(dataUrl, { signal: controller.signal }).then((response) => {
-        if (!response.ok) throw new Error("Fleet transfer record unavailable");
-        return response.json() as Promise<FleetStudy>;
-      }).then(setStudy).catch(() => { if (!controller.signal.aborted) setFailed(true); });
+      async function load<T>(url: string): Promise<T> {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error("Fleet replay record unavailable");
+        return response.json();
+      }
+      load<FleetStudy>(dataUrl).then(setStudy).catch(() => { if (!controller.signal.aborted) setFailed(true); });
+      load<OnlineStudy>(onlineUrl).then(setOnlineStudy).catch(() => { if (!controller.signal.aborted) setGradingFailed(true); });
     }, { rootMargin: "400px 0px" });
     if (ref.current) observer.observe(ref.current);
     return () => { observer.disconnect(); controller.abort(); };
@@ -172,12 +205,14 @@ export function FleetTransfer() {
       <div className={styles.heading}>
         <p>SIMULATED · SIX-CELL TRANSFER</p>
         <h3 id="fleet-transfer-heading">Transfer across factory cells</h3>
-        <p>Compare a fit from prior runs on the target cell with a fit from five other cells. Both see the same delayed packets on the test run.</p>
+        <p>The adapter starts with an equal blend of two fixed fits. A new vibration packet can change the blend when it matches a prediction saved at its source tick.</p>
       </div>
-      {study ? <TransferBench study={study} /> : <div className={styles.wait} role="status">{failed ? "The fleet transfer record could not load." : "Loading fleet replay…"}</div>}
+      {study ? <TransferBench study={study} onlineStudy={onlineStudy} gradingFailed={gradingFailed} /> : <div className={styles.wait} role="status">{failed ? "The fleet transfer record could not load." : "Loading fleet replay…"}</div>}
       <div className={styles.links}>
-        <span>Each fit uses five synthetic runs. Twenty unlabeled ticks calibrate the target cell.</span>
+        <span>Base fits use labeled synthetic runs. Synthetic test truth scores the replay afterward.</span>
         <a href={dataUrl} download>Download transfer record <span aria-hidden="true">↓</span></a>
+        <a href={onlineUrl} download>Download packet adaptation record <span aria-hidden="true">↓</span></a>
+        <a href="https://proceedings.mlr.press/v28/joulani13.html">Delayed feedback research ↗</a>
         <a href="/data/sage-public-fusion-worldsim-v1.json" download>Fusion campaign record <span aria-hidden="true">↓</span></a>
       </div>
     </section>

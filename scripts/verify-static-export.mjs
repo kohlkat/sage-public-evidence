@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { readFragmentedMp4DurationSeconds } from "./public-replay-scene.mjs";
 import { clusterSamples, warmup } from "../lib/sensor-clusters.mjs";
 import { replayDecision } from "../lib/decision-replay.mjs";
+import { replayFleetOnline } from "../lib/fleet-online.mjs";
 
 const outputDirectory = path.resolve("out");
 const configuredOrigin =
@@ -30,6 +31,7 @@ const requiredFiles = [
   "data/sage-public-nvidia-surface-integrity-v1.json",
   "data/sage-public-fusion-worldsim-v1.json",
   "data/sage-public-fleet-transfer-v1.json",
+  "data/sage-public-fleet-online-v1.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -776,7 +778,8 @@ const fusionResultsText = fs.readFileSync(
   "utf8",
 );
 const simulationDocument = JSON.parse(simulationJsonText);
-const fleetTransfer = JSON.parse(read("data/sage-public-fleet-transfer-v1.json"));
+const fleetTransferText = read("data/sage-public-fleet-transfer-v1.json");
+const fleetTransfer = JSON.parse(fleetTransferText);
 assert(
   fleetTransfer.schema === "sage-public-fleet-transfer/v1" &&
     fleetTransfer.evidenceClass === "SIMULATED" && fleetTransfer.physicalAuthority === "non-actuating" &&
@@ -794,6 +797,50 @@ assert(
         Object.values(run.rmse).every(Number.isFinite))) && home.includes('id="fleet-transfer"') &&
     home.includes('/data/sage-public-fleet-transfer-v1.json'),
   "The fleet replay must hold out the target, preserve paired truth across transport profiles, and expose its synthetic receipt.",
+);
+const fleetOnline = JSON.parse(read("data/sage-public-fleet-online-v1.json"));
+assert(
+  fleetOnline.schema === "sage-public-fleet-online/v1" && fleetOnline.evidenceClass === "SIMULATED" &&
+    fleetOnline.observedSampleCount === 0 && fleetOnline.physicalAuthority === "non-actuating" &&
+    fleetOnline.source.sha256 === sha256(fleetTransferText) &&
+    fleetOnline.algorithmSha256 === sha256(fs.readFileSync("lib/fleet-online.mjs")) &&
+    fleetOnline.generatorSha256 === sha256(fs.readFileSync("scripts/generate-fleet-online.mjs")) &&
+    fleetOnline.profiles.length === fleetTransfer.profiles.length && home.includes('/data/sage-public-fleet-online-v1.json'),
+  "The fleet learning record must bind the public benchmark, algorithm, generator, and evidence scope.",
+);
+for (const profile of fleetTransfer.profiles) {
+  const learned = fleetOnline.profiles.find(({ id }) => id === profile.id);
+  assert(learned?.cells.length === profile.cells.length, "All transfer cells need an online comparison");
+  for (const run of profile.cells) {
+    const published = learned.cells.find(({ test }) => test === run.test);
+    const result = replayFleetOnline(run.rows);
+    const prefixLength = Math.floor(result.length / 2);
+    assert(
+      published?.cell === run.cell && JSON.stringify(result) === JSON.stringify(published.rows) &&
+        JSON.stringify(result) === JSON.stringify(replayFleetOnline(run.rows.map((row) => ({ ...row, truth: row.truth + 10 })))) &&
+        JSON.stringify(result.slice(0, prefixLength)) === JSON.stringify(replayFleetOnline(run.rows.slice(0, prefixLength))) &&
+        JSON.stringify(result.slice(0, prefixLength)) === JSON.stringify(replayFleetOnline(run.rows.map((row, i) => i < prefixLength ? row : { ...row, held: row.held + 0.2 })).slice(0, prefixLength)),
+      "Online weights must replay exactly and ignore future packets and synthetic truth labels.",
+    );
+    const pastTicks = new Set();
+    const seenSources = new Set();
+    let updates = 0;
+    for (let i = 0; i < run.rows.length; i++) {
+      const row = run.rows[i];
+      if (!seenSources.has(row.vibrationSource) && pastTicks.has(row.vibrationSource)) updates++;
+      const { tick, online, fleetWeight } = result[i];
+      assert(tick === row.tick && result[i].updates === updates && Number.isFinite(online) && fleetWeight >= 0 && fleetWeight <= 1,
+        "Online adaptation must consume each matched packet once and keep a finite blend.");
+      pastTicks.add(tick);
+      seenSources.add(row.vibrationSource);
+    }
+  }
+}
+const packetOrder = [8, 10, 9, 11, 10].map((vibrationSource, index) =>
+  ({ tick: 9 + index, vibrationSource, held: 0.6, local: 0.55, fleet: 0.65 }));
+assert(
+  replayFleetOnline(packetOrder).map(({ updates }) => updates).join(",") === "0,0,1,2,2",
+  "Online adaptation must reconcile new out-of-order packets and ignore duplicates.",
 );
 const nvidiaResultsDocument = JSON.parse(nvidiaResultsText);
 const surfaceResultsDocument = JSON.parse(surfaceResultsText);

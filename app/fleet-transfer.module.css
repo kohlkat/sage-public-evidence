@@ -26,6 +26,9 @@
 .scrubber button { padding-inline: 0 4px; color: var(--accent); }
 .scrubber input { flex: 1; width: 0; min-height: 30px; accent-color: var(--accent); }
 .scrubber output { min-width: 7ch; text-align: right; color: var(--type); }
+.feedback { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 0; padding: 9px clamp(9px, 2vw, 23px); border-top: 1px solid #304244; color: #abbdbc; font: 500 11px/1.45 var(--mono); }
+.feedback div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 6px; }
+.feedback dd { margin: 0; color: #d9b6ff; }
 .scores { justify-content: flex-start; padding-block: 9px 5px; border-top: 1px solid #304244; }
 .scores > span { color: #d3e1df; }
 .scores strong { padding-left: 2px; }
