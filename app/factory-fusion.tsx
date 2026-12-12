@@ -39,7 +39,7 @@ function indexTrace(trace: Trace) {
   };
 }
 
-function useFilmFrame(video: RefObject<HTMLVideoElement | null>, fallback: number, fps: number, frameCount: number) {
+export function useFilmFrame(video: RefObject<HTMLVideoElement | null>, fallback: number, fps: number, frameCount: number) {
   const [painted, setPainted] = useState<number | null>(null);
   useEffect(() => {
     const player = video.current;

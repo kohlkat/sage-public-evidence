@@ -5,6 +5,7 @@ import { readFragmentedMp4DurationSeconds } from "./public-replay-scene.mjs";
 import { clusterSamples, warmup } from "../lib/sensor-clusters.mjs";
 import { replayDecision } from "../lib/decision-replay.mjs";
 import { replayFleetOnline } from "../lib/fleet-online.mjs";
+import { verifyCellLoadPath } from "./verify-cell-load-path.mjs";
 
 const outputDirectory = path.resolve("out");
 const configuredOrigin =
@@ -36,6 +37,8 @@ const requiredFiles = [
   "data/sage-public-cut-cycle-learning-v1.json",
   "data/sage-public-factory-part-cycle-v2.json",
   "data/sage-public-factory-fusion-v1.json",
+  "data/sage-public-cell-cut-sensors-v1.json",
+  "data/sage-public-cell-load-path-v1.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -1193,6 +1196,7 @@ const fusionPath = "data/sage-public-factory-fusion-v1.json";
 const fusionText = read(fusionPath);
 const fusion = JSON.parse(fusionText);
 verifyFactoryFusion(fusion, partRun, sha256(partRunText));
+verifyCellLoadPath({ read, readBytes: (name) => fs.readFileSync(path.join(outputDirectory, name)), sha256, fusion, fusionSha256: sha256(fusionText) });
 
 function verifyFactoryFusion(trace, part, partHash) {
   assert(trace.schema === "sage-public-factory-fusion/v1" && trace.evidenceClass === "SIMULATED" &&

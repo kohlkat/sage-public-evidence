@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { FactoryFusion } from "./factory-fusion";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { FactoryFusion, useFilmFrame } from "./factory-fusion";
+import { CellLoadStudy } from "./cell-load-study";
 import { FactoryReplayContext, PartReadout } from "./factory-replay";
 import styles from "./exhibit.module.css";
 
@@ -76,6 +77,7 @@ const warehouse: Film = {
   poster: "/media/sage-warehouse-fusion-poster-v3.jpg",
   captions: "/media/sage-warehouse-fusion-captions-v3.vtt",
   record: "/media/sage-warehouse-fusion-manifest-v3.json",
+  evidence: ["#cell-load-study", "Follow a cut into the arm"],
 };
 const arm: Film = {
   id: "arm", title: "Fixed-pose topology search", renderer: "RTX capture",
@@ -97,6 +99,32 @@ const archive = replay("v4", "CNC + robot replay v4");
 
 function PlayIcon() {
   return <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m6 3 11 7-11 7z" /></svg>;
+}
+
+function FactoryLoadStudy({ video, fallback }: { video: RefObject<HTMLVideoElement | null>; fallback: number }) {
+  const frame = useFilmFrame(video, fallback, 24, 576);
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (location.hash !== "#cell-load-study" || !host.current) return;
+    const observer = new MutationObserver(scrollToStudy);
+    function scrollToStudy() {
+      const section = host.current?.querySelector("#cell-load-study");
+      if (section && location.hash === "#cell-load-study") {
+        section.scrollIntoView({ block: "start" });
+        observer.disconnect();
+      }
+    }
+    observer.observe(host.current, { childList: true, subtree: true });
+    scrollToStudy();
+    return () => observer.disconnect();
+  }, []);
+  function inspect(target: number) {
+    const player = video.current;
+    if (!player) return;
+    player.pause();
+    player.currentTime = (target + 0.25) / 24;
+  }
+  return <div ref={host}><CellLoadStudy frame={frame} onSeek={inspect} /></div>;
 }
 
 export function ReplayStage({ children }: { children?: ReactNode }) {
@@ -215,7 +243,15 @@ export function ReplayStage({ children }: { children?: ReactNode }) {
             <button type="button" onClick={toggleCaptions} aria-pressed={captions}>Captions</button>
           </div>
         </div>
-        {followsFactory && <><FactoryFusion key={film.id} video={videoRef} frame={factoryFrame} /><PartReadout frame={factoryFrame} /></>}
+        {film === warehouse && <>
+          <FactoryLoadStudy video={videoRef} fallback={factoryFrame} />
+          <details className={styles.fleetDetails}>
+            <summary>Film signal routes and forecast benchmark</summary>
+            <FactoryFusion video={videoRef} frame={factoryFrame} />
+          </details>
+        </>}
+        {film === warehouseOriginal && <FactoryFusion video={videoRef} frame={factoryFrame} />}
+        {followsFactory && <PartReadout frame={factoryFrame} />}
       </div>
       <section className={styles.filmstrip} id="films" aria-labelledby="films-heading">
         <div className={styles.sectionHeading}>

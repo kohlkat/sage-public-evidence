@@ -99,7 +99,7 @@ export default function Home() {
           <span>SAGE<span className={styles.suite}>SUITE</span></span>
         </a>
         <nav aria-label="Main navigation" className={styles.nav}>
-          <a href="#factory">Factory</a>
+          <a href="/?film=factory#simulation">Factory</a>
           <a href="/evidence/">Evidence</a>
           <a href="/research/">Research</a>
           <a href="#downloads">Downloads</a>
@@ -151,6 +151,8 @@ export default function Home() {
         <div className={styles.downloads}>
           <a href="/data/sage-public-nvidia-simulation-v1.json" download>NVIDIA campaign <span>JSON ↓</span></a>
           <a href="/data/sage-public-fusion-worldsim-v1.json" download>Fusion campaign <span>JSON ↓</span></a>
+          <a href="/data/sage-public-cell-load-path-v1.json" download>Fixed-pose arm study <span>JSON ↓</span></a>
+          <a href="/data/sage-public-cell-cut-sensors-v1.json" download>Six-cell sensor recording <span>JSON ↓</span></a>
           <a href="/data/sage-public-simulation-v1.csv" download>Simulation trace <span>CSV ↓</span></a>
           <a href="/data/SHA256SUMS.txt" download>Checksums <span>TXT ↓</span></a>
         </div>
