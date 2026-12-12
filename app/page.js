@@ -3,7 +3,6 @@ import { publicFusionSummary, publicSimulationSummary } from "../lib/public-resu
 import teachingTrace from "../public/data/sage-public-simulation-v1.json";
 import { SageMark } from "./site-chrome";
 import { ReplayStage } from "./replay-stage";
-import { AdaptationStage } from "./adaptation-stage";
 import { PlanComparison } from "./plan-comparison";
 import styles from "./exhibit.module.css";
 
@@ -121,20 +120,13 @@ export default function Home() {
             <span aria-hidden="true">→</span>
             <div><strong>SAGE sensor fusion</strong><span>Cross-cell comparison</span></div>
           </div>
-          <PlanComparison
-            trace={teachingTrace.observations.map(({ time_s, stage, vibration_proxy_g_rms }) => ({
-              time: time_s,
-              injectedDisturbance: stage === "disturbance",
-              vibration: vibration_proxy_g_rms,
-            }))}
-            programCount={publicSimulationSummary.programCount}
-            medianReduction={publicSimulationSummary.medianReductionPercent}
-            lowerReduction={publicSimulationSummary.p10ReductionPercent}
-            upperReduction={publicSimulationSummary.p90ReductionPercent}
-          />
         </section>
       </ReplayStage>
-      <AdaptationStage samples={teachingTrace.observations.map(({ load_proxy_pct, vibration_proxy_g_rms }) => [load_proxy_pct, vibration_proxy_g_rms])} />
+      <PlanComparison study={{
+        samples: teachingTrace.observations.map(({ time_s, feed_command_mm_min, vibration_proxy_g_rms, load_proxy_pct }) => ({ time: time_s, feed: feed_command_mm_min, vibration: vibration_proxy_g_rms, load: load_proxy_pct })),
+        traceHash: teachingTrace.observation_sha256,
+        threshold: teachingTrace.public_demo_policy.threshold,
+      }} />
 
       <section className={styles.record} id="downloads" aria-labelledby="records-heading">
         <div className={styles.sectionHeading}>

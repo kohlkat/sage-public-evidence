@@ -30,4 +30,6 @@
 .geometry b:first-child { margin-left:0; }
 .options { gap:6px; margin-top:12px; }
 .instrument figcaption { color:#abbab5; margin-top:12px; font-size:13px; line-height:1.45; }
+.instrument .inspect { margin-top:8px; padding-inline:0; color:#a4e5cf; border:0; background:none; font-size:13px; }
+.instrument .inspect:hover { color:#d0f8e6; text-decoration:underline; }
 @media(max-width:760px) { .instrument { grid-template-columns:1fr; } .morph { border-left:0; border-top:1px solid #374442; } .cutter { height:clamp(248px,67vw,284px); } }

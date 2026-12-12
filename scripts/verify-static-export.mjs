@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { readFragmentedMp4DurationSeconds } from "./public-replay-scene.mjs";
 import { clusterSamples, warmup } from "../lib/sensor-clusters.mjs";
+import { replayDecision } from "../lib/decision-replay.mjs";
 
 const outputDirectory = path.resolve("out");
 const configuredOrigin =
@@ -801,6 +802,24 @@ assert(
   "Public simulation must contain exactly 120 observations.",
 );
 const sensorSamples = observations.map(({ load_proxy_pct, vibration_proxy_g_rms }) => [load_proxy_pct, vibration_proxy_g_rms]);
+const decisionStudy = {
+  samples: observations.map(({ time_s, feed_command_mm_min, vibration_proxy_g_rms, load_proxy_pct }) => ({ time: time_s, feed: feed_command_mm_min, vibration: vibration_proxy_g_rms, load: load_proxy_pct })),
+  traceHash: simulationDocument.observation_sha256,
+  threshold: simulationDocument.public_demo_policy.threshold,
+};
+assert(
+  decisionStudy.samples.every((_, index) => {
+    const record = replayDecision(decisionStudy, index);
+    const [original, moderate, large] = record.candidates;
+    return record.length === Math.min(12, observations.length - index) &&
+      original.exceedances === observations.slice(index, index + record.length).filter((row) => row.advisory_state === "WITHHELD").length &&
+      original.rows.every((row, offset) => row.vibration === decisionStudy.samples[index + offset].vibration && row.load === decisionStudy.samples[index + offset].load &&
+        large.rows[offset].vibration <= moderate.rows[offset].vibration && moderate.rows[offset].vibration <= row.vibration);
+  }) && replayDecision(decisionStudy, 78).candidates.every(({ demoScreen }) => demoScreen === "WITHHELD") &&
+    replayDecision(decisionStudy, 30).candidates.every(({ exceedances }) => exceedances === 0) &&
+    home.includes('id="plan-comparison"') && home.includes("Download decision record"),
+  "The decision replay must match the original trace gate, preserve paired windows, and expose the offline record.",
+);
 const clusters = clusterSamples(sensorSamples);
 const warmupOnly = Array.from({ length: warmup }, () => [0, 0]);
 const shifted = clusterSamples([...warmupOnly, [30, 1], [0, 0], [30, 1], [30, 1]]).frames;

@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { clusterSamples } from "../lib/sensor-clusters.mjs";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { candidateAt, candidates, candidateSeconds, drawLatentField, drawMorphology, sensorSampleAt } from "./adaptation-drawing";
 import styles from "./exhibit.module.css";
 import panel from "./adaptation-stage.module.css";
@@ -55,7 +54,8 @@ function useCanvas(ref, draw, clock, playing) {
   }, [ref, draw, clock, playing]);
 }
 
-export function AdaptationStage({ samples }) {
+export function AdaptationStage({ sensorModel, onInspect }) {
+  const { samples } = sensorModel;
   const latentRef = useRef(null);
   const morphRef = useRef(null);
   const sectionRef = useRef(null);
@@ -66,7 +66,6 @@ export function AdaptationStage({ samples }) {
   const [visible, setVisible] = useState(false);
   const [seconds, setSeconds] = useState(elapsed.current);
   const [fieldSeconds, setFieldSeconds] = useState(elapsed.current);
-  const sensorModel = useMemo(() => clusterSamples(samples), [samples]);
   const drawField = useCallback((ctx, width, height, time) => drawLatentField(ctx, width, height, time, sensorModel), [sensorModel]);
   const latentClock = useCallback(() => {
     const delta = started.current === null ? 0 : (performance.now() - started.current) / 1000;
@@ -154,6 +153,7 @@ export function AdaptationStage({ samples }) {
             </div>
           </div>
           <figcaption>Three nearby arrivals within ten samples confirm a group in this synthetic trace.</figcaption>
+          <button className={panel.inspect} type="button" onClick={() => { setAllowed(false); onInspect(sampleIndex); }}>Compare this sample <span aria-hidden="true">↓</span></button>
         </figure>
         <figure className={panel.morph} id="morphology">
           <header className={panel.head}><h3>Morphology search</h3><span>{model.index + 1} / {candidates.length}</span></header>
