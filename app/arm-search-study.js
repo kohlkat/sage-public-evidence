@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { armCandidates, armStudy, bestArmIndex, interpolateArm } from "./arm-search-model";
+import { ArmGpuReplay } from "./arm-gpu-replay";
 import { drawArmSearch } from "./arm-search-drawing";
 import styles from "./morphology-study.module.css";
 import armStyles from "./arm-search-study.module.css";
@@ -78,6 +79,7 @@ function ArmViewport({ model, cutaway, showMesh, focus }) {
 }
 
 export function ArmSearchStudy() {
+  const [inspect, setInspect] = useState(false);
   const [index, setIndex] = useState(0);
   const [cutaway, setCutaway] = useState(true);
   const [showMesh, setShowMesh] = useState(true);
@@ -123,11 +125,15 @@ export function ArmSearchStudy() {
     <section className={styles.section} id="arm-morphology" aria-labelledby="arm-morphology-heading">
       <div className={styles.inner}>
         <header className={styles.heading}>
-          <h2 id="arm-morphology-heading">Whole-arm geometry study</h2>
-          <p>SAGE compares housings, bearings and link sections under the same load. The joint centers and tool flange stay fixed.</p>
+          <h2 id="arm-morphology-heading">Cutting-load topology study</h2>
+          <p>Loads from three simulated milling operations drive the mesh search. The joint centers and tool flange stay fixed.</p>
         </header>
 
-        <div className={styles.study}>
+        <ArmGpuReplay />
+
+        <details className={styles.records} onToggle={(event) => setInspect(event.currentTarget.open)}>
+          <summary>Open the earlier section study</summary>
+          {inspect && <div className={styles.study}>
           <figure className={styles.viewport}>
             <figcaption>SIMULATED · SCHEMATIC</figcaption>
             <div className={armStyles.viewSwitch} role="group" aria-label="Arm view">
@@ -190,10 +196,11 @@ export function ArmSearchStudy() {
               {running ? "Testing " + (index + 1) + " of " + armCandidates.length + " · " : ""}{result}
             </p>
           </div>
-        </div>
+          </div>}
+        </details>
 
         <details className={styles.records}>
-          <summary>How the search is scored</summary>
+          <summary>Section study inputs and results</summary>
           <div className={armStyles.method}>
             <p>SAGE’s offline embodiment search evaluates {armCandidates.length} synthetic assemblies under a {armStudy.load_n[2]} N lateral tool load. It ranks candidates within the {armStudy.mass_cap_kg} kg cap by their worst modeled demand relative to the corresponding baseline. The index includes nominal bending in both links and all three housings, plus estimated radial bearing reactions.</p>
             <p>Structural mass covers the link shells, bulkheads, housings and bearing seats. This static model covers one pose and one load. Drive sizing, torsion, bearing life, fatigue, contact and clearances require separate studies.</p>

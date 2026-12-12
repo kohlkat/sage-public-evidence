@@ -1,0 +1,209 @@
+{
+  "schema": "sage-public-whole-arm-gpu-capture/v1",
+  "evidence_class": "SIMULATED",
+  "physical_authority": "non-actuating",
+  "source": {
+    "path": "/data/sage-public-arm-geometry-study-v1.json",
+    "sha256": "3066bb5744350af6d5846343b9efcb60529f857b7de83e06e8a5306ccd834e6b"
+  },
+  "render": {
+    "engine": "Blender Cycles",
+    "version": "4.5.17 LTS",
+    "backend": "OPTIX",
+    "devices": [
+      "NVIDIA GeForce RTX 5090"
+    ],
+    "cpu_enabled": false,
+    "frames": 480,
+    "rasterized_frames": [
+      1,
+      33,
+      80,
+      145,
+      166,
+      198,
+      241,
+      262,
+      294,
+      337,
+      358,
+      390,
+      433
+    ],
+    "encoding": "Each unique solver-state and camera combination rendered on RTX; identical holds are encoded at 24 fps.",
+    "fixed_transform_check": "PASS",
+    "resolution": [
+      1600,
+      900
+    ],
+    "samples": 48,
+    "fps": 24,
+    "shots": [
+      {
+        "title": "01 / WHOLE ARM",
+        "start": 1,
+        "end": 144,
+        "camera": "overview"
+      },
+      {
+        "title": "02 / SHOULDER + UPPER ARM",
+        "start": 145,
+        "end": 240,
+        "camera": "shoulder"
+      },
+      {
+        "title": "03 / ELBOW + LINK SECTIONS",
+        "start": 241,
+        "end": 336,
+        "camera": "elbow"
+      },
+      {
+        "title": "04 / WRIST + FLANGE",
+        "start": 337,
+        "end": 432,
+        "camera": "wrist"
+      },
+      {
+        "title": "05 / FINAL SOLVER GEOMETRY",
+        "start": 433,
+        "end": 480,
+        "camera": "overview"
+      }
+    ],
+    "basis": "3D continuum solver surface replay; discrete snapshots; renderer does not solve physics"
+  },
+  "solver": {
+    "backend": "PyTorch CUDA",
+    "device": "NVIDIA GeForce RTX 5090",
+    "method": "3D Hex8 linear elasticity, 2x2x2 Gauss integration, matrix-free Jacobi-PCG, SIMP optimality-criteria updates",
+    "force_case_count": 6,
+    "element_count": 4004,
+    "grid_step_mm": 20.0,
+    "density_surface": {
+      "method": "Lewiner marching cubes",
+      "library": "scikit-image",
+      "version": "0.25.2",
+      "level": 0.5,
+      "field": "solved cell-center SIMP density",
+      "exterior": "one zero-valued cell halo; absent design cells zero",
+      "coordinates": "grid origin - 0.5 * step + padded-grid vertex",
+      "winding": "outward; positive signed material volume",
+      "smoothing": false
+    },
+    "stages": [
+      {
+        "name": "baseline",
+        "metrics": {
+          "iteration": 0,
+          "volume_fraction": 1.0,
+          "max_compliance_n_mm": 3.7306762206725503,
+          "compliance_n_mm_by_case": [
+            1.9934358821898168,
+            1.4080001646867735,
+            3.359141677330556,
+            2.990887974012373,
+            3.7306762206725503,
+            0.31617057607095816
+          ],
+          "max_relative_residual": 9.993749966994373e-06,
+          "pcg_iterations": 689,
+          "relative_energy_balance_error": 2.486034311227361e-10,
+          "occupied_voxel_count": 4004,
+          "surface_connected_components": 1,
+          "component_voxel_counts": [
+            4004
+          ],
+          "isosurface_enclosed_volume_mm3": 31758666.666666668
+        }
+      },
+      {
+        "name": "mid",
+        "metrics": {
+          "iteration": 10,
+          "volume_fraction": 0.4999999999999985,
+          "max_compliance_n_mm": 6.3607172138132135,
+          "compliance_n_mm_by_case": [
+            3.4583033016894715,
+            2.367800364836661,
+            6.105953261053256,
+            5.283271611519185,
+            6.3607172138132135,
+            0.5978674960931134
+          ],
+          "max_relative_residual": 9.977893108897931e-06,
+          "pcg_iterations": 905,
+          "relative_energy_balance_error": 3.737259606381356e-11,
+          "occupied_voxel_count": 1911,
+          "surface_connected_components": 1,
+          "component_voxel_counts": [
+            1911
+          ],
+          "isosurface_enclosed_volume_mm3": 15048064.066145867
+        }
+      },
+      {
+        "name": "final",
+        "metrics": {
+          "iteration": 20,
+          "volume_fraction": 0.4999999999999991,
+          "max_compliance_n_mm": 6.15859664763033,
+          "compliance_n_mm_by_case": [
+            3.346920562548707,
+            2.2932561154094167,
+            5.8749490179876664,
+            5.09338960283205,
+            6.15859664763033,
+            0.5770778967163995
+          ],
+          "max_relative_residual": 9.947750127720252e-06,
+          "pcg_iterations": 929,
+          "relative_energy_balance_error": 8.54170488278481e-12,
+          "occupied_voxel_count": 1903,
+          "surface_connected_components": 1,
+          "component_voxel_counts": [
+            1903
+          ],
+          "isosurface_enclosed_volume_mm3": 15087812.128015975
+        }
+      }
+    ],
+    "force_sensitivity_check": {
+      "case_sets": [
+        "all three milling operations",
+        "slot clearing only"
+      ],
+      "grid_step_mm": 20,
+      "same_fixed_pose": true,
+      "outside_common_material_cells": 856,
+      "total_occupied_union_cells": 2346,
+      "jaccard_overlap": 0.6351236146632566
+    }
+  },
+  "files": {
+    "replay": {
+      "path": "/media/sage-whole-arm-gpu-replay-v1.mp4",
+      "sha256": "fd989dfdee8793bdcc4f69b353e65ec97d4a7dc87527c0d84f74c3587428ebfd",
+      "bytes": 1383769
+    },
+    "poster": {
+      "path": "/media/sage-whole-arm-gpu-poster-v1.jpg",
+      "sha256": "5981e8e0050a3ce3269b305ec3701455251f9ccec82f8c85f2732d0bceea1914",
+      "bytes": 45460
+    },
+    "descriptions": {
+      "path": "/media/sage-whole-arm-gpu-descriptions-v1.vtt",
+      "sha256": "2b364213fd0d0a8c08e8a766fb812c372ca8e0095d89f4ddee73994bf9bb325e",
+      "bytes": 660
+    },
+    "topology": {
+      "path": "/data/sage-public-whole-arm-topology-v1.json",
+      "sha256": "ccbbd8ff5b55cd810c5e665b47455f38d607f36638f797e4ac0c563e867d642a",
+      "bytes": 733422
+    },
+    "cutting_loads": {
+      "path": "/data/sage-public-arm-cutting-loads-v1.json",
+      "sha256": "6ff7d8183fe28fb1042221bb89a8131d5fc305bcfc5431cd680d925baa3d7a9e",
+      "bytes": 19907
+    }
+  }
+}

@@ -128,7 +128,7 @@ export function FactoryStage({ children }) {
       </div>
       <p className={styles.factoryNote}>
         Illustrative machining and sensor flow, rendered on Vast RTX.{" "}
-        <a className={styles.textLink} href="/research/#arm-morphology">Inspect the arm geometry search <span aria-hidden="true">↗</span></a>
+        <a className={styles.textLink} href="/research/#arm-morphology">Watch the GPU arm study <span aria-hidden="true">↗</span></a>
       </p>
       {children}
     </section>

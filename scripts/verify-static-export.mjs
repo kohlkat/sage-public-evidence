@@ -32,6 +32,12 @@ const requiredFiles = [
   "data/sage-public-distributed-learning-v3.json",
   "data/SHA256SUMS.txt",
   "data/sage-public-arm-geometry-study-v1.json",
+  "data/sage-public-arm-cutting-loads-v1.json",
+  "data/sage-public-whole-arm-topology-v1.json",
+  "media/sage-whole-arm-gpu-replay-v1.mp4",
+  "media/sage-whole-arm-gpu-poster-v1.jpg",
+  "media/sage-whole-arm-gpu-descriptions-v1.vtt",
+  "media/sage-whole-arm-gpu-capture-v1.json",
   "media/sage-isaac-capture-manifest-v4.json",
   "media/sage-simulation-replay-captions-v4.vtt",
   "media/sage-simulation-replay-manifest-v4.json",
@@ -1061,6 +1067,49 @@ assert(
     armStudy.candidates[armStudy.best_index]?.fits_mass_cap === true,
   "The exported fixed-pose arm study must match the synthetic SAGE record.",
 );
+
+const armCapture = JSON.parse(read("media/sage-whole-arm-gpu-capture-v1.json"));
+const gpuArmSolve = JSON.parse(read("data/sage-public-whole-arm-topology-v1.json"));
+const cuttingLoadText = read("data/sage-public-arm-cutting-loads-v1.json");
+const cuttingLoads = JSON.parse(cuttingLoadText);
+assert(
+  armCapture.schema === "sage-public-whole-arm-gpu-capture/v1" &&
+    armCapture.evidence_class === "SIMULATED" &&
+    armCapture.physical_authority === "non-actuating" &&
+    armCapture.render?.fixed_transform_check === "PASS" &&
+    armCapture.render.cpu_enabled === false &&
+    ["OPTIX", "CUDA"].includes(armCapture.render.backend) &&
+    armCapture.render.frames === 480 &&
+    gpuArmSolve.solver?.backend === "PyTorch CUDA" &&
+    gpuArmSolve.schema === "sage-public-whole-arm-topology/v1" &&
+    gpuArmSolve.evidence_class === "SIMULATED" &&
+    gpuArmSolve.physical_authority === "non-actuating" &&
+    cuttingLoads.evidence_class === "SIMULATED" &&
+    cuttingLoads.operations.length === 3 &&
+    cuttingLoads.cases.length === 6 &&
+    gpuArmSolve.loads_sha256 === sha256(cuttingLoadText) &&
+    gpuArmSolve.stages.length === 3 &&
+    gpuArmSolve.history.every((step) => step.max_relative_residual <= 1.1e-5) &&
+    armCapture.source.sha256 === gpuArmSolve.source_sha256 &&
+    armCapture.source.sha256 === sha256(exportedArmStudy),
+  "The whole-arm RTX capture, cutting-load trace, and CUDA topology must match the same non-actuating study.",
+);
+for (const file of Object.values(armCapture.files)) {
+  const exported = fs.readFileSync(path.join(outputDirectory, file.path.slice(1)));
+  assert(
+    exported.length === file.bytes && sha256(exported) === file.sha256,
+    "Whole-arm GPU export checksum mismatch: " + file.path,
+  );
+}
+for (const page of [research, simulation]) {
+  const video = page.match(/<video\b[^>]*\bposter="\/media\/sage-whole-arm-gpu-poster-v1\.jpg"[^>]*>/)?.[0] ?? "";
+  assert(
+    /\sautoplay(?:=|\s|>)/i.test(video) && /\smuted(?:=|\s|>)/i.test(video) &&
+      /\sloop(?:=|\s|>)/i.test(video) && /\splaysinline(?:=|\s|>)/i.test(video) &&
+      !/\scontrols(?:=|\s|>)/i.test(video),
+    "The whole-arm replay must autoplay inline without native controls.",
+  );
+}
 
 const publicText = [
   home,
