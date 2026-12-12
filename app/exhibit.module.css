@@ -479,9 +479,20 @@
   text-underline-offset: 4px;
 }
 
+.partReadout { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 12px var(--gutter); }
+.partReadout dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; flex: 1; }
+.partReadout dt { color: var(--muted); font-size: 11px; }
+.partReadout dd { margin: 3px 0 0; color: var(--type); font: 500 13px var(--mono); }
+.partReadout small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.partReadout[data-inspection="review-tagged"] dl div:last-child dd { color: #f0ba74; }
+.partReadout a { color: var(--accent); white-space: nowrap; font-size: 12px; }
+.partEvidence { display: flex; align-items: center; gap: 14px; color: var(--muted); font: 500 11px var(--mono); white-space: nowrap; }
+
 .fleetDetails { margin-top: 18px; border-bottom: 1px solid var(--line); }
 .fleetDetails summary { cursor: pointer; padding: 11px 0 14px; color: var(--accent); font-size: 13px; }
 @media (max-width: 590px) {
+  .partReadout { flex-wrap: wrap; }
+  .partReadout dl { grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
   .factoryChapters { gap: 3px; }
   .factoryChapters button { padding-inline: 6px; font-size: 11px; }
 }

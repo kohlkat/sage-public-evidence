@@ -23,6 +23,7 @@ const requiredFiles = [
   "icon.svg",
   "llms.txt",
   "manifest.webmanifest",
+  "licenses/abb-ros-industrial-apache-2.0.txt",
   "opengraph-image.png",
   "robots.txt",
   "data/sage-public-simulation-v1.csv",
@@ -33,6 +34,7 @@ const requiredFiles = [
   "data/sage-public-fleet-transfer-v1.json",
   "data/sage-public-fleet-online-v1.json",
   "data/sage-public-cut-cycle-learning-v1.json",
+  "data/sage-public-factory-part-cycle-v2.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -73,6 +75,10 @@ const requiredFiles = [
   "media/sage-warehouse-fleet-poster-v1.jpg",
   "media/sage-warehouse-fleet-captions-v1.vtt",
   "media/sage-warehouse-fleet-manifest-v1.json",
+  "media/sage-warehouse-part-cycle-manifest-v2.json",
+  "media/sage-warehouse-part-cycle-v2.mp4",
+  "media/sage-warehouse-part-cycle-poster-v2.jpg",
+  "media/sage-warehouse-part-cycle-captions-v2.vtt",
   "media/third-party/noirlab-machine-shop-360-4096.jpg",
   "media/third-party/noirlab-machine-shop-credit.md",
   "sitemap.xml",
@@ -1175,6 +1181,71 @@ const cuttingLoads = JSON.parse(cuttingLoadText);
 const cutCyclePath = "data/sage-public-cut-cycle-learning-v1.json";
 const cutCycle = JSON.parse(read(cutCyclePath));
 const cycle = cutCycle.representative;
+const partRunPath = "data/sage-public-factory-part-cycle-v2.json";
+const partRunText = read(partRunPath);
+const partRun = JSON.parse(partRunText);
+const partCapture = JSON.parse(read("media/sage-warehouse-part-cycle-manifest-v2.json"));
+assert(
+  partRun.schema === "sage-public-factory-part-cycle/v2" && partRun.evidenceClass === "SIMULATED" &&
+    partRun.physicalAuthority === "non-actuating" && partRun.observedSampleCount === 0 &&
+    partRun.fps === 24 && partRun.frameCount === 576 && partRun.frames.length === partRun.frameCount &&
+    partRun.source.traceSha256 === cutCycle.hashes.traceSha256 &&
+    partRun.source.sourceLoadsSha256 === cutCycle.hashes.sourceLoadsSha256 &&
+    sha256(JSON.stringify(partRun.frames)) === partRun.hashes.framesSha256 &&
+    partCapture.schema === "sage-public-warehouse-part-cycle-capture/v2" && partCapture.evidence_class === "SIMULATED" &&
+    partCapture.authority === "non-actuating" && partCapture.duration_seconds === partRun.frameCount / partRun.fps &&
+    partCapture.source.path === `/${partRunPath}` && partCapture.source.sha256 === sha256(partRunText) &&
+    partCapture.source.frames_sha256 === partRun.hashes.framesSha256 &&
+    partRun.robot.model === "ABB IRB 7600-150/3.50" && partCapture.robot_geometry.model === partRun.robot.model &&
+    partCapture.robot_geometry.cells === 6 && partCapture.robot_geometry.visual_meshes_per_cell === 8 &&
+    partCapture.robot_geometry.mesh_revision === "eefdf01c956a6f2129aacb88d598201feff3cf19" &&
+    partCapture.robot_geometry.license === "/licenses/abb-ros-industrial-apache-2.0.txt" &&
+    sha256(read("licenses/abb-ros-industrial-apache-2.0.txt")) === "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff" &&
+    partCapture.render.renderer === "Cycles OptiX" && partCapture.render.frames === partRun.frameCount &&
+    partCapture.render.fps === partRun.fps && partCapture.render.cpu_enabled === false &&
+    partCapture.render.verified_continuity_frames >= 10,
+  "The RTX warehouse capture must use the released non-actuating part-cycle clock and force source.",
+);
+for (const [kind, file] of Object.entries({
+  video: "sage-warehouse-part-cycle-v2.mp4",
+  poster: "sage-warehouse-part-cycle-poster-v2.jpg",
+  captions: "sage-warehouse-part-cycle-captions-v2.vtt",
+})) {
+  const artifact = partCapture.files[kind];
+  const bytes = fs.readFileSync(path.join(outputDirectory, "media", file));
+  assert(artifact?.path === `/media/${file}` && artifact.bytes === bytes.length && artifact.sha256 === sha256(bytes),
+    `Part-cycle ${kind} differs from the GPU capture receipt.`);
+}
+const cutDeliveries = [...cycle.rows.flatMap((row) => row.deliveries), ...cycle.tailDeliveries];
+assert(partRun.packetEvents.length === cutDeliveries.length && partRun.packetEvents.every((event, index) => {
+  const sensor = cutDeliveries[index];
+  return event.sourceFrame === sensor.sourceTick && event.arrivalFrame === sensor.arrivalTick &&
+    Object.keys(sensor).every((key) => event[key] === sensor[key]);
+}), "The filmed packet events must keep the released delivery timing and identity.");
+for (const [frame, row] of partRun.frames.entries()) {
+  const source = cycle.rows[frame];
+  const arrivals = partRun.packetEvents.filter((event) => event.arrivalFrame === frame).length;
+  assert(row.frame === frame && row.arrivalCount === arrivals &&
+    row.sourceTick === (source?.tick ?? null) && row.operation === (source?.operation ?? null) && row.sample === (source?.sample ?? null) &&
+    JSON.stringify(row.forceN) === JSON.stringify(source?.forceN ?? null) &&
+    (row.custody !== "gripper" || (row.tool === "gripper" &&
+      Math.hypot(row.partM[0] - row.flangeM[0], row.partM[1] - row.flangeM[1], row.partM[2] - row.flangeM[2] + .30) < 1e-6)),
+  "Every filmed frame must keep its cut sample and continuous gripper attachment.");
+  if (frame && row.custody !== partRun.frames[frame - 1].custody) {
+    assert(JSON.stringify(row.partM) === JSON.stringify(partRun.frames[frame - 1].partM),
+      "The fixture and belt handoffs must retain the same part position.");
+  }
+}
+const acceptedForInspection = partRun.packetEvents.filter((event) =>
+  event.arrivalFrame < partRun.inspection.decisionFrame && event.valid && event.status === "matched");
+assert(
+  partRun.inspection.admitted === new Set(acceptedForInspection.map(({ sourceTick }) => sourceTick)).size &&
+    partRun.inspection.exceedances === acceptedForInspection.filter(({ value }) => value >= partRun.inspection.threshold).length &&
+    partRun.frames[partRun.inspection.decisionFrame - 1].inspection === "pending" &&
+    partRun.frames[partRun.inspection.decisionFrame].inspection === partRun.inspection.disposition &&
+    partRun.frames.at(-1).custody === "conveyor" && partRun.frames.at(-1).inspection === partRun.inspection.disposition,
+  "The conveyor must carry the inspection state based on readings admitted before the recorded decision.",
+);
 const cycleForecasts = ["persistence", "phase", "loadModel", "equalBlend", "adaptive", "feedbackEma"];
 const forceSamples = cuttingLoads.operations.flatMap(({ parameters, samples_n }) =>
   samples_n.map((forceN, sample) => ({ operation: parameters.id, sample, forceN })));

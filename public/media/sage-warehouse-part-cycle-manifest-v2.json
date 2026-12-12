@@ -1,0 +1,51 @@
+{
+  "schema": "sage-public-warehouse-part-cycle-capture/v2",
+  "evidence_class": "SIMULATED",
+  "authority": "non-actuating",
+  "status": "proposed warehouse with one source-linked reference cell",
+  "duration_seconds": 24.0,
+  "robot_geometry": {
+    "model": "ABB IRB 7600-150/3.50",
+    "cells": 6,
+    "visual_meshes_per_cell": 8,
+    "mesh_revision": "eefdf01c956a6f2129aacb88d598201feff3cf19",
+    "source": "https://github.com/ros-industrial/abb/tree/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb7600_support",
+    "license": "/licenses/abb-ros-industrial-apache-2.0.txt"
+  },
+  "source": {
+    "path": "/data/sage-public-factory-part-cycle-v2.json",
+    "sha256": "dda374307f5689e023b74f8fb19bc528abdd23ca542876601f5c8d19d0d9f8cb",
+    "frames_sha256": "c4704a5a46532ed6c2635a6f1733a0804861c87a0e87ac744aed158682664668"
+  },
+  "render": {
+    "renderer": "Cycles OptiX",
+    "runtime": "Blender 4.5.17 LTS",
+    "device": "NVIDIA GeForce RTX 5090",
+    "cpu_enabled": false,
+    "fps": 24,
+    "frames": 576,
+    "resolution": [
+      1280,
+      720
+    ],
+    "verified_continuity_frames": 11,
+    "segments": []
+  },
+  "files": {
+    "video": {
+      "path": "/media/sage-warehouse-part-cycle-v2.mp4",
+      "bytes": 9768555,
+      "sha256": "d26ec4284c4380e5979f5f473e8be3a57d040f4f55688a2d734ef51aea495bdf"
+    },
+    "poster": {
+      "path": "/media/sage-warehouse-part-cycle-poster-v2.jpg",
+      "bytes": 125313,
+      "sha256": "da727813e6dcac0bc7bc0914e2c1ec7e624214cf3e585975a9ffb65e556051a3"
+    },
+    "captions": {
+      "path": "/media/sage-warehouse-part-cycle-captions-v2.vtt",
+      "bytes": 863,
+      "sha256": "c3ebbf51b005f41efce3de7e7247206015081107a5ad8d464edf6cb2c370692b"
+    }
+  }
+}

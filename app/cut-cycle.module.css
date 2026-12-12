@@ -3,6 +3,8 @@
 .heading p { margin: 0 0 8px; color: #94e6ce; font: 600 10px var(--mono); letter-spacing: .12em; }
 .heading h2 { margin: 0; font-size: clamp(26px, 4vw, 45px); letter-spacing: -.05em; line-height: 1.04; }
 .heading a, .armActions a { color: #94e6ce; font-size: 12px; text-underline-offset: 3px; }
+.headingActions { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 3px 16px; }
+.headingActions button { background: transparent; border: 0; color: #94e6ce; font: inherit; min-height: 44px; padding: 0; font-size: 12px; cursor: pointer; }
 .bench { border: 1px solid #304044; background: #101a1c; color: #e8efe9; }
 .bench button { min-height: 44px; border: 0; border-radius: 0; background: transparent; color: #c4d2cf; padding: 0 12px; font: inherit; font-size: 12px; cursor: pointer; }
 .bench button:hover { color: #fff; background: #1f2d30; }
@@ -15,6 +17,7 @@
 .arm { border-left: 1px solid #304044; min-width: 0; }
 .stageLabel { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 13px 14px; font: 500 11px var(--mono); color: #b3c6c4; }
 .stageLabel h3 { margin: 0; color: #ecf4ee; font: 600 13px var(--sans, sans-serif); }
+.stageLabel button { min-height: 28px; padding: 0 5px; }
 .signal { display: block; width: 100%; height: clamp(170px, 22vw, 286px); }
 .legend { display: flex; flex-wrap: wrap; gap: 7px 15px; margin: 4px 14px 12px; color: #c3d2cf; font-size: 11px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
@@ -55,6 +58,7 @@
   .arm { border-left: 0; border-top: 1px solid #304044; }
   .heading { align-items: center; }
   .heading a { white-space: nowrap; }
+  .headingActions { justify-content: flex-end; min-width: 98px; display: grid; gap: 0; text-align: right; }
 }
 
 @media (max-width: 380px) {

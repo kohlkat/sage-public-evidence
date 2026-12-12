@@ -168,6 +168,8 @@ export default function Home() {
         </div>
         <div className={styles.factoryCredits}>
           <a href="https://polyhaven.com/license">Warehouse assets · Poly Haven CC0</a>
+          <a href="https://github.com/ros-industrial/abb/tree/eefdf01c956a6f2129aacb88d598201feff3cf19/abb_irb7600_support">ABB IRB 7600 meshes · ROS-Industrial</a>
+          <a href="/licenses/abb-ros-industrial-apache-2.0.txt" rel="license">Apache-2.0 license</a>
           <a href="https://www.mcmaster.com/products/conveyor-bearings/">Component catalog reference · McMaster-Carr</a>
         </div>
       </footer>

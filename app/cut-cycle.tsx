@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ArmDesignMesh } from "./arm-load-transfer";
+import { FactoryReplayContext } from "./factory-replay";
 import styles from "./cut-cycle.module.css";
 
 const traceUrl = "/data/sage-public-cut-cycle-learning-v1.json";
@@ -138,9 +139,13 @@ function Signal({ rows, cursor, threshold, shiftTick }: { rows: Row[]; cursor: n
 function Bench({ record, arm }: { record: CycleRecord; arm: ArmRecord | null }) {
   const { rows, shiftTick } = record.representative;
   const { value: threshold, unit } = record.reviewThreshold;
-  const [cursor, setCursor] = useState(() => Math.min(rows.length - 1, shiftTick + 12));
+  const [manualCursor, setCursor] = useState(() => Math.min(rows.length - 1, shiftTick + 12));
   const [playing, setPlaying] = useState(false);
+  const [followFilm, setFollowFilm] = useState(true);
   const [designMode, setDesignMode] = useState<(typeof designModes)[number][0]>("follow");
+  const filmFrame = useContext(FactoryReplayContext)?.frame ?? null;
+  const following = followFilm && filmFrame !== null;
+  const cursor = following ? Math.min(filmFrame, rows.length - 1) : manualCursor;
   const row = rows[cursor];
   const armOptions = arm?.designs.map((candidate) => {
     const result = candidate.results.find(({ operation }) => operation === row.operation);
@@ -164,6 +169,7 @@ function Bench({ record, arm }: { record: CycleRecord; arm: ArmRecord | null }) 
 
   function jump(index: number) {
     setPlaying(false);
+    setFollowFilm(false);
     setCursor(index);
   }
 
@@ -173,13 +179,17 @@ function Bench({ record, arm }: { record: CycleRecord; arm: ArmRecord | null }) 
         {operations.map(([id, name]) => <button type="button" key={id} aria-pressed={id === row.operation} onClick={() => jump(rows.findIndex((entry) => entry.caseIds.includes(`${id}-peak-resultant`)))}>{name}</button>)}
       </div>
       <div className={styles.scrub}>
-        <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause cycle" : "Play cycle"}</button>
+        <button type="button" onClick={() => { setFollowFilm(false); setCursor(cursor); setPlaying(!playing); }}>{playing ? "Pause cycle" : "Play cycle"}</button>
         <input id="cut-cycle-tick" aria-label="Cut cycle tick" aria-valuetext={`${operations.find(([id]) => id === row.operation)?.[1]}, spindle sample ${row.sample + 1}, tick ${row.tick}`} type="range" min={0} max={rows.length - 1} value={cursor} onChange={(event) => jump(Number(event.target.value))} />
         <output htmlFor="cut-cycle-tick">{String(row.tick).padStart(3, "0")} / {rows.length - 1}</output>
       </div>
       <div className={styles.stage}>
         <div className={styles.sensor}>
-          <div className={styles.stageLabel}><h3>Spindle vibration</h3><span>{unit}</span></div>
+          <div className={styles.stageLabel}>
+            <h3>{following && filmFrame >= rows.length ? "Last cutting sample" : "Spindle vibration"}</h3>
+            {filmFrame !== null && <button type="button" aria-pressed={following} onClick={() => { setPlaying(false); setCursor(cursor); setFollowFilm(!followFilm); }}>Follow film</button>}
+            <span>{unit}</span>
+          </div>
           <Signal rows={rows} cursor={cursor} threshold={threshold} shiftTick={shiftTick} />
           <div className={styles.legend}>
             <span className={styles.forecast}>Packet blend</span><span className={styles.received}>Arrived reading</span><span className={styles.limit}>Review trigger {threshold.toFixed(2)}</span>
@@ -222,6 +232,7 @@ function Bench({ record, arm }: { record: CycleRecord; arm: ArmRecord | null }) 
 }
 
 export function CutCycle() {
+  const replay = useContext(FactoryReplayContext);
   const ref = useRef<HTMLElement>(null);
   const [record, setRecord] = useState<CycleRecord | null>(null);
   const [arm, setArm] = useState<ArmRecord | null>(null);
@@ -248,7 +259,10 @@ export function CutCycle() {
     <section className={styles.cycle} ref={ref} id="cut-cycle" aria-labelledby="cut-cycle-heading">
       <header className={styles.heading}>
         <div><p>SIMULATED</p><h2 id="cut-cycle-heading">One machining cycle</h2></div>
-        <a href={traceUrl} download>Cycle record ↓</a>
+        <div className={styles.headingActions}>
+          {replay && <button type="button" onClick={replay.open}>Watch part cycle ↗</button>}
+          <a href={traceUrl} download>Cut data ↓</a>
+        </div>
       </header>
       {record ? <Bench record={record} arm={arm} /> : <div className={styles.meshPlaceholder} role="status">{failed ? "Cycle evidence could not load." : "Loading cut cycle…"}</div>}
     </section>
