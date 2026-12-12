@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { candidateAt, candidates, candidateSeconds, drawLatentField, drawMorphology } from "./adaptation-drawing";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { clusterSamples } from "../lib/sensor-clusters.mjs";
+import { candidateAt, candidates, candidateSeconds, drawLatentField, drawMorphology, sensorSampleAt } from "./adaptation-drawing";
 import styles from "./exhibit.module.css";
+import panel from "./adaptation-stage.module.css";
 
 function useCanvas(ref, draw, clock, playing) {
   useEffect(() => {
@@ -53,7 +55,7 @@ function useCanvas(ref, draw, clock, playing) {
   }, [ref, draw, clock, playing]);
 }
 
-export function AdaptationStage() {
+export function AdaptationStage({ samples }) {
   const latentRef = useRef(null);
   const morphRef = useRef(null);
   const sectionRef = useRef(null);
@@ -63,6 +65,9 @@ export function AdaptationStage() {
   const [allowed, setAllowed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [seconds, setSeconds] = useState(elapsed.current);
+  const [fieldSeconds, setFieldSeconds] = useState(elapsed.current);
+  const sensorModel = useMemo(() => clusterSamples(samples), [samples]);
+  const drawField = useCallback((ctx, width, height, time) => drawLatentField(ctx, width, height, time, sensorModel), [sensorModel]);
   const latentClock = useCallback(() => {
     const delta = started.current === null ? 0 : (performance.now() - started.current) / 1000;
     return elapsed.current + delta;
@@ -70,7 +75,9 @@ export function AdaptationStage() {
   const morphClock = useCallback(() => latentClock() + morphOffset.current, [latentClock]);
   const playing = allowed && visible;
   const model = candidateAt(seconds);
-  useCanvas(latentRef, drawLatentField, latentClock, playing);
+  const sampleIndex = sensorSampleAt(fieldSeconds, samples.length);
+  const snapshot = sensorModel.frames[sampleIndex];
+  useCanvas(latentRef, drawField, latentClock, playing);
   useCanvas(morphRef, drawMorphology, morphClock, playing);
 
   useEffect(() => {
@@ -90,7 +97,10 @@ export function AdaptationStage() {
   useEffect(() => {
     if (!playing) return;
     started.current = performance.now();
-    const timer = window.setInterval(() => setSeconds(morphClock()), 100);
+    const timer = window.setInterval(() => {
+      setSeconds(morphClock());
+      setFieldSeconds(latentClock());
+    }, 100);
     return () => {
       elapsed.current = latentClock();
       started.current = null;
@@ -108,6 +118,19 @@ export function AdaptationStage() {
     if (context && rect.width) drawMorphology(context, rect.width, rect.height, position);
   }
 
+  function seek(index) {
+    const next = (index + 0.01) / 5;
+    morphOffset.current = morphClock() - next;
+    elapsed.current = next;
+    started.current = playing ? performance.now() : null;
+    setFieldSeconds(next);
+    const canvas = latentRef.current;
+    const rect = canvas.getBoundingClientRect();
+    const context = canvas.getContext("2d");
+    if (context && rect.width) drawField(context, rect.width, rect.height, next);
+  }
+
+  const [load, vibration] = samples[sampleIndex];
   return (
     <section className={styles.adaptation} id="adaptation" aria-labelledby="adaptation-heading" ref={sectionRef}>
       <div className={styles.sectionHeading}>
@@ -115,41 +138,31 @@ export function AdaptationStage() {
           <p className={styles.kicker}>SIMULATED · SCHEMATIC</p>
           <h2 id="adaptation-heading">Unsupervised adaptation</h2>
         </div>
-        <button className={styles.motionButton} type="button" onClick={() => setAllowed(!allowed)}>
-          {allowed ? "Pause motion" : "Play motion"}
-        </button>
       </div>
-
-      <div className={styles.scenes}>
-        <figure className={styles.scene}>
-          <header>
-            <h3>Latent density</h3>
-          </header>
-          <canvas ref={latentRef} className={styles.plot} role="img" aria-label="Schematic latent field. Points arrive and gather into three drifting clusters, with isolated points at the edges." />
-          <div className={styles.legend}>
-            <span><i className={styles.densityKey} />Density contours</span>
-            <span><i className={styles.noveltyKey} />Novelty distance</span>
+      <div className={panel.instrument}>
+        <figure className={panel.field}>
+          <header className={panel.head}><h3>Online sensor groups</h3><span>Sample {String(sampleIndex + 1).padStart(3, "0")} / {samples.length}</span></header>
+          <div className={panel.readings}><strong>{snapshot.status}</strong><span>{load.toFixed(1)}% load</span><span>{vibration.toFixed(3)} g RMS</span></div>
+          <canvas ref={latentRef} className={panel.plot} role="img" aria-label={`Synthetic load and vibration scatter plot, ${snapshot.groups.length} confirmed groups at sample ${sampleIndex + 1}.`} />
+          <div className={panel.legend}><span>Reference</span><span>Confirmed group</span><span>Candidate</span></div>
+          <div className={panel.transport}>
+            <button type="button" onClick={() => setAllowed(!allowed)}>{allowed ? "Pause" : "Play"}</button>
+            <button type="button" onClick={() => seek(0)}>Restart</button>
+            <div className={panel.track}>
+              <div aria-hidden="true">{sensorModel.frames.map(({status}, i) => <i key={i} data-tone={status.split(" ")[0]} />)}</div>
+              <input type="range" min="1" max={samples.length} value={sampleIndex + 1} aria-label="Sensor replay sample" aria-valuetext={`Sample ${sampleIndex + 1} of ${samples.length}, ${snapshot.status}`} onChange={e => { setAllowed(false); seek(Number(e.target.value) - 1); }} />
+            </div>
           </div>
-          <figcaption>Synthetic windows gather into clusters. Distance to the nearest cluster marks novelty.</figcaption>
+          <figcaption>Three nearby arrivals within ten samples confirm a group in this synthetic trace.</figcaption>
         </figure>
-
-        <figure className={styles.scene} id="morphology">
-          <header>
-            <h3>Morphology search</h3>
-            <span>Candidate {model.index + 1} / {candidates.length}</span>
-          </header>
-          <canvas ref={morphRef} className={styles.cutter} role="img" aria-label="Illustrative rotating cutter, with changing flutes, helix and rake. Below it, two motors move apart and together and the bearing spring symbol changes." />
-          <div className={styles.candidateControls} role="group" aria-label="Geometry candidates">
-            {candidates.map((entry, index) => (
-              <button type="button" key={entry.flutes} aria-current={index === model.index ? "true" : undefined} aria-label={`View candidate ${index + 1}: ${entry.flutes} flutes`} onClick={() => select(index)}>
-                {index + 1}
-              </button>
-            ))}
-            <span>{model.flutes} flutes</span>
-            <span>{Math.round(model.helix)}° helix</span>
-            <span>{Math.round(model.rake)}° rake</span>
+        <figure className={panel.morph} id="morphology">
+          <header className={panel.head}><h3>Morphology search</h3><span>{model.index + 1} / {candidates.length}</span></header>
+          <canvas ref={morphRef} className={panel.cutter} role="img" aria-label="Rotating cutter with illustrative motor spacing and bearing stiffness below." />
+          <div className={panel.geometry}><b>{model.flutes}</b> flutes <b>{Math.round(model.helix)}°</b> helix <b>{Math.round(model.rake)}°</b> rake</div>
+          <div className={panel.options} role="group" aria-label="Cutter candidates">
+            {candidates.map((entry, index) => <button type="button" key={entry.flutes} aria-pressed={index === model.index} aria-label={`View cutter candidate ${index + 1}`} onClick={() => select(index)}>{String(index + 1).padStart(2, "0")}</button>)}
           </div>
-          <figcaption>Illustrative candidates vary cutter geometry, motor spacing, and bearing stiffness.</figcaption>
+          <figcaption>Independent geometry study of cutter profiles and internal layouts.</figcaption>
         </figure>
       </div>
     </section>

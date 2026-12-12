@@ -1,26 +1,4 @@
 const tau = Math.PI * 2;
-const clusters = [
-  { x: 0.27, y: 0.37, sx: 0.071, sy: 0.09, angle: -0.5, color: "73, 221, 216" },
-  { x: 0.53, y: 0.64, sx: 0.09, sy: 0.063, angle: -0.36, color: "132, 166, 255" },
-  { x: 0.74, y: 0.32, sx: 0.064, sy: 0.079, angle: 0.64, color: "117, 238, 177" },
-];
-
-function random(seed) {
-  const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-  return value - Math.floor(value);
-}
-
-const particles = Array.from({ length: 150 }, (_, index) => {
-  const seed = index * 7;
-  return {
-    cluster: index % clusters.length,
-    phase: random(seed + 1),
-    angle: random(seed + 2) * tau,
-    radius: Math.sqrt(-2 * Math.log(Math.max(0.03, random(seed + 3)))) * 0.72,
-    direction: random(seed + 4),
-  };
-});
-
 function line(ctx, x1, y1, x2, y2, stroke) {
   ctx.strokeStyle = stroke;
   ctx.beginPath();
@@ -54,88 +32,75 @@ function smooth(value) {
   return t * t * (3 - 2 * t);
 }
 
-export function drawLatentField(ctx, width, height, seconds) {
-  const left = 32;
-  const top = 15;
-  const w = width - left - 16;
-  const h = height - top - 32;
+export const sensorSampleAt = (seconds, count) => Math.floor(seconds * 5) % count;
+
+export function drawLatentField(ctx, width, height, seconds, model) {
+  const left = 35;
+  const top = 17;
+  const right = width - 16;
+  const bottom = height - 33;
+  const w = right - left;
+  const h = bottom - top;
+  const load = (value) => left + w * value / 80;
+  const vibration = (value) => bottom - h * value / 1.2;
+  const index = sensorSampleAt(seconds, model.samples.length);
+  const { groups } = model.frames[index];
+  const groupIds = new Set(groups.map(({ id }) => id));
   ctx.clearRect(0, 0, width, height);
 
-  for (let i = 0; i <= 10; i += 1) {
-    const x = left + w * i / 10;
-    const y = top + h * i / 10;
-    line(ctx, x, top, x, top + h, "#203034");
-    line(ctx, left, y, left + w, y, "#203034");
+  for (let i = 0; i <= 4; i++) {
+    const x = left + w * i / 4;
+    const y = bottom - h * i / 4;
+    line(ctx, x, top, x, bottom, "#26383b");
+    line(ctx, left, y, right, y, "#26383b");
+    text(ctx, String(20 * i), x - 5, bottom + 14);
+    text(ctx, (0.3 * i).toFixed(1), 6, y + 3);
   }
-  text(ctx, "LATENT AXIS 1 →", width - 110, height - 3);
-  ctx.save();
-  ctx.translate(12, top + 89);
-  ctx.rotate(-Math.PI / 2);
-  text(ctx, "LATENT AXIS 2", 0, 0);
-  ctx.restore();
-
-  const centers = clusters.map((cluster, index) => ({
-    ...cluster,
-    cx: left + w * (cluster.x + 0.026 * Math.sin(seconds * 0.45 + index * 2)),
-    cy: top + h * (cluster.y + 0.027 * Math.cos(seconds * 0.36 + index * 2)),
-  }));
+  text(ctx, "VIBRATION · g RMS", left, 10);
+  text(ctx, "LOAD · %", right - 50, height - 3);
 
   ctx.save();
   ctx.beginPath();
   ctx.rect(left, top, w, h);
   ctx.clip();
-  for (const center of centers) {
-    for (let band = 3; band >= 1; band -= 1) {
-      const scale = band * (0.62 + 0.055 * Math.sin(seconds * 0.7 + band));
+  // Fixed feature-space bins show observed density independently of group membership.
+  const bins = new Map();
+  for (const [x, y] of model.samples.slice(0, index + 1)) {
+    const column = Math.floor(x / 4);
+    const row = Math.floor(y / 0.06);
+    const key = column + "," + row;
+    bins.set(key, (bins.get(key) || 0) + 1);
+  }
+  for (const [key, count] of bins) {
+    const [column, row] = key.split(",").map(Number);
+    ctx.fillStyle = `rgba(169,211,198,${Math.min(.34, .04 * Math.sqrt(count))})`;
+    ctx.fillRect(load(column * 4), vibration((row + 1) * .06), w / 20, h / 20);
+  }
+  const [currentLoad, currentVibration] = model.samples[index];
+  ctx.setLineDash([2, 5]);
+  line(ctx, load(currentLoad), top, load(currentLoad), bottom, "#65817a");
+  line(ctx, left, vibration(currentVibration), right, vibration(currentVibration), "#65817a");
+  ctx.setLineDash([]);
+  for (const group of groups) {
+    const [x, y] = [load(group.center[0]), vibration(group.center[1])];
+    const color = group.id === 0 ? "139,221,205" : "116,166,241";
+    for (const fraction of [0.66, 1]) {
       ctx.beginPath();
-      ctx.ellipse(center.cx, center.cy, w * center.sx * scale, h * center.sy * scale, center.angle, 0, tau);
-      ctx.fillStyle = `rgba(${center.color},0.055)`;
-      ctx.strokeStyle = `rgba(${center.color},0.32)`;
+      ctx.ellipse(x, y, w * model.radius * model.scales[0] / 80 * fraction, h * model.radius * model.scales[1] / 1.2 * fraction, 0, 0, tau);
+      ctx.fillStyle = "rgba(" + color + ",0.045)";
+      ctx.strokeStyle = "rgba(" + color + ",0.34)";
       ctx.fill();
       ctx.stroke();
     }
-    ring(ctx, center.cx, center.cy, 6, `rgba(${center.color},0.85)`);
+    ring(ctx, x, y, 4, "rgba(" + color + ",0.8)");
   }
-
-  for (const point of particles) {
-    const center = centers[point.cluster];
-    const age = (seconds / 11 + point.phase) % 1;
-    const angle = point.angle + 0.16 * Math.sin(seconds * 0.62 + point.phase * 18);
-    const dx = w * center.sx * point.radius * Math.cos(angle);
-    const dy = h * center.sy * point.radius * Math.sin(angle);
-    const cos = Math.cos(center.angle);
-    const sin = Math.sin(center.angle);
-    const settledX = center.cx + dx * cos - dy * sin;
-    const settledY = center.cy + dx * sin + dy * cos;
-    const arriving = 1 - smooth(age / 0.26);
-    const edgeX = left + w * (point.direction < 0.5 ? 0.02 : 0.98);
-    const edgeY = top + h * point.direction;
-    const x = settledX + (edgeX - settledX) * arriving;
-    const y = settledY + (edgeY - settledY) * arriving - Math.sin(arriving * Math.PI) * h * 0.11;
-    const alpha = Math.min(1, age * 43, (1 - age) * 17);
-
-    if (arriving > 0.03) {
-      line(ctx, x, y, x + (edgeX - settledX) * 0.045, y + (edgeY - settledY) * 0.045, `rgba(${center.color},${alpha * 0.25})`);
-    }
-    dot(ctx, x, y, arriving > 0.03 ? 2 : 1.7, `rgba(${center.color},${alpha * 0.86})`);
-  }
-
-  const outliers = [[0.12, 0.76], [0.43, 0.14], [0.83, 0.86], [0.91, 0.66]];
-  for (let i = 0; i < outliers.length; i += 1) {
-    const [u, v] = outliers[i];
-    const x = left + w * (u + 0.009 * Math.sin(seconds * 0.52 + i));
-    const y = top + h * (v + 0.013 * Math.cos(seconds * 0.37 + i));
-    if (i === 2) {
-      const closest = centers.reduce((a, b) =>
-        Math.hypot(a.cx - x, a.cy - y) < Math.hypot(b.cx - x, b.cy - y) ? a : b,
-      );
-      ctx.setLineDash([3, 4]);
-      line(ctx, x, y, closest.cx, closest.cy, "#c38e50");
-      ctx.setLineDash([]);
-      text(ctx, "NOVELTY", x - 53, y + 20, "#ffc883");
-    }
-    ring(ctx, x, y, i === 2 ? 6 : 4, "#ffc478");
-    dot(ctx, x, y, 1.7, "#ffc478");
+  for (let i = 0; i <= index; i++) {
+    const [x, y] = [load(model.samples[i][0]), vibration(model.samples[i][1])];
+    const id = model.assignments[i];
+    const color = id === 0 ? "#8bddcd" : groupIds.has(id) ? "#74a6f1" : "#ffc478";
+    ctx.globalAlpha = i === index ? 1 : 0.42 + 0.5 * Math.max(0, 1 - (index - i) / 16);
+    dot(ctx, x, y, i === index ? 3.2 : 2, color);
+    if (i === index) ring(ctx, x, y, 6 + (seconds * 5 % 1) * 5, color);
   }
   ctx.restore();
 }

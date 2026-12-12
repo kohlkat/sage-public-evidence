@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { readFragmentedMp4DurationSeconds } from "./public-replay-scene.mjs";
+import { clusterSamples, warmup } from "../lib/sensor-clusters.mjs";
 
 const outputDirectory = path.resolve("out");
 const configuredOrigin =
@@ -246,11 +247,10 @@ assert(
     home.includes("PROPOSED · SIMULATED"),
   "Warehouse needs its proposed, simulated, non-actuating disclosure.",
 );
-const warehouseVideo = home.match(/<video\b[^>]*\baria-label="SIMULATED warehouse with six robot and CNC workcells"[^>]*>/)?.[0] ?? "";
 assert(
-  warehouseVideo.includes('poster="/media/sage-warehouse-fleet-poster-v1.jpg"') &&
-    !/\scontrols(?:=|\s|>)/i.test(warehouseVideo),
-  "Warehouse must show the reviewed poster with hidden player controls.",
+  ["replay-v5", "warehouse", "arm"].every((id) => home.includes(`data-record="${id}"`)) &&
+    home.includes('aria-label="Simulation records"'),
+  "The homepage replay must expose the cutting, warehouse, and arm records.",
 );
 for (const [kind, name] of Object.entries({
   video: "sage-warehouse-fleet-v1.mp4",
@@ -799,6 +799,17 @@ assert(
 assert(
   Array.isArray(observations) && observations.length === 120,
   "Public simulation must contain exactly 120 observations.",
+);
+const sensorSamples = observations.map(({ load_proxy_pct, vibration_proxy_g_rms }) => [load_proxy_pct, vibration_proxy_g_rms]);
+const clusters = clusterSamples(sensorSamples);
+const warmupOnly = Array.from({ length: warmup }, () => [0, 0]);
+const shifted = clusterSamples([...warmupOnly, [30, 1], [0, 0], [30, 1], [30, 1]]).frames;
+assert(
+  clusters.assignments.length === observations.length &&
+    JSON.stringify(clusters.frames.slice(0, 70)) === JSON.stringify(clusterSamples(sensorSamples.slice(0, 70)).frames) &&
+    shifted[warmup].status === "Candidate pattern" && shifted[warmup + 1].status === "Reference pattern" &&
+    shifted[warmup + 2].status === "Candidate pattern" && shifted[warmup + 3].status === "New pattern",
+  "Sensor clustering must use each sample once, preserve replay prefixes, and require three arrivals to confirm a pattern.",
 );
 assert(
   observations.every(

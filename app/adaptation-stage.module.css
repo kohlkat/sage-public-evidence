@@ -1,0 +1,33 @@
+.instrument { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr); border-block:1px solid #52625f; background:#101818; color:#dce7e3; }
+.instrument figure { min-width:0; margin:0; padding:clamp(16px,2.5vw,34px); }
+.field { background:radial-gradient(ellipse at 36% 58%,#182826,transparent 72%); }
+.morph { border-left:1px solid #374442; background:#111818; }
+.head,.readings,.transport,.legend,.geometry,.options { display:flex; align-items:center; gap:12px; }
+.head { justify-content:space-between; align-items:baseline; }
+.head h3 { margin:0; font-size:clamp(17px,2vw,24px); line-height:1.1; letter-spacing:-.035em; }
+.head span,.readings,.legend,.instrument button,.geometry { font:12px/1.45 ui-monospace,monospace; }
+.head span { white-space:nowrap; color:#adbfba; }
+.readings { margin-block:14px; flex-wrap:wrap; color:#b4c5c0; }
+.readings strong { color:#edf6f2; }
+.plot,.cutter { width:100%; display:block; }
+.plot { height:clamp(240px,25vw,355px); }
+.cutter { height:clamp(218px,20vw,284px); }
+.legend { flex-wrap:wrap; color:#bccac6; font-size:11px; }
+.legend span::before { content:""; display:inline-block; width:7px; height:7px; margin-right:5px; border-radius:50%; background:#8bddcd; }
+.legend span:nth-child(2)::before { background:#74a6f1; }
+.legend span:nth-child(3)::before { background:#ffc478; }
+.transport { margin-top:16px; padding-top:12px; border-top:1px solid #354340; }
+.instrument button { min-height:44px; min-width:44px; color:#e4efea; border:1px solid #53635e; padding:6px 9px; background:transparent; cursor:pointer; }
+.instrument button:hover,.options button[aria-pressed=true] { background:#c7d7cf; color:#101818; }
+.track { flex:1; min-width:45px; }
+.track div { display:flex; gap:0; height:5px; }
+.track i { flex:1; background:#8bddcd; }
+.track i[data-tone=Candidate] { background:#ffc478; }
+.track i[data-tone=New] { background:#74a6f1; }
+.track input { display:block; width:100%; margin:2px 0 0; accent-color:#cfe4d8; cursor:pointer; }
+.geometry { flex-wrap:wrap; gap:4px; color:#b4c5c0; }
+.geometry b { color:#eff5ee; margin-left:8px; }
+.geometry b:first-child { margin-left:0; }
+.options { gap:6px; margin-top:12px; }
+.instrument figcaption { color:#abbab5; margin-top:12px; font-size:13px; line-height:1.45; }
+@media(max-width:760px) { .instrument { grid-template-columns:1fr; } .morph { border-left:0; border-top:1px solid #374442; } .cutter { height:clamp(248px,67vw,284px); } }

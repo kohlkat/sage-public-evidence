@@ -4,7 +4,6 @@ import teachingTrace from "../public/data/sage-public-simulation-v1.json";
 import { SageMark } from "./site-chrome";
 import { ReplayStage } from "./replay-stage";
 import { AdaptationStage } from "./adaptation-stage";
-import { FactoryStage } from "./factory-stage";
 import { PlanComparison } from "./plan-comparison";
 import styles from "./exhibit.module.css";
 
@@ -107,7 +106,21 @@ export default function Home() {
       </header>
 
       <ReplayStage>
-        <FactoryStage>
+        <section className={styles.factory} id="factory" aria-labelledby="factory-heading">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.kicker}>PROPOSED · SIMULATED</p>
+              <h2 id="factory-heading">From cell to shared model</h2>
+            </div>
+            <a className={styles.textLink} href="/media/sage-warehouse-fleet-manifest-v1.json" download>Capture record <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className={styles.factoryFlow} aria-label="Proposed data path">
+            <div><strong>Robot and CNC cells</strong><span>Load, vibration and joint state</span></div>
+            <span aria-hidden="true">→</span>
+            <div><strong>Cell edge NPUs</strong><span>Local feature windows</span></div>
+            <span aria-hidden="true">→</span>
+            <div><strong>SAGE sensor fusion</strong><span>Cross-cell comparison</span></div>
+          </div>
           <PlanComparison
             trace={teachingTrace.observations.map(({ time_s, stage, vibration_proxy_g_rms }) => ({
               time: time_s,
@@ -119,9 +132,9 @@ export default function Home() {
             lowerReduction={publicSimulationSummary.p10ReductionPercent}
             upperReduction={publicSimulationSummary.p90ReductionPercent}
           />
-        </FactoryStage>
+        </section>
       </ReplayStage>
-      <AdaptationStage />
+      <AdaptationStage samples={teachingTrace.observations.map(({ load_proxy_pct, vibration_proxy_g_rms }) => [load_proxy_pct, vibration_proxy_g_rms])} />
 
       <section className={styles.record} id="downloads" aria-labelledby="records-heading">
         <div className={styles.sectionHeading}>
