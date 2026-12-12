@@ -36,6 +36,28 @@ function normalize(body, now) {
   return { sessionStartedAt: body.sessionStartedAt, at: body.at, frame: snapshot.frame, engine: body.engine };
 }
 
+// Sample only admitted force packets. A fixed sampling phase keeps history
+// comparable across readers and bounds the payload independently of uptime.
+function sampleArmLoads(model, initialFrame, targetFrame, fps) {
+  const armLoads = Array.from({ length: 6 }, () => []);
+  let frame = initialFrame;
+  let snapshot;
+  function sample(tick) {
+    snapshot = model.step(tick - frame);
+    frame = tick;
+    for (const cell of snapshot.cells) {
+      if (!cell.forceN || cell.lastSourceFrame === null || cell.lastArrival === null) continue;
+      const readings = armLoads[cell.id - 1];
+      if (cell.lastArrival <= (readings.at(-1)?.arrivalFrame ?? -1)) continue;
+      readings.push({ sourceFrame: cell.lastSourceFrame, arrivalFrame: cell.lastArrival, forceN: cell.forceN });
+    }
+  }
+  const start = Math.max(initialFrame, targetFrame - 12 * fps);
+  for (let next = Math.ceil(start / fps) * fps; next < targetFrame; next += fps) sample(next);
+  sample(targetFrame);
+  return { snapshot, armLoads };
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "POST") {
@@ -78,7 +100,7 @@ export default async function handler(req, res) {
       }
       refreshedAt = now;
     }
-    if (!latest || now - latest.at > maxAgeMs) {
+    if (!latest || now < latest.at || now - latest.at > maxAgeMs) {
       res.setHeader("Retry-After", "5");
       return res.status(503).json({ error: "Waiting for the running factory" });
     }
@@ -86,7 +108,7 @@ export default async function handler(req, res) {
     // producer checkpoint. Requests neither train nor mutate the shared state.
     const model = restoreLiveFactory(latest.engine);
     const delta = Math.max(0, Math.floor((now - latest.at) * 24 / 1000));
-    const snapshot = model.step(delta);
+    const { snapshot, armLoads } = sampleArmLoads(model, latest.frame, latest.frame + delta, 24);
     const ttl = Math.min(4, Math.floor((maxAgeMs - (now - latest.at)) / 1000));
     if (ttl > 0) res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=" + ttl);
     if (req.method === "HEAD") return res.status(200).end();
@@ -94,7 +116,7 @@ export default async function handler(req, res) {
       schema: "sage-live-factory/v1", evidenceClass: "SIMULATED", physicalAuthority: "NONE",
       sessionStartedAt: new Date(latest.sessionStartedAt).toISOString(),
       runtimeRevision, checkpointAt: new Date(latest.at).toISOString(), sampledAt: new Date(latest.at + delta * 1000 / 24).toISOString(),
-      snapshot,
+      snapshot, armLoads,
     });
   } catch { return res.status(503).json({ error: "Factory state temporarily unavailable" }); }
 }

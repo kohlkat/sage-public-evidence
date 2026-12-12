@@ -1,0 +1,1920 @@
+{
+  "schema": "sage-live-arm/v1",
+  "evidenceClass": "SIMULATED",
+  "observedSampleCount": 0,
+  "physicalAuthority": "NONE",
+  "execution": {
+    "plant": "Seeded JavaScript synthetic factory",
+    "browserSolver": "Node CPU",
+    "node": "v22.16.0",
+    "audit": "PyTorch cuda",
+    "torch": "2.8.0+cu128",
+    "python": "3.11.13",
+    "device": "NVIDIA GeForce RTX 3060",
+    "cuda": "12.8",
+    "driver": "610.57.04"
+  },
+  "sources": {
+    "app/live-arm-mesh.ts": "036ca138b6346ba749264eaa5ef3337222b82205cb153c79b9485f7c2a22ef89",
+    "lib/live-arm-solver.mjs": "7395dd3bd9d116c370c578d0958729ec8795cf85a9935103a7b63e8ad9d0e698",
+    "lib/live-factory.mjs": "5f243c5dd3c471e55425e47478050f97a6e9db8e4ebe3187bfc6ee39d5b7e4f9",
+    "lib/live-morphology.mjs": "5b305472304342702535e935950f775d3f89a36bde338d229f01fbf485dca06f",
+    "app/adaptation-drawing.js": "6cd454eaeb79d6a0d17a31d4275bba48c04bb92959a31d437ad51f2f0a12a7b8",
+    "scripts/run-live-arm-validation.mjs": "f6ed67449f7edc71436a09a9b3a516db09e014d62de7b8794e2406bd381ae47a",
+    "scripts/verify-live-arm-cuda.py": "eaf496a7f1e3dc1cb2e2aab06f5b4fa3c2e30b8a6711a6a50dbaeb2fcb7931fd"
+  },
+  "oracleSha256": "ad9ae65e690f9128b72f38c06d8d7ff41286016517738e240257f5833c27203d",
+  "nominalNodesSha256": "c89695fea3028b52bd11e20ca7970e896c54b7305bab281f7d320ba4353ebf8f",
+  "loadSwap": {
+    "forceAN": [
+      116.74476929250406,
+      58.45247113988096,
+      -6.508020758782979
+    ],
+    "forceBN": [
+      -58.52504461246158,
+      116.88971736994127,
+      0
+    ],
+    "cpuComplianceNmm": [
+      [
+        0.8267971128384528,
+        2.62618832072836
+      ],
+      [
+        0.9284740690741257,
+        2.393929481825753
+      ]
+    ],
+    "gpuComplianceNmm": [
+      [
+        0.8267971128313095,
+        2.626188320636647
+      ],
+      [
+        0.9284740690300776,
+        2.3939294818432484
+      ]
+    ],
+    "ownDirectionWins": true,
+    "maxDifferenceNmm": 9.171285952902508e-11,
+    "rows": "Repeated-direction design, then transverse-direction design.",
+    "columns": "Repeated-direction force, then equal-magnitude transverse force."
+  },
+  "renderedMesh": {
+    "positionBufferSha256": {
+      "repeated-direction": "ff11b717a1633a2b4de4769e1a00a9820d0768bbcf8f1ac4f64c00adc7c3d6c3",
+      "exact-repeat": "ff11b717a1633a2b4de4769e1a00a9820d0768bbcf8f1ac4f64c00adc7c3d6c3",
+      "opposite-direction": "ff11b717a1633a2b4de4769e1a00a9820d0768bbcf8f1ac4f64c00adc7c3d6c3",
+      "transverse-direction": "20bdcbdaba6051437382fdf469d1450dcd593987dd572f3148e49819e71b7b66"
+    },
+    "vertices": 152256,
+    "movedVerticesOverOneMicron": 77200,
+    "maxVertexMovementMm": 10.512725830078125
+  },
+  "protocol": {
+    "seed": 51201,
+    "fps": 24,
+    "factoryFrames": 576,
+    "loadSelection": "Latest delivered synthetic Cartesian force from each cell every 72 frames.",
+    "directionControls": "Fix first delivered cell 2 direction and preserve the eight original magnitudes. Repeat, reverse or rotate that direction for controlled trials.",
+    "numericMethod": "Independent global three-dimensional axial truss assembly and dense constrained Cholesky solves, followed by fixed-volume member-area updates."
+  },
+  "model": {
+    "method": "Three-dimensional, pin-jointed linear axial ground structure. Circular member areas are sized at fixed reference geometry and total bar volume.",
+    "limits": "The model reports axial compliance and small-displacement elastic response. Physical joint compliance, bearing contact, buckling, fatigue and solid-shell stresses require separate models and measurements.",
+    "nominalNodeSha256": "c89695fea3028b52bd11e20ca7970e896c54b7305bab281f7d320ba4353ebf8f",
+    "materialYoungsModulusPa": 69000000000.0,
+    "loadCasesPerSolve": 4,
+    "nodes": 210,
+    "members": 1586,
+    "freeDofs": 585,
+    "fixedDofs": 45,
+    "targetVolumeM3": 0.02704637727820967,
+    "hardpointsMm": {
+      "base": [
+        0,
+        0,
+        0
+      ],
+      "shoulder": [
+        0,
+        210,
+        0
+      ],
+      "elbow": [
+        270,
+        600,
+        0
+      ],
+      "wrist": [
+        750,
+        472,
+        0
+      ],
+      "flange": [
+        870,
+        440,
+        0
+      ]
+    },
+    "densityKgM3": 2700
+  },
+  "checks": {
+    "passed": true,
+    "maxRelativeEquilibriumResidual": 8.528374042598283e-13,
+    "maxBrowserRelativeResidual": 9.997669781187135e-09,
+    "maxCpuGpuWeightedComplianceDifferenceNm": 8.69347996368397e-14,
+    "maxCpuGpuRenderedRadiusDifferenceMm": 1.2077744138139224e-07,
+    "directionRibGroups": {
+      "outerFaceRibs": {
+        "total": 400,
+        "changedRadiiOverOneMicron": 209,
+        "maximumRadiusDifferenceMm": 8.902474294894372
+      },
+      "centerPlaneRibs": {
+        "total": 224,
+        "changedRadiiOverOneMicron": 130,
+        "maximumRadiusDifferenceMm": 10.51271808474139
+      }
+    },
+    "maxNetForceErrorN": 1.3015945496093817e-10,
+    "maxNetMomentErrorNm": 7.866022509139178e-11,
+    "maxRelativeVolumeError": 1.2827769561392709e-16,
+    "maxAreaDifferenceCpuGpuMm2": 8.463992636105477e-06,
+    "maxRelativeAreaDifferenceCpuGpu": 4.7022181311697104e-08,
+    "maxTipDifferenceCpuGpuUm": 4.9785871364250705e-09,
+    "repeatMaxAreaDifferenceMm2": 3.4445103019864476e-10,
+    "signReversalMaxAreaDifferenceMm2": 3.238511889214202e-10,
+    "directionChangedMemberRadiiOverOneMicron": 965,
+    "directionMaxRadiusDifferenceMm": 10.51271808474139,
+    "fixedDatumCoordinatesUnchanged": true,
+    "fixedDatumMeaning": "All nominal center positions and connectivity stay fixed. Elastic displacements are solved for unconstrained joints and flange."
+  },
+  "trials": [
+    {
+      "id": "live-cell-1",
+      "kind": "asDelivered",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 70,
+          "arrivalFrame": 71,
+          "cell": 1,
+          "forceN": [
+            115.47778854309387,
+            44.75806804280957,
+            -27.812082228015747
+          ],
+          "weightedComplianceBeforeNm": 0.0013815065568253107,
+          "weightedComplianceAfterNm": 0.0011622940616936113,
+          "tipDisplacementUm": [
+            2.512735668091795,
+            17.249636891886173,
+            -11.4931695504181
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 135,
+          "arrivalFrame": 143,
+          "cell": 1,
+          "forceN": [
+            83.39471029025857,
+            38.69573647771653,
+            -6.9964445292163
+          ],
+          "weightedComplianceBeforeNm": 0.0006766933803135461,
+          "weightedComplianceAfterNm": 0.0005858928917489722,
+          "tipDisplacementUm": [
+            1.6386087306855806,
+            12.802898072495953,
+            -2.362068951041236
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 203,
+          "arrivalFrame": 213,
+          "cell": 1,
+          "forceN": [
+            69.03268671427307,
+            31.336454993715794,
+            -12.0866297578878
+          ],
+          "weightedComplianceBeforeNm": 0.00044802527140609314,
+          "weightedComplianceAfterNm": 0.0003962975256387192,
+          "tipDisplacementUm": [
+            1.1979895884559186,
+            9.127179606738538,
+            -3.788522527638393
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 281,
+          "arrivalFrame": 286,
+          "cell": 1,
+          "forceN": [
+            44.45389524064491,
+            21.16107199149264,
+            -34.49018876354235
+          ],
+          "weightedComplianceBeforeNm": 0.0005023509109511433,
+          "weightedComplianceAfterNm": 0.0004481552445144113,
+          "tipDisplacementUm": [
+            0.6860812743103083,
+            5.382904458262998,
+            -10.068889770228171
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 346,
+          "arrivalFrame": 358,
+          "cell": 1,
+          "forceN": [
+            45.41871585944315,
+            4.2128432070911686,
+            -20.926479269588455
+          ],
+          "weightedComplianceBeforeNm": 0.00019437778733970762,
+          "weightedComplianceAfterNm": 0.00017632844640709403,
+          "tipDisplacementUm": [
+            0.5596986124643432,
+            1.1174982795515804,
+            -5.544952517890008
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 428,
+          "arrivalFrame": 430,
+          "cell": 1,
+          "forceN": [
+            116.53112528736449,
+            -3.6802958313602057,
+            -6.207057833279453
+          ],
+          "weightedComplianceBeforeNm": 0.0001997756715481246,
+          "weightedComplianceAfterNm": 0.0001827022804825446,
+          "tipDisplacementUm": [
+            1.2918046867492716,
+            -0.10892307740462577,
+            -1.4051172479234688
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 499,
+          "arrivalFrame": 503,
+          "cell": 1,
+          "forceN": [
+            176.9485735219351,
+            -0.1753900931406598,
+            -50.65394157708811
+          ],
+          "weightedComplianceBeforeNm": 0.0008108836845555377,
+          "weightedComplianceAfterNm": 0.0007479086954819662,
+          "tipDisplacementUm": [
+            1.776472691437492,
+            0.8166563046456131,
+            -11.520319693448986
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 567,
+          "arrivalFrame": 574,
+          "cell": 1,
+          "forceN": [
+            177.9099533234378,
+            37.73740585027024,
+            -89.97537575551279
+          ],
+          "weightedComplianceBeforeNm": 0.0020032746829723234,
+          "weightedComplianceAfterNm": 0.0018630733021189943,
+          "tipDisplacementUm": [
+            1.8092275776025208,
+            8.193552203221639,
+            -19.099890402800877
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.6925687506432687,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 3717.254107820959
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7002.252476060276
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1572.3202299185089
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 12285.350831796395
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2469.199632613534
+        }
+      }
+    },
+    {
+      "id": "live-cell-2",
+      "kind": "asDelivered",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 64,
+          "arrivalFrame": 69,
+          "cell": 2,
+          "forceN": [
+            154.51794509765816,
+            77.36497130578078,
+            -8.613713491355675
+          ],
+          "weightedComplianceBeforeNm": 0.002722105350232868,
+          "weightedComplianceAfterNm": 0.002289602692634772,
+          "tipDisplacementUm": [
+            3.539348096370796,
+            29.334012968706244,
+            -3.5278839174968515
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 131,
+          "arrivalFrame": 142,
+          "cell": 2,
+          "forceN": [
+            149.29854402652154,
+            63.05459726394274,
+            -52.41773262816002
+          ],
+          "weightedComplianceBeforeNm": 0.002551474966583957,
+          "weightedComplianceAfterNm": 0.002198283479006509,
+          "tipDisplacementUm": [
+            2.871832161991726,
+            20.744168529819433,
+            -19.200615662830533
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 203,
+          "arrivalFrame": 215,
+          "cell": 2,
+          "forceN": [
+            111.38693604706462,
+            21.798893643172686,
+            -68.77210574891983
+          ],
+          "weightedComplianceBeforeNm": 0.0017403371258494656,
+          "weightedComplianceAfterNm": 0.0015231093931397496,
+          "tipDisplacementUm": [
+            1.7032744699565574,
+            6.371258156510007,
+            -22.527578097617873
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 282,
+          "arrivalFrame": 287,
+          "cell": 2,
+          "forceN": [
+            93.37574198181447,
+            -2.728966556853773,
+            -20.519467013083005
+          ],
+          "weightedComplianceBeforeNm": 0.0002815614967338679,
+          "weightedComplianceAfterNm": 0.0002506261020072485,
+          "tipDisplacementUm": [
+            1.185483235408859,
+            -0.22960296824901402,
+            -5.971406048568052
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 357,
+          "arrivalFrame": 359,
+          "cell": 2,
+          "forceN": [
+            92.16334534817499,
+            3.0773298344113273,
+            0.6033933731752521
+          ],
+          "weightedComplianceBeforeNm": 0.00016319547283737148,
+          "weightedComplianceAfterNm": 0.0001479901105522134,
+          "tipDisplacementUm": [
+            1.1268254880114246,
+            1.3548465393887859,
+            0.31369122532146926
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 428,
+          "arrivalFrame": 431,
+          "cell": 2,
+          "forceN": [
+            87.80205361741103,
+            3.2872874677040707,
+            -36.0910835422966
+          ],
+          "weightedComplianceBeforeNm": 0.00040712125583268824,
+          "weightedComplianceAfterNm": 0.000373194134594036,
+          "tipDisplacementUm": [
+            0.9440443966683859,
+            1.1073917054141846,
+            -8.86266821101956
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 494,
+          "arrivalFrame": 502,
+          "cell": 2,
+          "forceN": [
+            69.21256134199719,
+            14.928498848645306,
+            -35.773744831714936
+          ],
+          "weightedComplianceBeforeNm": 0.0003863858841509345,
+          "weightedComplianceAfterNm": 0.0003584881922422702,
+          "tipDisplacementUm": [
+            0.7604569337761946,
+            3.3757893243322994,
+            -8.058223335401268
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 572,
+          "arrivalFrame": 574,
+          "cell": 2,
+          "forceN": [
+            119.54990373502103,
+            44.625235381844966,
+            -28.368922393660036
+          ],
+          "weightedComplianceBeforeNm": 0.000681116114723012,
+          "weightedComplianceAfterNm": 0.0006331235765894375,
+          "tipDisplacementUm": [
+            1.4170181032267806,
+            9.492211521832045,
+            -5.5771410305591855
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.6925687506432687,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 3872.9513293193013
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7155.910570702429
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1436.2912440549887
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 12076.117220665365
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2505.1069134675863
+        }
+      }
+    },
+    {
+      "id": "live-cell-3",
+      "kind": "asDelivered",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 67,
+          "arrivalFrame": 71,
+          "cell": 3,
+          "forceN": [
+            132.2651951891644,
+            47.5617497250684,
+            -62.57120389717795
+          ],
+          "weightedComplianceBeforeNm": 0.0027502223703685454,
+          "weightedComplianceAfterNm": 0.0023075784729933374,
+          "tipDisplacementUm": [
+            2.838013363889211,
+            18.40969057245588,
+            -25.883548381778745
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 139,
+          "arrivalFrame": 143,
+          "cell": 3,
+          "forceN": [
+            80.86804357792919,
+            11.472921445852677,
+            -46.86188069363167
+          ],
+          "weightedComplianceBeforeNm": 0.0009430396689297407,
+          "weightedComplianceAfterNm": 0.0008134500195431822,
+          "tipDisplacementUm": [
+            1.338637549203031,
+            4.113384199697799,
+            -16.83950253067394
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 212,
+          "arrivalFrame": 215,
+          "cell": 3,
+          "forceN": [
+            78.31487338293951,
+            -5.602946562122135,
+            -13.718613713926317
+          ],
+          "weightedComplianceBeforeNm": 0.00021589823822129093,
+          "weightedComplianceAfterNm": 0.00019019208162125158,
+          "tipDisplacementUm": [
+            1.0535501847940287,
+            -0.9941138353294823,
+            -4.308433900000392
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 284,
+          "arrivalFrame": 285,
+          "cell": 3,
+          "forceN": [
+            79.4278724796062,
+            -0.15419698523792258,
+            -5.317313212889934
+          ],
+          "weightedComplianceBeforeNm": 0.00015262340955988124,
+          "weightedComplianceAfterNm": 0.0001370584647123238,
+          "tipDisplacementUm": [
+            1.0126268895875117,
+            0.5879421321727074,
+            -1.4204445529292546
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 357,
+          "arrivalFrame": 358,
+          "cell": 3,
+          "forceN": [
+            60.632939419657774,
+            11.92599853919706,
+            -24.454102566848416
+          ],
+          "weightedComplianceBeforeNm": 0.0002717243280415685,
+          "weightedComplianceAfterNm": 0.0002471893026388971,
+          "tipDisplacementUm": [
+            0.7672672773834474,
+            3.1554459455278914,
+            -6.3025130026927485
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 424,
+          "arrivalFrame": 431,
+          "cell": 3,
+          "forceN": [
+            63.41024254609401,
+            16.757697255106333,
+            -26.205340386978527
+          ],
+          "weightedComplianceBeforeNm": 0.0002959725633918457,
+          "weightedComplianceAfterNm": 0.00027386229951655223,
+          "tipDisplacementUm": [
+            0.7743930251078571,
+            3.979300916606011,
+            -6.18542964386566
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 492,
+          "arrivalFrame": 503,
+          "cell": 3,
+          "forceN": [
+            119.96505134125044,
+            51.23169324299192,
+            -15.667875218557402
+          ],
+          "weightedComplianceBeforeNm": 0.0007381837669741796,
+          "weightedComplianceAfterNm": 0.0006809270044564551,
+          "tipDisplacementUm": [
+            1.5436083319298277,
+            11.299397080729179,
+            -2.96352330457858
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 571,
+          "arrivalFrame": 574,
+          "cell": 3,
+          "forceN": [
+            164.5074774093808,
+            81.48392005079208,
+            -16.946240512704257
+          ],
+          "weightedComplianceBeforeNm": 0.0014944422729382986,
+          "weightedComplianceAfterNm": 0.001390600647361056,
+          "tipDisplacementUm": [
+            2.014677792774823,
+            16.643957644311417,
+            -2.8075417078491087
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.692568750643269,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 3941.156583608805
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7256.840405619177
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1351.030523213467
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 12098.48586380023
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2398.8639019679927
+        }
+      }
+    },
+    {
+      "id": "live-cell-4",
+      "kind": "asDelivered",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 65,
+          "arrivalFrame": 70,
+          "cell": 4,
+          "forceN": [
+            73.26623309554616,
+            6.87551762583349,
+            -34.61429146870267
+          ],
+          "weightedComplianceBeforeNm": 0.0006833744611727003,
+          "weightedComplianceAfterNm": 0.0005745161050456,
+          "tipDisplacementUm": [
+            1.3679410251654291,
+            3.2412553776184043,
+            -14.33938151421784
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 135,
+          "arrivalFrame": 142,
+          "cell": 4,
+          "forceN": [
+            54.247528081298626,
+            -0.25116503223747744,
+            -2.7290111108534654
+          ],
+          "weightedComplianceBeforeNm": 0.00014144682129823159,
+          "weightedComplianceAfterNm": 0.00012283089481589306,
+          "tipDisplacementUm": [
+            0.8498478864002544,
+            0.45367431289300375,
+            -0.9417163294465879
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 210,
+          "arrivalFrame": 215,
+          "cell": 4,
+          "forceN": [
+            93.82784882498648,
+            6.372738659780434,
+            -21.746968305494917
+          ],
+          "weightedComplianceBeforeNm": 0.0003397767298909217,
+          "weightedComplianceAfterNm": 0.00030026990371309425,
+          "tipDisplacementUm": [
+            1.3427713900527944,
+            2.571015497688107,
+            -6.8350556666417
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 275,
+          "arrivalFrame": 287,
+          "cell": 4,
+          "forceN": [
+            178.39891018612659,
+            27.33337152420587,
+            -74.1210085750046
+          ],
+          "weightedComplianceBeforeNm": 0.0019701386275339998,
+          "weightedComplianceAfterNm": 0.001759663350863564,
+          "tipDisplacementUm": [
+            2.3585933921166173,
+            8.112232037047763,
+            -20.955819559461023
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 354,
+          "arrivalFrame": 358,
+          "cell": 4,
+          "forceN": [
+            170.0281937054224,
+            63.85955727621869,
+            -63.88887090014466
+          ],
+          "weightedComplianceBeforeNm": 0.002154859965134581,
+          "weightedComplianceAfterNm": 0.0019512663103946816,
+          "tipDisplacementUm": [
+            2.3336061633369702,
+            16.098835954988385,
+            -16.058706003201547
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 427,
+          "arrivalFrame": 428,
+          "cell": 4,
+          "forceN": [
+            147.3910721088106,
+            78.14564358463646,
+            -12.495105143325254
+          ],
+          "weightedComplianceBeforeNm": 0.0015630675841862157,
+          "weightedComplianceAfterNm": 0.0014259250220459159,
+          "tipDisplacementUm": [
+            2.094755455966271,
+            18.428051699622547,
+            -1.8846480729093262
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 502,
+          "arrivalFrame": 503,
+          "cell": 4,
+          "forceN": [
+            100.09014020066442,
+            56.98521200232787,
+            -26.087221626513763
+          ],
+          "weightedComplianceBeforeNm": 0.0008664474132153632,
+          "weightedComplianceAfterNm": 0.0008043193127962223,
+          "tipDisplacementUm": [
+            1.2968293939231201,
+            12.16758422169779,
+            -5.551006733782491
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 574,
+          "arrivalFrame": 575,
+          "cell": 4,
+          "forceN": [
+            95.90628284011346,
+            35.94455987014528,
+            -53.441798162119134
+          ],
+          "weightedComplianceBeforeNm": 0.0008735704049389009,
+          "weightedComplianceAfterNm": 0.0008119268566495158,
+          "tipDisplacementUm": [
+            1.042282378628636,
+            6.824361377467741,
+            -11.899784460377033
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.6925687506432687,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 4053.5882149953977
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7228.86087065802
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1352.0912789525903
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 11999.38332324112
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2412.4535903625433
+        }
+      }
+    },
+    {
+      "id": "live-cell-5",
+      "kind": "asDelivered",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 65,
+          "arrivalFrame": 71,
+          "cell": 5,
+          "forceN": [
+            43.92932472232993,
+            -5.603059686769395,
+            -3.3430810710315813
+          ],
+          "weightedComplianceBeforeNm": 0.0001568211778495974,
+          "weightedComplianceAfterNm": 0.00013245405700313258,
+          "tipDisplacementUm": [
+            0.7218468360888666,
+            -1.5285719629265067,
+            -1.38658277011958
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 141,
+          "arrivalFrame": 142,
+          "cell": 5,
+          "forceN": [
+            78.20086650919134,
+            -1.3091705456147884,
+            -26.093038886305976
+          ],
+          "weightedComplianceBeforeNm": 0.00039848865102562974,
+          "weightedComplianceAfterNm": 0.00034461152597135613,
+          "tipDisplacementUm": [
+            1.1936580560636403,
+            0.36769851247724855,
+            -9.350438351726384
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 213,
+          "arrivalFrame": 215,
+          "cell": 5,
+          "forceN": [
+            152.20981654739037,
+            38.52580779656405,
+            -74.21039676449163
+          ],
+          "weightedComplianceBeforeNm": 0.0023310362248339773,
+          "weightedComplianceAfterNm": 0.002048139785617655,
+          "tipDisplacementUm": [
+            2.396407824397271,
+            11.998668561979379,
+            -23.37772237768603
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 276,
+          "arrivalFrame": 287,
+          "cell": 5,
+          "forceN": [
+            176.61071471645676,
+            72.00745250376578,
+            -56.44313817309831
+          ],
+          "weightedComplianceBeforeNm": 0.0024727786836689436,
+          "weightedComplianceAfterNm": 0.0022062783848102946,
+          "tipDisplacementUm": [
+            2.7544494461866904,
+            19.62383405711545,
+            -15.519788739214155
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 353,
+          "arrivalFrame": 358,
+          "cell": 5,
+          "forceN": [
+            118.63415235376976,
+            50.12733175992708,
+            -1.7691023728632969
+          ],
+          "weightedComplianceBeforeNm": 0.00079321929371555,
+          "weightedComplianceAfterNm": 0.000714510185982952,
+          "tipDisplacementUm": [
+            1.7432764326897068,
+            12.703302924453151,
+            0.23569174481883925
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 424,
+          "arrivalFrame": 429,
+          "cell": 5,
+          "forceN": [
+            87.59256837697082,
+            39.49479434825453,
+            -28.37101200771456
+          ],
+          "weightedComplianceBeforeNm": 0.0006063273222630806,
+          "weightedComplianceAfterNm": 0.0005584683221211744,
+          "tipDisplacementUm": [
+            1.1622505797307614,
+            8.900664317714602,
+            -6.7628377948503084
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 492,
+          "arrivalFrame": 503,
+          "cell": 5,
+          "forceN": [
+            78.41352609196721,
+            22.63291041907699,
+            -48.511936872522625
+          ],
+          "weightedComplianceBeforeNm": 0.0006634641281133587,
+          "weightedComplianceAfterNm": 0.000612131240756413,
+          "tipDisplacementUm": [
+            0.8854936514546967,
+            4.488019303330562,
+            -11.302169049418326
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 564,
+          "arrivalFrame": 575,
+          "cell": 5,
+          "forceN": [
+            71.0325014275132,
+            -1.3727574484556584,
+            -29.050911809364038
+          ],
+          "weightedComplianceBeforeNm": 0.00025597575460870585,
+          "weightedComplianceAfterNm": 0.00023722095640084265,
+          "tipDisplacementUm": [
+            0.6968137272097399,
+            -0.3395558225006184,
+            -6.41553634576489
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.692568750643269,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 3942.5818807568726
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7013.227054222987
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1436.0975156991617
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 12202.730416480003
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2451.7404110506486
+        }
+      }
+    },
+    {
+      "id": "live-cell-6",
+      "kind": "asDelivered",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 66,
+          "arrivalFrame": 71,
+          "cell": 6,
+          "forceN": [
+            105.72993420850534,
+            1.9435981959646513,
+            -35.038118444353415
+          ],
+          "weightedComplianceBeforeNm": 0.0007681015797121918,
+          "weightedComplianceAfterNm": 0.0006458863452528251,
+          "tipDisplacementUm": [
+            1.8855869289319882,
+            1.8372408794667738,
+            -14.509737453327746
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 139,
+          "arrivalFrame": 143,
+          "cell": 6,
+          "forceN": [
+            91.32583234627515,
+            25.545384336355912,
+            -34.80326502100112
+          ],
+          "weightedComplianceBeforeNm": 0.0008193593049076065,
+          "weightedComplianceAfterNm": 0.0007076062674331357,
+          "tipDisplacementUm": [
+            1.639374027089464,
+            8.86962184667508,
+            -12.388533736028808
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 211,
+          "arrivalFrame": 214,
+          "cell": 6,
+          "forceN": [
+            66.13688295458766,
+            26.8545120247624,
+            -11.243294868728606
+          ],
+          "weightedComplianceBeforeNm": 0.0003751123538576623,
+          "weightedComplianceAfterNm": 0.00033103895559927183,
+          "tipDisplacementUm": [
+            1.1435254261239174,
+            8.059336744193761,
+            -3.399302343683526
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 281,
+          "arrivalFrame": 287,
+          "cell": 6,
+          "forceN": [
+            63.04348713024118,
+            40.81548497674455,
+            -2.1583028690055963
+          ],
+          "weightedComplianceBeforeNm": 0.0005151795234926233,
+          "weightedComplianceAfterNm": 0.00046065395802205263,
+          "tipDisplacementUm": [
+            1.0952603739695506,
+            10.734422075590254,
+            -0.3691138305907085
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 356,
+          "arrivalFrame": 359,
+          "cell": 6,
+          "forceN": [
+            108.49805652341784,
+            37.74330695864396,
+            -52.500795347503235
+          ],
+          "weightedComplianceBeforeNm": 0.0011193549252306132,
+          "weightedComplianceAfterNm": 0.0010117475665453466,
+          "tipDisplacementUm": [
+            1.466907682659929,
+            9.099655199949806,
+            -13.871705511563025
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 428,
+          "arrivalFrame": 431,
+          "cell": 6,
+          "forceN": [
+            159.87944073217048,
+            23.962533155102147,
+            -93.22129007290778
+          ],
+          "weightedComplianceBeforeNm": 0.002211470759856841,
+          "weightedComplianceAfterNm": 0.0020215821713513633,
+          "tipDisplacementUm": [
+            1.800883834165271,
+            5.388068195371629,
+            -22.860615738214886
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 496,
+          "arrivalFrame": 502,
+          "cell": 6,
+          "forceN": [
+            153.88199583290364,
+            6.739809472436267,
+            -37.151530791375876
+          ],
+          "weightedComplianceBeforeNm": 0.0005390872017139686,
+          "weightedComplianceAfterNm": 0.0004983211607357459,
+          "tipDisplacementUm": [
+            1.650984574278204,
+            1.936693468365262,
+            -8.198888568516518
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 570,
+          "arrivalFrame": 575,
+          "cell": 6,
+          "forceN": [
+            133.18870995185947,
+            -10.039696394622526,
+            -9.8801749472668
+          ],
+          "weightedComplianceBeforeNm": 0.00023280134791501487,
+          "weightedComplianceAfterNm": 0.00021462222961608537,
+          "tipDisplacementUm": [
+            1.3081492616614514,
+            -1.417335687325886,
+            -1.8678240161138115
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.692568750643269,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 3601.9233362726623
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7098.939488503752
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1547.1493969687313
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 12225.241924782098
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2573.1231316824296
+        }
+      }
+    },
+    {
+      "id": "repeated-direction",
+      "kind": "matchedMagnitudeDirectionControl",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 64,
+          "arrivalFrame": 69,
+          "cell": 2,
+          "forceN": [
+            154.51794509765816,
+            77.36497130578078,
+            -8.613713491355675
+          ],
+          "weightedComplianceBeforeNm": 0.0027221053502324366,
+          "weightedComplianceAfterNm": 0.002289602692635263,
+          "tipDisplacementUm": [
+            3.5393480963702717,
+            29.33401296871545,
+            -3.527883917493555
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 131,
+          "arrivalFrame": 142,
+          "cell": 2,
+          "forceN": [
+            152.12037210820503,
+            76.16454008457004,
+            -8.480059068287144
+          ],
+          "weightedComplianceBeforeNm": 0.002222174784871995,
+          "weightedComplianceAfterNm": 0.0019223316361249147,
+          "tipDisplacementUm": [
+            3.020759460859435,
+            24.94125743911745,
+            -2.9656104651619364
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 203,
+          "arrivalFrame": 215,
+          "cell": 2,
+          "forceN": [
+            118.51936340537651,
+            59.34098556152315,
+            -6.606946778295268
+          ],
+          "weightedComplianceBeforeNm": 0.001201576177647279,
+          "weightedComplianceAfterNm": 0.0010616056022319507,
+          "tipDisplacementUm": [
+            2.0847366125098628,
+            17.133483448093205,
+            -2.0304544584656488
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 282,
+          "arrivalFrame": 287,
+          "cell": 2,
+          "forceN": [
+            85.41589569422048,
+            42.7665428456509,
+            -4.761570267146187
+          ],
+          "weightedComplianceBeforeNm": 0.0005894254851556188,
+          "weightedComplianceAfterNm": 0.0005295782379715346,
+          "tipDisplacementUm": [
+            1.3542980893075447,
+            11.06978958332818,
+            -1.3175436548126498
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 357,
+          "arrivalFrame": 359,
+          "cell": 2,
+          "forceN": [
+            82.35621621032388,
+            41.23460417453449,
+            -4.591006243446498
+          ],
+          "weightedComplianceBeforeNm": 0.0004973556052957156,
+          "weightedComplianceAfterNm": 0.00045408089835072117,
+          "tipDisplacementUm": [
+            1.193283573012255,
+            9.72195182372483,
+            -1.161824003696504
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 428,
+          "arrivalFrame": 431,
+          "cell": 2,
+          "forceN": [
+            84.83051513085434,
+            42.473450994997826,
+            -4.728937808482195
+          ],
+          "weightedComplianceBeforeNm": 0.0004777493383570452,
+          "weightedComplianceAfterNm": 0.00044366251655935063,
+          "tipDisplacementUm": [
+            1.1373381470725008,
+            9.279507651255576,
+            -1.1061940455215218
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 494,
+          "arrivalFrame": 502,
+          "cell": 2,
+          "forceN": [
+            70.84606733680097,
+            35.47163381686785,
+            -3.949364752701102
+          ],
+          "weightedComplianceBeforeNm": 0.0003282728739019538,
+          "weightedComplianceAfterNm": 0.0003080505711468969,
+          "tipDisplacementUm": [
+            0.8904757556524469,
+            7.26070851197094,
+            -0.8658271238760691
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 572,
+          "arrivalFrame": 574,
+          "cell": 2,
+          "forceN": [
+            116.74476929250406,
+            58.45247113988096,
+            -6.508020758782979
+          ],
+          "weightedComplianceBeforeNm": 0.0007356689805858341,
+          "weightedComplianceAfterNm": 0.0006932747462098319,
+          "tipDisplacementUm": [
+            1.372145924402681,
+            11.255903359801614,
+            -1.3323385835059212
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.692568750643269,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 4276.910097246285
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7954.265176360009
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1184.6479788543197
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 11177.344731549669
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2453.209294199392
+        }
+      }
+    },
+    {
+      "id": "exact-repeat",
+      "kind": "matchedMagnitudeDirectionControl",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 64,
+          "arrivalFrame": 69,
+          "cell": 2,
+          "forceN": [
+            154.51794509765816,
+            77.36497130578078,
+            -8.613713491355675
+          ],
+          "weightedComplianceBeforeNm": 0.0027221053502330997,
+          "weightedComplianceAfterNm": 0.002289602692632871,
+          "tipDisplacementUm": [
+            3.5393480963702912,
+            29.33401296867701,
+            -3.5278839174909984
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 131,
+          "arrivalFrame": 142,
+          "cell": 2,
+          "forceN": [
+            152.12037210820503,
+            76.16454008457004,
+            -8.480059068287144
+          ],
+          "weightedComplianceBeforeNm": 0.0022221747848709663,
+          "weightedComplianceAfterNm": 0.0019223316361253618,
+          "tipDisplacementUm": [
+            3.0207594608594226,
+            24.94125743912502,
+            -2.9656104651615087
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 203,
+          "arrivalFrame": 215,
+          "cell": 2,
+          "forceN": [
+            118.51936340537651,
+            59.34098556152315,
+            -6.606946778295268
+          ],
+          "weightedComplianceBeforeNm": 0.0012015761776474948,
+          "weightedComplianceAfterNm": 0.0010616056022322376,
+          "tipDisplacementUm": [
+            2.084736612509989,
+            17.133483448098527,
+            -2.030454458466532
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 282,
+          "arrivalFrame": 287,
+          "cell": 2,
+          "forceN": [
+            85.41589569422048,
+            42.7665428456509,
+            -4.761570267146187
+          ],
+          "weightedComplianceBeforeNm": 0.0005894254851557736,
+          "weightedComplianceAfterNm": 0.0005295782379714617,
+          "tipDisplacementUm": [
+            1.354298089307432,
+            11.06978958332597,
+            -1.3175436548135668
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 357,
+          "arrivalFrame": 359,
+          "cell": 2,
+          "forceN": [
+            82.35621621032388,
+            41.23460417453449,
+            -4.591006243446498
+          ],
+          "weightedComplianceBeforeNm": 0.0004973556052957344,
+          "weightedComplianceAfterNm": 0.0004540808983507188,
+          "tipDisplacementUm": [
+            1.1932835730122324,
+            9.721951823724657,
+            -1.1618240036970426
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 428,
+          "arrivalFrame": 431,
+          "cell": 2,
+          "forceN": [
+            84.83051513085434,
+            42.473450994997826,
+            -4.728937808482195
+          ],
+          "weightedComplianceBeforeNm": 0.00047774933835708554,
+          "weightedComplianceAfterNm": 0.00044366251655932705,
+          "tipDisplacementUm": [
+            1.1373381470724786,
+            9.27950765125496,
+            -1.1061940455211825
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 494,
+          "arrivalFrame": 502,
+          "cell": 2,
+          "forceN": [
+            70.84606733680097,
+            35.47163381686785,
+            -3.949364752701102
+          ],
+          "weightedComplianceBeforeNm": 0.00032827287390189166,
+          "weightedComplianceAfterNm": 0.000308050571146889,
+          "tipDisplacementUm": [
+            0.8904757556524712,
+            7.260708511970823,
+            -0.8658271238761999
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 572,
+          "arrivalFrame": 574,
+          "cell": 2,
+          "forceN": [
+            116.74476929250406,
+            58.45247113988096,
+            -6.508020758782979
+          ],
+          "weightedComplianceBeforeNm": 0.0007356689805858714,
+          "weightedComplianceAfterNm": 0.0006932747462099709,
+          "tipDisplacementUm": [
+            1.3721459244026966,
+            11.255903359804448,
+            -1.3323385835060977
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.692568750643269,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 4276.910097246295
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7954.265176359873
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1184.6479788543274
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 11177.344731549832
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2453.209294199348
+        }
+      }
+    },
+    {
+      "id": "opposite-direction",
+      "kind": "matchedMagnitudeDirectionControl",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 64,
+          "arrivalFrame": 69,
+          "cell": 2,
+          "forceN": [
+            -154.51794509765816,
+            -77.36497130578078,
+            8.613713491355675
+          ],
+          "weightedComplianceBeforeNm": 0.002722105350232167,
+          "weightedComplianceAfterNm": 0.002289602692633779,
+          "tipDisplacementUm": [
+            -3.5393480963699098,
+            -29.334012968690185,
+            3.5278839175005006
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 131,
+          "arrivalFrame": 142,
+          "cell": 2,
+          "forceN": [
+            -152.12037210820503,
+            -76.16454008457004,
+            8.480059068287144
+          ],
+          "weightedComplianceBeforeNm": 0.0022221747848718437,
+          "weightedComplianceAfterNm": 0.0019223316361252774,
+          "tipDisplacementUm": [
+            -3.020759460859511,
+            -24.941257439124207,
+            2.9656104651582473
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 203,
+          "arrivalFrame": 215,
+          "cell": 2,
+          "forceN": [
+            -118.51936340537651,
+            -59.34098556152315,
+            6.606946778295268
+          ],
+          "weightedComplianceBeforeNm": 0.0012015761776475301,
+          "weightedComplianceAfterNm": 0.0010616056022323553,
+          "tipDisplacementUm": [
+            -2.0847366125099516,
+            -17.13348344810177,
+            2.0304544584660045
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 282,
+          "arrivalFrame": 287,
+          "cell": 2,
+          "forceN": [
+            -85.41589569422048,
+            -42.7665428456509,
+            4.761570267146187
+          ],
+          "weightedComplianceBeforeNm": 0.0005894254851557885,
+          "weightedComplianceAfterNm": 0.0005295782379716303,
+          "tipDisplacementUm": [
+            -1.354298089307582,
+            -11.069789583330305,
+            1.3175436548134538
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 357,
+          "arrivalFrame": 359,
+          "cell": 2,
+          "forceN": [
+            -82.35621621032388,
+            -41.23460417453449,
+            4.591006243446498
+          ],
+          "weightedComplianceBeforeNm": 0.0004973556052958949,
+          "weightedComplianceAfterNm": 0.00045408089835068056,
+          "tipDisplacementUm": [
+            -1.1932835730123135,
+            -9.721951823723412,
+            1.161824003697145
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 428,
+          "arrivalFrame": 431,
+          "cell": 2,
+          "forceN": [
+            -84.83051513085434,
+            -42.473450994997826,
+            4.728937808482195
+          ],
+          "weightedComplianceBeforeNm": 0.00047774933835701794,
+          "weightedComplianceAfterNm": 0.00044366251655934965,
+          "tipDisplacementUm": [
+            -1.1373381470725126,
+            -9.279507651255603,
+            1.1061940455212051
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 494,
+          "arrivalFrame": 502,
+          "cell": 2,
+          "forceN": [
+            -70.84606733680097,
+            -35.47163381686785,
+            3.949364752701102
+          ],
+          "weightedComplianceBeforeNm": 0.00032827287390193894,
+          "weightedComplianceAfterNm": 0.00030805057114691593,
+          "tipDisplacementUm": [
+            -0.8904757556524523,
+            -7.260708511971493,
+            0.8658271238764353
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 572,
+          "arrivalFrame": 574,
+          "cell": 2,
+          "forceN": [
+            -116.74476929250406,
+            -58.45247113988096,
+            6.508020758782979
+          ],
+          "weightedComplianceBeforeNm": 0.0007356689805858487,
+          "weightedComplianceAfterNm": 0.0006932747462099596,
+          "tipDisplacementUm": [
+            -1.3721459244027563,
+            -11.255903359804062,
+            1.3323385835063255
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.692568750643269,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 4276.910097246312
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 7954.265176359728
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1184.647978854433
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 11177.344731550034
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 2453.209294199162
+        }
+      }
+    },
+    {
+      "id": "transverse-direction",
+      "kind": "matchedMagnitudeDirectionControl",
+      "steps": [
+        {
+          "frame": 71,
+          "sourceFrame": 64,
+          "arrivalFrame": 69,
+          "cell": 2,
+          "forceN": [
+            -77.46102617761544,
+            154.70979162926025,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.007835703694254433,
+          "weightedComplianceAfterNm": 0.006570046069419913,
+          "tipDisplacementUm": [
+            0.30577505476609973,
+            54.52370058433768,
+            1.9339972775852412e-12
+          ]
+        },
+        {
+          "frame": 143,
+          "sourceFrame": 131,
+          "arrivalFrame": 142,
+          "cell": 2,
+          "forceN": [
+            -76.2591045239111,
+            152.30924185894196,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.0063708049316093165,
+          "weightedComplianceAfterNm": 0.005494581489448039,
+          "tipDisplacementUm": [
+            0.3069063092203245,
+            46.3020170025641,
+            -1.310905631514936e-12
+          ]
+        },
+        {
+          "frame": 215,
+          "sourceFrame": 203,
+          "arrivalFrame": 215,
+          "cell": 2,
+          "forceN": [
+            -59.414662196652046,
+            118.66651478499547,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.003369829569805682,
+          "weightedComplianceAfterNm": 0.002968090969126991,
+          "tipDisplacementUm": [
+            0.25161475081642665,
+            31.778687010005797,
+            -1.4808209489281097e-12
+          ]
+        },
+        {
+          "frame": 287,
+          "sourceFrame": 282,
+          "arrivalFrame": 287,
+          "cell": 2,
+          "forceN": [
+            -42.819640969033046,
+            85.52194644012098,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.0015794726766270649,
+          "weightedComplianceAfterNm": 0.001414512776051431,
+          "tipDisplacementUm": [
+            0.18567828398359157,
+            20.506435313640996,
+            6.124305342313439e-13
+          ]
+        },
+        {
+          "frame": 359,
+          "sourceFrame": 357,
+          "arrivalFrame": 359,
+          "cell": 2,
+          "forceN": [
+            -41.285800272100175,
+            82.45846811657229,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.0013200263677002207,
+          "weightedComplianceAfterNm": 0.0012004513226425337,
+          "tipDisplacementUm": [
+            0.18163772248130658,
+            17.971774542039885,
+            -7.814494525729516e-14
+          ]
+        },
+        {
+          "frame": 431,
+          "sourceFrame": 428,
+          "arrivalFrame": 431,
+          "cell": 2,
+          "forceN": [
+            -42.52618522113196,
+            84.93583907941958,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.0012696249918748802,
+          "weightedComplianceAfterNm": 0.0011735760057382965,
+          "tipDisplacementUm": [
+            0.19342828866448264,
+            17.096798944026435,
+            -1.2082954775351924e-13
+          ]
+        },
+        {
+          "frame": 503,
+          "sourceFrame": 494,
+          "arrivalFrame": 502,
+          "cell": 2,
+          "forceN": [
+            -35.51567472042584,
+            70.93402846188339,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.000837560182065661,
+          "weightedComplianceAfterNm": 0.0007823011688376114,
+          "tipDisplacementUm": [
+            0.1658146105322651,
+            13.325043060005813,
+            -1.1639608843638547e-13
+          ]
+        },
+        {
+          "frame": 575,
+          "sourceFrame": 572,
+          "arrivalFrame": 574,
+          "cell": 2,
+          "forceN": [
+            -58.52504461246158,
+            116.88971736994127,
+            0
+          ],
+          "weightedComplianceBeforeNm": 0.002021799957189276,
+          "weightedComplianceAfterNm": 0.0018997726115268427,
+          "tipDisplacementUm": [
+            0.2801490168169608,
+            20.620506831425686,
+            2.199879180730993e-13
+          ]
+        }
+      ],
+      "endRadiusMm": [
+        1.692568750643269,
+        12.205286835384658
+      ],
+      "regions": {
+        "elbow": {
+          "initialVolumeCm3": 3859.206230510456,
+          "finalVolumeCm3": 4194.756842000862
+        },
+        "forearm": {
+          "initialVolumeCm3": 8278.871236470819,
+          "finalVolumeCm3": 6130.745228864363
+        },
+        "shoulder": {
+          "initialVolumeCm3": 2936.4047017992566,
+          "finalVolumeCm3": 1960.8466423803707
+        },
+        "upper_arm": {
+          "initialVolumeCm3": 7719.173918962059,
+          "finalVolumeCm3": 12831.267135952836
+        },
+        "wrist": {
+          "initialVolumeCm3": 4252.7211904665855,
+          "finalVolumeCm3": 1928.7614290112379
+        }
+      }
+    }
+  ],
+  "replay": [
+    "node scripts/run-live-arm-validation.mjs scratch",
+    "python scripts/verify-live-arm-cuda.py scratch --device cuda --output record.json"
+  ]
+}

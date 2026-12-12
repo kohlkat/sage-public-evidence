@@ -15,6 +15,131 @@
       "validation": "/records/sage-live-factory-validation-v1.json"
     },
     {
+      "id": "live-arm",
+      "title": "Live whole-arm structural evolution",
+      "kind": "synthetic fixed-pose topology sizing",
+      "study": "/?film=factory#live-arm",
+      "record": "/records/sage-live-arm-v1.json",
+      "execution": {
+        "plant": "Seeded JavaScript synthetic factory",
+        "browserSolver": "Node CPU",
+        "node": "v22.16.0",
+        "audit": "PyTorch cuda",
+        "torch": "2.8.0+cu128",
+        "python": "3.11.13",
+        "device": "NVIDIA GeForce RTX 3060",
+        "cuda": "12.8",
+        "driver": "610.57.04"
+      },
+      "model": {
+        "method": "Three-dimensional, pin-jointed linear axial ground structure. Circular member areas are sized at fixed reference geometry and total bar volume.",
+        "limits": "The model reports axial compliance and small-displacement elastic response. Physical joint compliance, bearing contact, buckling, fatigue and solid-shell stresses require separate models and measurements.",
+        "nominalNodeSha256": "c89695fea3028b52bd11e20ca7970e896c54b7305bab281f7d320ba4353ebf8f",
+        "materialYoungsModulusPa": 69000000000,
+        "loadCasesPerSolve": 4,
+        "nodes": 210,
+        "members": 1586,
+        "freeDofs": 585,
+        "fixedDofs": 45,
+        "targetVolumeM3": 0.02704637727820967,
+        "hardpointsMm": {
+          "base": [
+            0,
+            0,
+            0
+          ],
+          "shoulder": [
+            0,
+            210,
+            0
+          ],
+          "elbow": [
+            270,
+            600,
+            0
+          ],
+          "wrist": [
+            750,
+            472,
+            0
+          ],
+          "flange": [
+            870,
+            440,
+            0
+          ]
+        },
+        "densityKgM3": 2700
+      },
+      "checks": {
+        "passed": true,
+        "maxRelativeEquilibriumResidual": 8.528374042598283e-13,
+        "maxBrowserRelativeResidual": 9.997669781187135e-9,
+        "maxCpuGpuWeightedComplianceDifferenceNm": 8.69347996368397e-14,
+        "maxCpuGpuRenderedRadiusDifferenceMm": 1.2077744138139224e-7,
+        "directionRibGroups": {
+          "outerFaceRibs": {
+            "total": 400,
+            "changedRadiiOverOneMicron": 209,
+            "maximumRadiusDifferenceMm": 8.902474294894372
+          },
+          "centerPlaneRibs": {
+            "total": 224,
+            "changedRadiiOverOneMicron": 130,
+            "maximumRadiusDifferenceMm": 10.51271808474139
+          }
+        },
+        "maxNetForceErrorN": 1.3015945496093817e-10,
+        "maxNetMomentErrorNm": 7.866022509139178e-11,
+        "maxRelativeVolumeError": 1.2827769561392709e-16,
+        "maxAreaDifferenceCpuGpuMm2": 0.000008463992636105477,
+        "maxRelativeAreaDifferenceCpuGpu": 4.7022181311697104e-8,
+        "maxTipDifferenceCpuGpuUm": 4.9785871364250705e-9,
+        "repeatMaxAreaDifferenceMm2": 3.4445103019864476e-10,
+        "signReversalMaxAreaDifferenceMm2": 3.238511889214202e-10,
+        "directionChangedMemberRadiiOverOneMicron": 965,
+        "directionMaxRadiusDifferenceMm": 10.51271808474139,
+        "fixedDatumCoordinatesUnchanged": true,
+        "fixedDatumMeaning": "All nominal center positions and connectivity stay fixed. Elastic displacements are solved for unconstrained joints and flange."
+      },
+      "loadSwap": {
+        "forceAN": [
+          116.74476929250406,
+          58.45247113988096,
+          -6.508020758782979
+        ],
+        "forceBN": [
+          -58.52504461246158,
+          116.88971736994127,
+          0
+        ],
+        "cpuComplianceNmm": [
+          [
+            0.8267971128384528,
+            2.62618832072836
+          ],
+          [
+            0.9284740690741257,
+            2.393929481825753
+          ]
+        ],
+        "gpuComplianceNmm": [
+          [
+            0.8267971128313095,
+            2.626188320636647
+          ],
+          [
+            0.9284740690300776,
+            2.3939294818432484
+          ]
+        ],
+        "ownDirectionWins": true,
+        "maxDifferenceNmm": 9.171285952902508e-11,
+        "rows": "Repeated-direction design, then transverse-direction design.",
+        "columns": "Repeated-direction force, then equal-magnitude transverse force."
+      }
+    },
+    {
       "id": "unified-validation",
       "title": "Unified plant and learning validation",
       "kind": "matched synthetic controls on a Vast host",
@@ -736,6 +861,11 @@
       "url": "/records/sage-execution-v1.json",
       "bytes": 16677,
       "sha256": "48cf1b07d8e4930685b164a1c681b19a19e2df059a024e9da5c738b9c3fc88a9"
+    },
+    {
+      "url": "/records/sage-live-arm-v1.json",
+      "bytes": 55932,
+      "sha256": "76b34b68c9cdfddde5ab2efb97a6f42de5baa7fee228647aa1a3d9c3bd2909a2"
     },
     {
       "url": "/records/sage-live-factory-sample-v1.json",

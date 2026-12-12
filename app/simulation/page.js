@@ -1,6 +1,7 @@
 import catalog from "../../public/records/sage-results-index-v1.json";
 import sample from "../../public/records/sage-live-factory-sample-v1.json";
 import validation from "../../public/records/sage-live-factory-validation-v1.json";
+import armEvolution from "../../public/records/sage-live-arm-v1.json";
 import execution from "../../public/records/sage-execution-v1.json";
 import teaching from "../../public/data/sage-public-simulation-v1.json";
 import sensor from "../../public/data/sage-public-cell-cut-sensors-v1.json";
@@ -41,7 +42,7 @@ function Table({ caption, headings, rows }) {
 function JumpLinks() {
   return <nav className={view.jump} aria-label="Simulation results sections">{[
     ["Factory", "running-factory"], ["Validation", "unified-validation"], ["Forecasts", "paired-results"],
-    ["Mechanics", "fixed-pose-results"], ["Campaigns", "campaign-results"], ["Compute", "compute-record"], ["Teaching trace", "browser-replay"],
+    ["Arm evolution", "live-arm-results"], ["Mechanics archive", "fixed-pose-results"], ["Campaigns", "campaign-results"], ["Compute", "compute-record"], ["Teaching trace", "browser-replay"],
   ].map(([label, id]) => <a href={"#" + id} key={id}>{label}</a>)}</nav>;
 }
 
@@ -51,9 +52,9 @@ function FactoryResult() {
   return <Section id="running-factory" title="Running six-cell factory">
     <p className={view.stamp}>SIMULATED · fixed sample from {sample.sampledAt.slice(0, 10)} at {sample.sampledAt.slice(11, 19)} UTC</p>
     <Facts items={[["Snapshot frame", fmt(state.frame)], ["Delivered readings", fmt(fleet.samples)], ["Learned patterns", fleet.learning.patterns.length]]}/>
-    <p>All six cells forecast vibration and share arriving readings. The shared model learns sensor patterns. Each cell compares whole-arm and cutter choices, then applies its selected feedback to a later simulated response.</p>
+    <p>All six cells forecast vibration and share arriving readings. The shared model learns sensor patterns. Each cell’s delivered flange forces are also available to the live structural optimizer.</p>
     <details className={view.detail}><summary>Inspect all six contributions at this frame</summary>
-      <Table caption="Delivered inputs and selected geometry in the fixed sample" headings={["Cell", "Inputs", "Arm", "Flutes"]}
+      <Table caption="Delivered inputs and reduced-order selections in the archived sample" headings={["Cell", "Inputs", "Arm proxy", "Flutes"]}
         rows={state.cells.map(cell => [String(cell.id).padStart(2,"0") + " " + cell.kind, fmt(fleet.sourceCounts[cell.id - 1]), cell.morphology.arm.id, cell.morphology.cutter.flutes])}/>
     </details>
     <Links items={[["Open live factory",live.study],["Current state JSON",live.currentState],["Fixed sample JSON",live.recordedSample,true]]}/>
@@ -96,6 +97,29 @@ function ForecastResult() {
       rows={pairs.conditions.map(c => [c.id === "shared" ? "Shared" : "Independent",c.localRmse.toFixed(5),c.adaptiveRmse.toFixed(5),c.seedsFavoringAdaptive + "/" + pairs.seeds])}/>
     <p className={view.note}>{fmt(pairs.conditions[0].matched)} matched readings per condition. A seed counts as improved when its adaptive RMSE is lower than its own local baseline.</p>
     <Links items={[["Replay both conditions",pairs.study],["Paired RTX JSON",pairs.record,true]]}/>
+  </Section>;
+}
+
+function ArmEvolutionResult() {
+  const result = armEvolution;
+  const changed = result.checks.directionRibGroups;
+  const swap = result.loadSwap.gpuComplianceNmm;
+  return <Section id="live-arm-results" title="Live whole-arm evolution">
+    <p className={view.stamp}>SIMULATED · locked pose · Vast CUDA rerun · {result.execution.device}</p>
+    <Facts items={[
+      ["Structural nodes", fmt(result.model.nodes)],
+      ["Sized members", fmt(result.model.members)],
+      ["Members changed in direction check", fmt(result.checks.directionChangedMemberRadiiOverOneMicron)],
+    ]}/>
+    <p>The optimizer redistributes a fixed volume between exterior members and internal braces. The shoulder mount is clamped. Shoulder, elbow, wrist, and flange datums stay at the same nominal pose as member thickness changes.</p>
+    <p>Rotating the test load at equal magnitude changed {fmt(changed.outerFaceRibs.changedRadiiOverOneMicron)} outer-face radii and {fmt(changed.centerPlaneRibs.changedRadiiOverOneMicron)} center-plane radii by more than 1 µm. Each design was stiffer under the direction that shaped it.</p>
+    <details className={view.detail}><summary>Compare both loads on both designs</summary>
+      <Table caption="Compliance in N·mm · equal material volume · lower is stiffer"
+        headings={["Design", "Load A", "Load B"]}
+        rows={swap.map((row, i) => ["Sized for load " + (i === 0 ? "A" : "B"), ...row.map(value => value.toFixed(5))])}/>
+      <p>The browser CPU solver and independent CUDA implementation used the same synthetic load sequence. Their maximum cross-section difference was {result.checks.maxAreaDifferenceCpuGpuMm2.toExponential(2)} mm².</p>
+    </details>
+    <Links items={[["Open live arm", "/?film=factory#live-arm"], ["Vast run JSON", "/records/sage-live-arm-v1.json", true]]}/>
   </Section>;
 }
 
@@ -146,7 +170,7 @@ export default function SimulationPage() {
     "@type":"DataDownload",encodingFormat:url.endsWith(".csv") ? "text/csv" : "application/json",contentUrl:new URL(url,siteUrl).href,
   }));
   return <RegisterPage title={title} lead={lead} path="/simulation/" schema="Dataset" extra={{distribution:distributions}}>
-    <JumpLinks/><FactoryResult/><ValidationResult/><ForecastResult/><MechanicsResult/><SensorResult/><CampaignResult/>
+    <JumpLinks/><FactoryResult/><ArmEvolutionResult/><ValidationResult/><ForecastResult/><MechanicsResult/><SensorResult/><CampaignResult/>
     <Section id="compute-record" headingId="compute-title" title="Compute and downloads">
       <p>The results index lists fixed artifacts with byte sizes and SHA-256 hashes. The current-state endpoint advances with the running simulation.</p>
       <Links items={[["Results index JSON",indexUrl,true],["Execution register JSON","/records/sage-execution-v1.json",true],["All downloads","/evidence/#downloads"]]}/>

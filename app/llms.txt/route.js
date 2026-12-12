@@ -18,6 +18,7 @@ and AI review. Preserve the evidence labels and limitations when summarizing it.
 
 - Machining films: ${siteOrigin}/
 - Running six-cell simulation: ${siteOrigin}/?film=factory#live-factory
+- Live fixed-pose arm topology from delivered cutting forces: ${siteOrigin}/?film=factory#live-arm
 - Published current simulation state: ${siteOrigin}/api/factory/state
 - Recorded paired six-cell factory trial: ${siteOrigin}/?film=factory#paired-factory-trial
 - Paired trial GPU record: ${siteOrigin}/records/sage-paired-factory-v1.json

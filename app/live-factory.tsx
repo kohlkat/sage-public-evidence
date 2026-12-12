@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LiveArmEvolution } from "./live-arm-evolution";
 import { LiveMorphology, type LiveMorphologySnapshot } from "./live-morphology";
 import styles from "./live-factory.module.css";
 
@@ -20,7 +21,8 @@ type Snapshot = {
   frame: number; cycle: number; cycleFrame: number; fps: number; seed: number; mode: string; disturbance: string;
   cells: Cell[]; edges: Edge[]; delivered: number; dropped: number; inFlight: number; fleetMorphology?: FleetModel;
 };
-type Packet = { schema: string; evidenceClass: string; physicalAuthority: string; sessionStartedAt: string | number; sampledAt: string | number; snapshot: Snapshot };
+type ArmLoad = { sourceFrame: number; arrivalFrame: number; forceN: number[] };
+type Packet = { schema: string; evidenceClass: string; physicalAuthority: string; sessionStartedAt: string | number; sampledAt: string | number; snapshot: Snapshot; armLoads?: ArmLoad[][] };
 
 function readPacket(packet: Packet) {
   const data = packet?.snapshot;
@@ -38,7 +40,16 @@ function readPacket(packet: Packet) {
       (cell.forceN == null || (Array.isArray(cell.forceN) && cell.forceN.length === 3 && cell.forceN.every(Number.isFinite)))) ||
       !data.edges.every(edge => ids.has(edge.from) && ids.has(edge.to) && edge.from !== edge.to && Number.isFinite(edge.weight) && edge.weight > 0 &&
       Number.isInteger(edge.arrivalFrame) && Number.isInteger(edge.sourceFrame) && edge.arrivalFrame <= data.frame)) throw Error("Invalid live cell stream");
-  return data;
+  const armLoads = packet.armLoads;
+  if (armLoads && (!Array.isArray(armLoads) || armLoads.length !== 6 || !armLoads.every(history =>
+    Array.isArray(history) && history.length <= 14 && history.every((load, i) =>
+      Number.isSafeInteger(load.sourceFrame) && Number.isSafeInteger(load.arrivalFrame) &&
+      load.sourceFrame >= 0 && load.sourceFrame < load.arrivalFrame && load.arrivalFrame <= data.frame &&
+      (i === 0 || load.arrivalFrame > history[i - 1].arrivalFrame) && Array.isArray(load.forceN) &&
+      load.forceN.length === 3 && load.forceN.every(Number.isFinite))))) throw Error("Invalid arm force history");
+  const session = typeof packet.sessionStartedAt === "number" ? packet.sessionStartedAt : Date.parse(packet.sessionStartedAt);
+  if (!Number.isFinite(session)) throw Error("Invalid factory session");
+  return { snapshot: data, session, armLoads };
 }
 
 const pad = (id: number) => String(id).padStart(2, "0");
@@ -99,12 +110,12 @@ function Inspector({ data, selected }: { data: Snapshot; selected: Cell }) {
   </section>;
 }
 
-export function LiveFactory() {
-  const [data, setData] = useState<Snapshot | null>(null);
+export function LiveFactory({ armFirst = false }: { armFirst?: boolean }) {
+  const [packet, setPacket] = useState<ReturnType<typeof readPacket> | null>(null);
   const [status, setStatus] = useState<"connecting" | "ready" | "error">("connecting");
   const [retry, setRetry] = useState(0);
   const [frozen, setFrozen] = useState(false);
-  const [cellId, setCellId] = useState(1);
+  const [cellId, setCellId] = useState(2);
 
   useEffect(() => {
     if (frozen) return;
@@ -126,10 +137,14 @@ export function LiveFactory() {
         const response = await fetch(endpoint, { signal: controller.signal, cache: "no-store" });
         if (!response.ok) throw Error("Factory unavailable");
         const snapshot = readPacket(await response.json());
-        if (!disposed && pending === controller && !document.hidden) { setData(snapshot); setStatus("ready"); }
+        if (!disposed && pending === controller && !document.hidden) {
+          setPacket(previous => previous && (previous.session > snapshot.session ||
+            (previous.session === snapshot.session && previous.snapshot.frame > snapshot.snapshot.frame)) ? previous : snapshot);
+          setStatus("ready");
+        }
       } catch {
         next = 4000;
-        if (!disposed && pending === controller && !document.hidden) { setData(null); setStatus("error"); }
+        if (!disposed && pending === controller && !document.hidden) { setPacket(null); setStatus("error"); }
       } finally {
         window.clearTimeout(timeout);
         if (pending === controller) {
@@ -144,19 +159,38 @@ export function LiveFactory() {
     return () => { disposed = true; stop(); document.removeEventListener("visibilitychange", visibility); };
   }, [retry, frozen]);
 
+  const data = packet?.snapshot;
   const selected = data?.cells.find(cell => cell.id === cellId);
   const live = !frozen && status === "ready";
-  return <section id="live-factory" className={styles.factory} aria-labelledby="live-factory-title">
-    <header className={styles.header}><div><p className={styles.kicker}>SIMULATED · SHARED SESSION</p><h2 id="live-factory-title">Live factory</h2>
-      <p>Six cells forecast vibration and plan feed together. Arriving readings teach each cell how much to trust its peers.</p></div>
+  const armStudy = <div key="arm" id="live-arm" className={styles.armStudy}>
+    {data && selected && packet && <>
+      {armFirst && <label className={styles.armCell}>
+        Force source
+        <select value={cellId} onChange={event => setCellId(Number(event.target.value))}>
+          {data.cells.map(cell => <option key={cell.id} value={cell.id}>Cell {pad(cell.id)} · {cell.kind}</option>)}
+        </select>
+      </label>}
+      <LiveArmEvolution key={String(packet.session) + "/" + selected.id} cellId={selected.id} forceN={selected.forceN ?? undefined}
+        sourceFrame={selected.lastSourceFrame ?? undefined} arrivalFrame={selected.lastArrival ?? undefined}
+        history={packet.armLoads?.[selected.id - 1]} sessionId={packet.session} frozen={frozen} />
+    </>}
+  </div>;
+  return <section id="live-factory" className={styles.factory} data-arm-first={armFirst} aria-labelledby="live-factory-title">
+    {armFirst && <h2 id="live-factory-title" className={styles.srOnly}>Live factory arm study</h2>}
+    {(!armFirst || frozen) && <header className={styles.header}>
+      {!armFirst && <div><p className={styles.kicker}>SIMULATED · SHARED SESSION</p><h2 id="live-factory-title">Live factory</h2>
+        <p>Six cells forecast vibration and plan feed together. Their delivered cutting forces also drive a fixed-pose arm solve.</p>
+        <a className={styles.armShortcut} href="/?film=factory#live-arm">Inspect the evolving arm <span aria-hidden="true">→</span></a></div>}
       <div className={styles.transport}>
         <span role="status" className={styles.status} data-live={live}>{status === "error" ? "Connection lost" : frozen ? "View frozen" : live ? "Live" : "Connecting"}</span>
         {data && status !== "error" && <button type="button" onClick={() => setFrozen(value => !value)}>{frozen ? "Resume live" : "Freeze view"}</button>}
       </div>
-    </header>
+    </header>}
     {status === "error" && <div className={styles.message} role="alert"><span>Live factory unavailable.</span><button type="button" onClick={() => { setStatus("connecting"); setRetry(n => n + 1); }}>Retry</button></div>}
     {!data && status !== "error" && <div className={styles.message}>Connecting to the factory state service…</div>}
-    {data && selected && <>
+    <div className={styles.liveStudies}>
+      {armFirst && armStudy}
+      {data && selected && <div key="signals" className={styles.lineStudy}>
       <div className={styles.clock}><span>Cycle <b>{count(data.cycle)}</b> · frame <b>{count(data.frame)}</b></span><span>{data.fps} fps · seed {data.seed}</span></div>
       <div className={styles.line}>
         <div className={styles.wiring}><h3>Peer routes</h3><Routes data={data} selected={selected.id}/></div>
@@ -173,7 +207,9 @@ export function LiveFactory() {
       {data.fleetMorphology && <SharedModel model={data.fleetMorphology}/>}
       <Inspector data={data} selected={selected}/>
       <LiveMorphology morphology={selected.morphology} cellId={selected.id} />
-    </>}
+      </div>}
+      {!armFirst && armStudy}
+    </div>
     <a className={styles.raw} href={endpoint}>Open current state JSON ↗</a>
   </section>;
 }

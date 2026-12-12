@@ -93,6 +93,8 @@
 .studyNav { display: flex; gap: clamp(14px,2.7vw,46px); align-items: stretch; }
 .studyNav a { border-bottom: 2px solid transparent; }
 .returnLink:hover, .studyNav a:hover, .studyNav a[aria-current] { color: var(--type); }
+.armEntry { display: flex; width: fit-content; min-height: 44px; align-items: center; gap: 8px; margin-top: 5px; color: var(--type); font-size: 14px; }
+.armEntry:hover { text-decoration: underline; text-underline-offset: 4px; }
 .studyNav a[aria-current] { border-color: var(--accent); }
 .reference { display: flex; align-items: center; gap: 16px; padding: 10px var(--gutter); background: var(--surface); border-bottom: 1px solid var(--line); }
 .reference .video { display: block; width: auto; height: 65px; aspect-ratio: 16/9; object-fit: contain; }
@@ -177,5 +179,5 @@
   .timecode { font-size: 10px; }
   .playerTools :is(button,select) { font-size: 12px; }
   .studyBar { gap: 0; justify-content: flex-start; }
-  .studyNav { width: 100%; justify-content: space-between; border-top: 1px solid var(--line); }
+  .studyNav { width: 100%; justify-content: space-between; gap: 0 7px; flex-wrap: wrap; border-top: 1px solid var(--line); }
 }

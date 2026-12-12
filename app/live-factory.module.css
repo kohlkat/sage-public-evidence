@@ -5,6 +5,15 @@
   width: 100%; min-width: 0; padding: clamp(18px, 3.8vw, 52px); color: var(--text); background: var(--bg); color-scheme: dark;
   border-block: 1px solid var(--rule); font-variant-numeric: tabular-nums;
 }
+.liveStudies { display: flex; flex-direction: column; min-width: 0; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lineStudy, .armStudy { min-width: 0; }
+.armStudy { margin-block: clamp(20px, 4vw, 48px); }
+.armShortcut { display: inline-flex; align-items: center; gap: .65em; min-height: 44px; color: var(--focus); font-size: 14px; }
+.armCell { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
+.armCell select { min-height: 44px; color: var(--text); background: var(--panel); border: 1px solid var(--rule); padding: 6px 12px; font: inherit; }
+.armCell select:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.factory[data-arm-first="true"] .armStudy { margin-block: 12px clamp(24px, 4vw, 48px); }
 .factory h2,.factory h3,.factory p,.factory dl,.factory dd,.factory figure { margin: 0; }
 .header,.clock,.tableTitle,.inspectorHeading,.bus,.learning { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 18px; }
 .header { align-items: center; }

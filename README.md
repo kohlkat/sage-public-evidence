@@ -22,6 +22,19 @@ The separate RTX trial compares local and adaptive forecasting under shared and 
 
 `npm run verify` builds and verifies the offline evidence export. `npm run build` builds the production site including its live API. A static archive can display the records without a publisher. Live synthetic state requires the running producer and its authenticated relay.
 
+## Live arm evolution
+
+Open `/?film=factory#live-arm` to follow any cell’s delivered cutting forces. The browser worker solves static equilibrium and redistributes a fixed material volume within a 3D lattice. Its generated exterior and section views use the same axial members and fixed joint datums. The viewer optimizes a local design history as it receives force samples. The live factory uses its existing reduced-order design response for simulated feed.
+
+Reproduce the separate Vast run from this checkout with Node 22+ and a CUDA-enabled PyTorch installation.
+
+```sh
+node --experimental-strip-types scripts/run-live-arm-validation.mjs /tmp/sage-arm-study
+python scripts/verify-live-arm-cuda.py /tmp/sage-arm-study --device cuda --output /tmp/sage-arm-study/record.json
+```
+
+The public CUDA record links the run to the source hashes and reports equilibrium, material volume, and the response to swapping load directions at the same pose.
+
 ## Higher-fidelity morphology results
 
 Paid GPU work, including Vast.ai, stays outside this repository. Put

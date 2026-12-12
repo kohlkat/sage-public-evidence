@@ -46,6 +46,7 @@ const requiredFiles = [
   "records/sage-execution-v1.json",
   "records/sage-paired-factory-v1.json",
   "records/sage-live-factory-sample-v1.json",
+  "records/sage-live-arm-v1.json",
   "records/sage-live-factory-validation-v1.json",
   "records/sage-results-index-v1.json",
   "data/sage-public-distributed-learning-v1.json",
@@ -1595,6 +1596,29 @@ assert(links(simulation).includes("/records/sage-live-factory-validation-v1.json
   links(simulation).includes("/records/sage-live-factory-sample-v1.json") && links(simulation).includes("/records/sage-results-index-v1.json"),
   "Results page is missing a current record.");
 const resultsIndex = JSON.parse(read("records/sage-results-index-v1.json"));
+const liveArmPath = "records/sage-live-arm-v1.json";
+const liveArmText = read(liveArmPath);
+const liveArm = JSON.parse(liveArmText);
+assert(sha256(liveArmText) === "76b34b68c9cdfddde5ab2efb97a6f42de5baa7fee228647aa1a3d9c3bd2909a2" &&
+  liveArmText === fs.readFileSync(path.join("public", liveArmPath), "utf8") &&
+  liveArm.schema === "sage-live-arm/v1" && liveArm.evidenceClass === "SIMULATED" &&
+  liveArm.observedSampleCount === 0 && liveArm.physicalAuthority === "NONE" &&
+  liveArm.execution.audit === "PyTorch cuda" &&
+  liveArm.checks.passed === true && liveArm.checks.fixedDatumCoordinatesUnchanged === true &&
+  liveArm.loadSwap.ownDirectionWins === true,
+  "The live arm needs its reviewed load-swap and fixed-datum CUDA record.");
+for (const [file, digest] of Object.entries(liveArm.sources)) {
+  assert(sha256(fs.readFileSync(file)) === digest, "Live arm CUDA source mismatch: " + file);
+}
+const liveHistories = liveArm.trials.filter(trial => trial.kind === "asDelivered");
+assert(liveHistories.length === 6 && liveHistories.every((trial, index) =>
+  trial.steps.length > 1 && trial.steps.every(step =>
+    step.cell === index + 1 && step.sourceFrame < step.arrivalFrame && step.arrivalFrame <= step.frame &&
+    step.forceN.length === 3 && step.forceN.every(Number.isFinite) &&
+    step.weightedComplianceAfterNm <= step.weightedComplianceBeforeNm * (1 + 1e-8))),
+  "Live arm history must retain each cell's delivered loads and same-load compliance checks.");
+assert(links(home).includes("/?film=factory#live-arm") && links(simulation).includes("/" + liveArmPath),
+  "Missing live arm study or portable result link.");
 const liveSample = JSON.parse(read("records/sage-live-factory-sample-v1.json"));
 assert(liveSample.evidenceClass === "SIMULATED" && liveSample.physicalAuthority === "NONE" &&
   liveSample.snapshot.cells.length === 6 && liveSample.snapshot.cells.every(cell => cell.peerUpdates && cell.contributionCount) &&

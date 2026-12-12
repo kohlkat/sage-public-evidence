@@ -35,6 +35,18 @@ try {
   const expected = restoreLiveFactory(packet.engine).step(120);
   const first = await call("GET");
   assert.deepEqual(first.body.snapshot, expected);
+  assert.equal(first.body.armLoads.length, 6);
+  for (const cell of expected.cells) {
+    const history = first.body.armLoads[cell.id - 1];
+    assert.ok(history.length > 1 && history.length <= 14);
+    for (const [i, load] of history.entries()) {
+      assert.ok(load.sourceFrame < load.arrivalFrame && load.arrivalFrame <= expected.frame);
+      if (i) assert.ok(load.arrivalFrame > history[i - 1].arrivalFrame);
+    }
+    assert.deepEqual(history.at(-1), {
+      sourceFrame: cell.lastSourceFrame, arrivalFrame: cell.lastArrival, forceN: cell.forceN,
+    });
+  }
   assert.equal(first.body.physicalAuthority, "NONE");
   assert.equal(first.body.checkpointAt, new Date(start).toISOString());
   assert.equal("engine" in first.body, false);
@@ -46,5 +58,11 @@ try {
   now += 181_000;
   assert.equal((await call("GET")).code, 503);
   assert.equal((await call("POST", packet, secret)).code, 400);
+  engine.step();
+  const future = { ...packet, at: now + 1000, engine: engine.serialize() };
+  assert.equal((await call("POST", future, secret)).code, 204);
+  assert.equal((await call("GET")).code, 503);
+  now += 1000;
+  assert.equal((await call("GET")).code, 200);
   console.log("Relay accepts only current authorized checkpoints, reproduces the producer across readers, and expires stale state.");
 } finally { Date.now = realNow; delete process.env.SAGE_LIVE_RELAY_KEY; }

@@ -100,9 +100,10 @@ const archive = replay("v4", "CNC + robot replay v4");
 const films = [showcase, warehouse, arm, ...distributedFilms, archive, warehouseOriginal, warehouseOverview];
 const studyViews = [
   ["live", "Live line", "live-factory"],
+  ["live", "Live arm", "live-arm"],
   ["trial", "RTX trial", "paired-factory-trial"],
   ["signals", "Cut signals", "cell-signal-field"],
-  ["arm", "Arm search", "cell-load-study"],
+  ["arm", "Recorded arm", "cell-load-study"],
 ] as const;
 const liveHref = "/?film=factory#live-factory";
 const trialHref = "/?film=factory#paired-factory-trial";
@@ -120,7 +121,7 @@ function clock(seconds: number) {
 }
 
 const scenes: Record<string, string> = {
-  "live-factory": "live", "paired-factory-trial": "trial",
+  "live-factory": "live", "live-arm": "live", "paired-factory-trial": "trial",
   "cell-signal-field": "signals", "cell-load-study": "arm", "factory-fusion": "fusion",
   "factory": "benchmarks", "cut-cycle": "benchmarks", "fleet-transfer": "benchmarks",
   "adaptation": "adaptation", "morphology": "adaptation", "plan-comparison": "adaptation",
@@ -185,6 +186,7 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
   const gridParam = route.grid === 16 ? "&grid=16" : "";
   function factoryHref(anchor: string) {
     if (anchor === "live-factory") return liveHref;
+    if (anchor === "live-arm") return "/?film=factory#live-arm";
     if (anchor === "paired-factory-trial") return trialHref;
     // Historical signals and arm loads share a recording. The live line and
     // RTX trial have separate clocks, so enter the recording at its own cut.
@@ -343,7 +345,8 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
     {scene !== "films" && <div className={styles.studyBar}>
       <a className={styles.returnLink} href={filmUrl(lastFullFilm.current)} onClick={visit}><span aria-hidden="true">←</span> Back to films</a>
       {studyPath && <nav className={styles.studyNav} aria-label="Factory study views">
-        {studyViews.map(([id, label, anchor]) => <a key={id} href={factoryHref(anchor)} onClick={visit} aria-current={scene === id ? "page" : undefined}>{label}</a>)}
+        {studyViews.map(([id, label, anchor]) => <a key={anchor} href={factoryHref(anchor)} onClick={visit}
+          aria-current={scene === id && (id !== "live" || anchor === route.anchor) ? "page" : undefined}>{label}</a>)}
       </nav>}
     </div>}
     <div className={styles.frameLayout} data-scene={scene}>
@@ -417,6 +420,7 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
           <h1 id="factory-question">What can one machining cell learn from another?</h1>
           <p>Six simulated cells share sensor readings and update their forecasts.</p>
           <a className={styles.entry} href={liveHref} onClick={visit}>Enter live factory <span aria-hidden="true">→</span></a>
+          <a className={styles.armEntry} href="/?film=factory#live-arm" onClick={visit}>See the arm evolve under load <span aria-hidden="true">→</span></a>
         </div>
         <div className={styles.result}>
           <h2>Simulated vibration forecast error</h2>
@@ -438,7 +442,7 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
         <a href={filmUrl(navFilm, "cut-cycle")} onClick={visit}>Machining cycle ↗</a>
       </nav>
     </div>}
-    {scene === "live" && <LiveFactory />}
+    {scene === "live" && <LiveFactory armFirst={route.anchor === "live-arm"} />}
     {scene === "trial" && <PairedFactoryTrial />}
     {scene === "fusion" && <div className={styles.studyPane}><FactoryFusion video={videoRef} frame={factoryFrame} /></div>}
     <div hidden={scene !== "benchmarks"}>

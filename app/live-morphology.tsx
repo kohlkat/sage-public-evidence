@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { candidates, drawCutterStudy } from "./adaptation-drawing";
 import styles from "./live-morphology.module.css";
 
-type ArmId = "baseline" | "alternate";
 type Coordinates = [number, number];
 type Pattern = { id: number; weight: number; code: Coordinates };
 type Learning = {
@@ -14,13 +13,10 @@ type Learning = {
 export type LiveMorphologySnapshot = {
   samples: number; feedback: number; appliedGain?: number; enabled?: boolean;
   sourceFrame?: number; arrivalFrame?: number; forceN?: number[]; vibration?: number;
-  arm?: { id: ArmId; cases: { id: ArmId; displacementUm: number }[] };
   cutter?: { flutes: number; cost: number; chipCost: number; supportCost: number };
   learning?: Learning;
 };
 
-const record = "/data/sage-public-cell-load-path-12mm-v1.json";
-const armName = { baseline: "First-direction arm", alternate: "Second-direction arm" };
 const number = (value: number | null | undefined, digits = 3) => typeof value === "number" && Number.isFinite(value) ? value.toFixed(digits) : "—";
 
 function CutterPlate({ flutes }: { flutes: number }) {
@@ -69,17 +65,14 @@ function PatternPlot({ learning }: { learning: Learning }) {
 }
 
 export function LiveMorphology({ morphology, cellId }: { morphology?: LiveMorphologySnapshot | null; cellId: number }) {
-  const m = morphology, a = m?.arm, c = m?.cutter, l = m?.learning;
-  if (!m || m.enabled === false || !m.samples || !a || !(a.id in armName) || !Array.isArray(a.cases) ||
-      !c || !l || !Array.isArray(l.code) || !Array.isArray(l.patterns) ||
+  const m = morphology, c = m?.cutter, l = m?.learning;
+  if (!m || m.enabled === false || !m.samples || !c || !l || !Array.isArray(l.code) || !Array.isArray(l.patterns) ||
       !l.patterns.every(pattern => Array.isArray(pattern.code))) {
     return <p className={styles.wait}>{m?.enabled === false ? "Morphology feedback is disabled for this run." : "Waiting for a delivered learning and geometry update."}</p>;
   }
-  const plate = (view: string) => `/media/sage-cell-load-12mm-${a.id}-14-${view}-v1.webp`;
   return <section className={styles.panel} aria-labelledby="live-morphology-heading">
     <header className={styles.heading}><div><h3 id="live-morphology-heading">How Cell {String(cellId).padStart(2, "0")} adapts</h3>
-      <p>Reading issued at frame {m.sourceFrame}, delivered at {m.arrivalFrame}. Model updated from {m.samples.toLocaleString("en-US")} delivered readings.</p></div>
-      <a href={record} download>Fixed-pose arm record ↓</a></header>
+      <p>Reading issued at frame {m.sourceFrame}, delivered at {m.arrivalFrame}. Model updated from {m.samples.toLocaleString("en-US")} delivered readings.</p></div></header>
     <div className={styles.split}>
       <PatternPlot learning={l} />
       <div><h4>Learning from the delivered reading</h4><dl className={styles.readings}>
@@ -90,25 +83,17 @@ export function LiveMorphology({ morphology, cellId }: { morphology?: LiveMorpho
         <div><dt>Pattern support / novelty distance</dt><dd>{number(l.density, 2)} / {number(l.novelty, 2)}</dd></div>
       </dl></div>
     </div>
-    <h4>Whole-arm and cutter selection</h4>
-    <p className={styles.note}>Both frozen arms receive this cell’s synthetic flange force [{m.forceN?.map(value => number(value, 1)).join(", ")}] N.
-      {" "}{armName[a.id]} has the lowest predicted tip displacement.</p>
+    <h4>Schematic cutter selection</h4>
     <div className={styles.plates}>
-      <figure><img width="1376" height="800" src={plate("solid")} alt={armName[a.id] + ", exterior at the fixed pose"} />
-        <figcaption>Selected exterior · 12 mm grid</figcaption></figure>
-      <figure><img width="1376" height="800" src={plate("section")} alt={armName[a.id] + ", open section showing the internal load path"} />
-        <figcaption>Same arm and camera · z = 0 mm section</figcaption></figure>
       <CutterPlate flutes={c.flutes} />
+      <dl className={styles.results}>
+        <div><dt>Lowest cutter proxy cost</dt><dd>{c.flutes} flutes · {number(c.cost, 2)}</dd></div>
+        <div><dt>Applied plant response</dt><dd>{number(m.appliedGain)}×</dd></div>
+      </dl>
     </div>
-    <dl className={styles.results}>
-      {a.cases.map(option => <div key={option.id}><dt>{armName[option.id]}</dt><dd>{number(option.displacementUm, 2)} µm</dd></div>)}
-      <div><dt>Lowest cutter proxy cost</dt><dd>{c.flutes} flutes · {number(c.cost, 2)}</dd></div>
-      <div><dt>Local design response</dt><dd>{number(m.feedback)}×</dd></div>
-    </dl>
     <details className={styles.method}><summary>Models and units</summary>
       <p>The issued forecast and force/feed inputs estimate withheld vibration. Its delivered value then updates the predictor. Two online principal components reconstruct normalized flange force and vibration. Up to four groups estimate local support and distance to the nearest prior group.</p>
-      <p>Each recorded 3×3 receptance matrix maps the same force to tip displacement at one fixed pose. Online selection reuses the offline 12 mm finite-element solutions. Both plates share the recorded datums, camera, and scale.</p>
-      <p>The schematic cutter minimizes chip-space cost ({number(c.chipCost, 3)}) plus support cost ({number(c.supportCost, 3)}). The model combines this cell’s design response with its peer-trained response for a future simulated step, bounded to 0.94–1.06×. The current applied gain is {number(m.appliedGain)}×.</p>
+      <p>The schematic cutter minimizes chip-space cost ({number(c.chipCost, 3)}) plus support cost ({number(c.supportCost, 3)}). The plant uses its original reduced-order design model and peer-trained response to bound the simulated gain. The separate structural solve uses the same delivered flange loads to explore whole-arm geometry.</p>
     </details>
   </section>;
 }
