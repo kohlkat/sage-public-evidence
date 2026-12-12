@@ -1,0 +1,443 @@
+{
+  "schema": "sage-public-arm-geometry-study/v1",
+  "evidence_class": "SIMULATED",
+  "physical_authority": "non-actuating",
+  "hardpoints_mm": {
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "shoulder": [
+      0,
+      210,
+      0
+    ],
+    "elbow": [
+      270,
+      600,
+      0
+    ],
+    "wrist": [
+      750,
+      472,
+      0
+    ],
+    "flange": [
+      870,
+      440,
+      0
+    ]
+  },
+  "load_n": [
+    0,
+    0,
+    800
+  ],
+  "mass_cap_kg": 16.0,
+  "best_index": 4,
+  "candidates": [
+    {
+      "geometry": {
+        "shoulder": {
+          "diameter_mm": 172,
+          "housing_length_mm": 166,
+          "bearing_span_mm": 110,
+          "shaft_mm": 56,
+          "wall_mm": 7
+        },
+        "elbow": {
+          "diameter_mm": 142,
+          "housing_length_mm": 149,
+          "bearing_span_mm": 96,
+          "shaft_mm": 48,
+          "wall_mm": 6
+        },
+        "wrist": {
+          "diameter_mm": 90,
+          "housing_length_mm": 110,
+          "bearing_span_mm": 62,
+          "shaft_mm": 33,
+          "wall_mm": 4.5
+        },
+        "upper_arm": {
+          "depth_mm": 130,
+          "width_mm": 118,
+          "wall_mm": 4.2,
+          "bulkheads": 2
+        },
+        "forearm": {
+          "depth_mm": 98,
+          "width_mm": 104,
+          "wall_mm": 3.6,
+          "bulkheads": 2
+        }
+      },
+      "metrics": {
+        "shoulder": {
+          "stress_mpa": 5.0047987474963875,
+          "radial_reaction_n": 6544.646414758774,
+          "mass_kg": 2.2743421785586553
+        },
+        "elbow": {
+          "stress_mpa": 5.939426500038185,
+          "radial_reaction_n": 5174.724898753341,
+          "mass_kg": 1.4027349428355183
+        },
+        "wrist": {
+          "stress_mpa": 4.036722513123885,
+          "radial_reaction_n": 2002.4954525171638,
+          "mass_kg": 0.4634262283478892
+        },
+        "upper_arm": {
+          "stress_mpa": 7.2442935637760675,
+          "mass_kg": 2.691681236534323
+        },
+        "forearm": {
+          "stress_mpa": 11.119598676075643,
+          "mass_kg": 1.971741870315632
+        }
+      },
+      "mass_kg": 8.803926456592018,
+      "relative_peak": 1.0,
+      "critical_component": "shoulder",
+      "critical_metric": "stress_mpa",
+      "fits_mass_cap": true
+    },
+    {
+      "geometry": {
+        "shoulder": {
+          "diameter_mm": 183,
+          "housing_length_mm": 178,
+          "bearing_span_mm": 122,
+          "shaft_mm": 60,
+          "wall_mm": 8.8
+        },
+        "elbow": {
+          "diameter_mm": 151,
+          "housing_length_mm": 159,
+          "bearing_span_mm": 106,
+          "shaft_mm": 51,
+          "wall_mm": 7.8
+        },
+        "wrist": {
+          "diameter_mm": 96,
+          "housing_length_mm": 118,
+          "bearing_span_mm": 70,
+          "shaft_mm": 35,
+          "wall_mm": 6.3
+        },
+        "upper_arm": {
+          "depth_mm": 136,
+          "width_mm": 123,
+          "wall_mm": 6.0,
+          "bulkheads": 2
+        },
+        "forearm": {
+          "depth_mm": 107,
+          "width_mm": 109,
+          "wall_mm": 5.4,
+          "bulkheads": 2
+        }
+      },
+      "metrics": {
+        "shoulder": {
+          "stress_mpa": 3.5967154403126504,
+          "radial_reaction_n": 5900.910701831682,
+          "mass_kg": 3.1206002298856097
+        },
+        "elbow": {
+          "stress_mpa": 4.157529194223051,
+          "radial_reaction_n": 4686.543304531328,
+          "mass_kg": 2.026863131820799
+        },
+        "wrist": {
+          "stress_mpa": 2.6577549377617338,
+          "radial_reaction_n": 1819.3531150866309,
+          "mass_kg": 0.7187412918362891
+        },
+        "upper_arm": {
+          "stress_mpa": 4.839053991518318,
+          "mass_kg": 3.9121613488193256
+        },
+        "forearm": {
+          "stress_mpa": 6.844116662546077,
+          "mass_kg": 3.066686351556216
+        }
+      },
+      "mass_kg": 12.84505235391824,
+      "relative_peak": 0.908542944654221,
+      "critical_component": "wrist",
+      "critical_metric": "radial_reaction_n",
+      "fits_mass_cap": true
+    },
+    {
+      "geometry": {
+        "shoulder": {
+          "diameter_mm": 194,
+          "housing_length_mm": 190,
+          "bearing_span_mm": 134,
+          "shaft_mm": 64,
+          "wall_mm": 7
+        },
+        "elbow": {
+          "diameter_mm": 160,
+          "housing_length_mm": 169,
+          "bearing_span_mm": 116,
+          "shaft_mm": 54,
+          "wall_mm": 6
+        },
+        "wrist": {
+          "diameter_mm": 102,
+          "housing_length_mm": 126,
+          "bearing_span_mm": 78,
+          "shaft_mm": 37,
+          "wall_mm": 4.5
+        },
+        "upper_arm": {
+          "depth_mm": 142,
+          "width_mm": 128,
+          "wall_mm": 4.2,
+          "bulkheads": 3
+        },
+        "forearm": {
+          "depth_mm": 116,
+          "width_mm": 114,
+          "wall_mm": 3.6,
+          "bulkheads": 3
+        }
+      },
+      "metrics": {
+        "shoulder": {
+          "stress_mpa": 3.8793569035721247,
+          "radial_reaction_n": 5372.470937488546,
+          "mass_kg": 2.949923457475749
+        },
+        "elbow": {
+          "stress_mpa": 4.611226395152273,
+          "radial_reaction_n": 4282.53095069242,
+          "mass_kg": 1.8077478110992533
+        },
+        "wrist": {
+          "stress_mpa": 3.0870828451914614,
+          "radial_reaction_n": 1673.778436616207,
+          "mass_kg": 0.6078628355522719
+        },
+        "upper_arm": {
+          "stress_mpa": 6.072651291606544,
+          "mass_kg": 3.0032027457319668
+        },
+        "forearm": {
+          "stress_mpa": 8.641645588659449,
+          "mass_kg": 2.310077670977014
+        }
+      },
+      "mass_kg": 10.678814520836255,
+      "relative_peak": 0.8382668700743805,
+      "critical_component": "upper_arm",
+      "critical_metric": "stress_mpa",
+      "fits_mass_cap": true
+    },
+    {
+      "geometry": {
+        "shoulder": {
+          "diameter_mm": 205,
+          "housing_length_mm": 202,
+          "bearing_span_mm": 146,
+          "shaft_mm": 68,
+          "wall_mm": 8.8
+        },
+        "elbow": {
+          "diameter_mm": 169,
+          "housing_length_mm": 179,
+          "bearing_span_mm": 126,
+          "shaft_mm": 57,
+          "wall_mm": 7.8
+        },
+        "wrist": {
+          "diameter_mm": 108,
+          "housing_length_mm": 134,
+          "bearing_span_mm": 86,
+          "shaft_mm": 39,
+          "wall_mm": 6.3
+        },
+        "upper_arm": {
+          "depth_mm": 148,
+          "width_mm": 133,
+          "wall_mm": 6.0,
+          "bulkheads": 3
+        },
+        "forearm": {
+          "depth_mm": 125,
+          "width_mm": 119,
+          "wall_mm": 5.4,
+          "bulkheads": 3
+        }
+      },
+      "metrics": {
+        "shoulder": {
+          "stress_mpa": 2.821567022041219,
+          "radial_reaction_n": 4930.897983722364,
+          "mass_kg": 3.9929932658960037
+        },
+        "elbow": {
+          "stress_mpa": 3.2639987047464536,
+          "radial_reaction_n": 3942.6475419073076,
+          "mass_kg": 2.5800563552896048
+        },
+        "wrist": {
+          "stress_mpa": 2.0537878528465487,
+          "radial_reaction_n": 1555.28741925656,
+          "mass_kg": 0.9307852242733365
+        },
+        "upper_arm": {
+          "stress_mpa": 4.073057312897586,
+          "mass_kg": 4.326142076244529
+        },
+        "forearm": {
+          "stress_mpa": 5.375403298794883,
+          "mass_kg": 3.542060052548292
+        }
+      },
+      "mass_kg": 15.372036974251767,
+      "relative_peak": 0.7766746322951908,
+      "critical_component": "wrist",
+      "critical_metric": "radial_reaction_n",
+      "fits_mass_cap": true
+    },
+    {
+      "geometry": {
+        "shoulder": {
+          "diameter_mm": 216,
+          "housing_length_mm": 214,
+          "bearing_span_mm": 158,
+          "shaft_mm": 72,
+          "wall_mm": 7
+        },
+        "elbow": {
+          "diameter_mm": 178,
+          "housing_length_mm": 189,
+          "bearing_span_mm": 136,
+          "shaft_mm": 60,
+          "wall_mm": 6
+        },
+        "wrist": {
+          "diameter_mm": 114,
+          "housing_length_mm": 142,
+          "bearing_span_mm": 94,
+          "shaft_mm": 41,
+          "wall_mm": 4.5
+        },
+        "upper_arm": {
+          "depth_mm": 154,
+          "width_mm": 138,
+          "wall_mm": 4.2,
+          "bulkheads": 4
+        },
+        "forearm": {
+          "depth_mm": 134,
+          "width_mm": 124,
+          "wall_mm": 3.6,
+          "bulkheads": 4
+        }
+      },
+      "metrics": {
+        "shoulder": {
+          "stress_mpa": 3.094702740606312,
+          "radial_reaction_n": 4556.399402680159,
+          "mass_kg": 3.7131438616944457
+        },
+        "elbow": {
+          "stress_mpa": 3.6831878479684623,
+          "radial_reaction_n": 3652.7469873553,
+          "mass_kg": 2.2640616307590475
+        },
+        "wrist": {
+          "stress_mpa": 2.4367767637258324,
+          "radial_reaction_n": 1456.9650857028103,
+          "mass_kg": 0.7718426623361063
+        },
+        "upper_arm": {
+          "stress_mpa": 5.16373911487073,
+          "mass_kg": 3.3266042549296073
+        },
+        "forearm": {
+          "stress_mpa": 6.915801121799927,
+          "mass_kg": 2.6635334716383987
+        }
+      },
+      "mass_kg": 12.739185881357606,
+      "relative_peak": 0.727574728757254,
+      "critical_component": "wrist",
+      "critical_metric": "radial_reaction_n",
+      "fits_mass_cap": true
+    },
+    {
+      "geometry": {
+        "shoulder": {
+          "diameter_mm": 227,
+          "housing_length_mm": 226,
+          "bearing_span_mm": 170,
+          "shaft_mm": 76,
+          "wall_mm": 8.8
+        },
+        "elbow": {
+          "diameter_mm": 187,
+          "housing_length_mm": 199,
+          "bearing_span_mm": 146,
+          "shaft_mm": 63,
+          "wall_mm": 7.8
+        },
+        "wrist": {
+          "diameter_mm": 120,
+          "housing_length_mm": 150,
+          "bearing_span_mm": 102,
+          "shaft_mm": 43,
+          "wall_mm": 6.3
+        },
+        "upper_arm": {
+          "depth_mm": 160,
+          "width_mm": 143,
+          "wall_mm": 6.0,
+          "bulkheads": 4
+        },
+        "forearm": {
+          "depth_mm": 143,
+          "width_mm": 129,
+          "wall_mm": 5.4,
+          "bulkheads": 4
+        }
+      },
+      "metrics": {
+        "shoulder": {
+          "stress_mpa": 2.2722814814681063,
+          "radial_reaction_n": 4234.771209549795,
+          "mass_kg": 4.972711149430219
+        },
+        "elbow": {
+          "stress_mpa": 2.6301443134401365,
+          "radial_reaction_n": 3402.5588375364437,
+          "mass_kg": 3.1999408155732882
+        },
+        "wrist": {
+          "stress_mpa": 1.6342805349427074,
+          "radial_reaction_n": 1374.0658632947466,
+          "mass_kg": 1.1701896641216158
+        },
+        "upper_arm": {
+          "stress_mpa": 3.47536416987818,
+          "mass_kg": 4.752002803669733
+        },
+        "forearm": {
+          "stress_mpa": 4.336756251251578,
+          "mass_kg": 4.032553753540371
+        }
+      },
+      "mass_kg": 18.127398186335228,
+      "relative_peak": 0.686176770872327,
+      "critical_component": "wrist",
+      "critical_metric": "radial_reaction_n",
+      "fits_mass_cap": false
+    }
+  ]
+}

@@ -1,315 +1,278 @@
-import { armCandidates, armSearch } from "./arm-search-model";
+import { armStudy } from "./arm-search-model";
 
 const tau = 2 * Math.PI;
-const shell = [153, 176, 175];
-const rim = [211, 225, 219];
-const inside = [56, 77, 81];
-const steel = [108, 139, 146];
-const iron = [64, 82, 87];
-const bronze = [207, 161, 94];
-
-const add = (a, b) => a.map((value, i) => value + b[i]);
-const sub = (a, b) => a.map((value, i) => value - b[i]);
-const scale = (a, factor) => a.map((value) => value * factor);
-const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
+const mm = 0.005;
+const steel = [127, 147, 155];
+const shell = [147, 172, 174];
+const edges = [194, 211, 211];
+const dark = [50, 66, 71];
+const bronze = [222, 167, 93];
+const add = (a, b) => a.map((x, i) => x + b[i]);
+const sub = (a, b) => a.map((x, i) => x - b[i]);
+const mul = (a, k) => a.map((x) => x * k);
+const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 const cross = (a, b) => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
+  a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0],
 ];
-const unit = (a) => scale(a, 1 / (Math.hypot(...a) || 1));
+const unit = (a) => mul(a, 1 / (Math.hypot(...a) || 1));
+const light = unit([-0.55, 0.86, 0.68]);
+const { shoulder, elbow, wrist, flange } = Object.fromEntries(
+  Object.entries(armStudy.hardpoints_mm).map(([name, point]) => [name, mul(point, mm)]),
+);
+const pivotAxis = [0, 0, 1];
+const rollAxis = unit(sub(flange, wrist));
 
-const camera = unit([0.30, 0.26, 1]);
-const right = unit(cross([0, 1, 0], camera));
-const up = cross(camera, right);
-const light = unit([-0.45, 0.88, 0.65]);
-
-function linkFrame(start, end) {
-  const axis = sub(end, start);
-  const length = Math.hypot(...axis);
-  const across = unit([-axis[1], axis[0], 0]);
-  return {
-    length,
-    at: (t, offset = 0, z = 0) => add(add(start, scale(axis, t)), [
-      across[0] * offset, across[1] * offset, z,
-    ]),
-  };
+function sectionFrame(start, end) {
+  const line = sub(end, start);
+  const side = unit(cross([0, 0, 1], line));
+  return (t, y = 0, z = 0) => add(add(start, mul(line, t)), [side[0] * y, side[1] * y, z]);
 }
 
-function armMesh(model, cutaway) {
+function cartridge(name, geometry) {
+  const center = { shoulder, elbow, wrist }[name];
+  const isWrist = name === "wrist";
+  const axis = isWrist ? rollAxis : pivotAxis;
+  const at = (position) => add(center, mul(axis, position));
+  const length = geometry.housing_length_mm * mm;
+  const span = geometry.bearing_span_mm * mm;
+  const end = isWrist ? Math.hypot(...sub(flange, wrist)) - 0.105 : length / 2;
+  const frontSeat = isWrist ? end - 0.08 : span / 2;
+  const radius = geometry.diameter_mm * mm / 2;
+  const inside = radius - geometry.wall_mm * mm;
+  const shaft = geometry.shaft_mm * mm / 2;
+  return { at, axis, start: end - length, end, frontSeat, rearSeat: frontSeat - span, radius, inside, shaft };
+}
+
+function makeMesh(geometry, cutaway) {
   const faces = [];
-  const face = (points, material) => faces.push({ points, material });
-
-  function join(a, b, material) {
-    for (let i = 0; i < a.length; i += 1) {
-      const next = (i + 1) % a.length;
-      face([a[i], a[next], b[next], b[i]], material);
-    }
+  const casing = [];
+  const mark = [];
+  function push(points, material, lattice = false) {
+    faces.push({ points, material, lattice });
   }
 
-  function block(frame, start, end, low, high, back, front, material) {
-    const ring = (t) => [
-      frame.at(t, low, back), frame.at(t, high, back),
-      frame.at(t, high, front), frame.at(t, low, front),
+  function box(at, a, b, bottom, top, back, front, material, lattice = false) {
+    const corners = (t) => [
+      at(t, bottom, back), at(t, top, back), at(t, top, front), at(t, bottom, front),
     ];
-    const a = ring(start);
-    const b = ring(end);
-    join(a, b, material);
-    face(a, material);
-    face(b, material);
+    const start = corners(a);
+    const end = corners(b);
+    for (let i = 0; i < start.length; i += 1) {
+      const j = (i + 1) % start.length;
+      push([start[i], start[j], end[j], end[i]], material, lattice);
+    }
+    push(start, material);
+    push(end, material);
   }
 
-  function tube(start, end, outer, bore, material, segments = 24) {
-    const axis = unit(sub(end, start));
-    const u = Math.abs(axis[2]) < 0.9 ? unit(cross(axis, [0, 0, 1])) : [1, 0, 0];
+  function sleeve(a, b, outer, inner, material, sector = {}) {
+    const { angle = 0, sweep = tau, lattice = false, segments = 24 } = sector;
+    const axis = unit(sub(b, a));
+    const u = Math.abs(axis[2]) > 0.95 ? [1, 0, 0] : unit(cross(axis, pivotAxis));
     const v = cross(axis, u);
-    const circle = (center, radius) => Array.from({ length: segments }, (_, i) => {
-      const angle = tau * i / segments;
-      return add(center, add(scale(u, radius * Math.cos(angle)), scale(v, radius * Math.sin(angle))));
-    });
-    const a = circle(start, outer);
-    const b = circle(end, outer);
-    join(a, b, material);
-    if (bore > 0) {
-      const innerA = circle(start, bore);
-      const innerB = circle(end, bore);
-      join(innerA, innerB, iron);
-      join(a, innerA, material);
-      join(b, innerB, material);
-    } else {
-      face(a, material);
-      face(b, material);
+    const point = (center, radius, p) =>
+      add(center, add(mul(u, radius * Math.cos(p)), mul(v, radius * Math.sin(p))));
+    for (let i = 0; i < segments; i += 1) {
+      const p = angle + sweep * i / segments;
+      const q = angle + sweep * (i + 1) / segments;
+      const a0 = point(a, outer, p), a1 = point(a, outer, q);
+      const b0 = point(b, outer, p), b1 = point(b, outer, q);
+      push([a0, a1, b1, b0], material, lattice);
+      if (inner > 0) {
+        const ai0 = point(a, inner, p), ai1 = point(a, inner, q);
+        const bi0 = point(b, inner, p), bi1 = point(b, inner, q);
+        push([ai0, ai1, bi1, bi0], dark);
+        push([a0, a1, ai1, ai0], material);
+        push([b0, b1, bi1, bi0], material);
+        if (sweep < tau && i === 0) push([a0, ai0, bi0, b0], edges);
+        if (sweep < tau && i === segments - 1) push([a1, ai1, bi1, b1], edges);
+      } else {
+        push([a0, a1, a], material);
+        push([b0, b1, b], material);
+      }
     }
   }
 
-  const shoulder = [0.05, 1.12, 0];
-  const elbow = [1.73, 3.32, 0];
-  const upper = linkFrame(shoulder, elbow);
-  const forearm = linkFrame([1.91, 3.25, 0], [4.21, 2.51, 0]);
-  const factor = forearm.length / armSearch.length;
-  const h = model.depth * factor / 2;
-  const w = armSearch.width * factor / 2;
-  const wall = model.wall * factor;
-  const lip = armSearch.bulkheadLip * factor;
+  function link(name, start, end, trimStart, trimEnd) {
+    const model = geometry[name];
+    const full = sectionFrame(start, end);
+    const at = (t, y, z) => full(trimStart + (1 - trimStart - trimEnd) * t, y, z);
+    const h = model.depth_mm * mm / 2;
+    const w = model.width_mm * mm / 2;
+    const gauge = model.wall_mm * mm;
+    const rib = 0.045;
+    const ribs = Array.from({ length: model.bulkheads }, (_, i) => (i + 1) / (1 + model.bulkheads));
+    const stations = [0, 0.09, ...ribs, 0.91, 1].sort((a, b) => a - b);
+    for (let i = 1; i < stations.length; i += 1) {
+      const a = stations[i - 1], b = stations[i];
+      box(at, a, b, -h, h, -w, -w + gauge, dark);
+      box(at, a, b, h - gauge, h, -w + gauge, w, shell, true);
+      box(at, a, b, -h, -h + gauge, -w + gauge, w, shell, true);
+      if (!cutaway || a < 0.09 || b > 0.91) {
+        box(at, a, b, -h + gauge, h - gauge, w - gauge, w, shell, true);
+      }
+    }
+    if (cutaway) {
+      for (const t of ribs) {
+        const a = t - 0.006, b = t + 0.006;
+        box(at, a, b, -h + gauge, h - gauge, -w + gauge, -w + gauge + rib, bronze);
+        box(at, a, b, h - gauge - rib, h - gauge, -w + gauge + rib, w - gauge, bronze);
+        box(at, a, b, -h + gauge, -h + gauge + rib, -w + gauge + rib, w - gauge, bronze);
+        box(at, a, b, -h + gauge + rib, h - gauge - rib, w - gauge - rib, w - gauge, bronze);
+      }
+    }
+    casing.push([at(0, h, w), at(1, h, w)], [at(0, -h, w), at(1, -h, w)]);
+  }
 
-  // Base, shoulder and fixed upper link.
-  tube([0, 0.04, 0], [0, 0.19, 0], 0.79, 0, iron, 32);
-  tube([0, 0.19, 0], [0, 0.64, 0], 0.61, 0, steel, 32);
-  tube([0, 0.62, 0], [0, 0.77, 0], 0.64, 0, shell, 32);
-  const riser = linkFrame([0, 0.58, 0], shoulder);
-  block(riser, 0, 1, -0.37, 0.37, -0.45, 0.45, shell);
+  const shoulderPack = cartridge("shoulder", geometry.shoulder);
+  const elbowPack = cartridge("elbow", geometry.elbow);
+  const wristPack = cartridge("wrist", geometry.wrist);
+  const vertical = sectionFrame([0, 0.47, 0], shoulder);
+  // The mounting plinth and bolt pattern stay fixed while the shoulder cheeks grow.
+  sleeve([0, 0.015, 0], [0, 0.15, 0], 0.77, 0, dark);
+  sleeve([0, 0.15, 0], [0, 0.47, 0], 0.62, 0, steel);
+  sleeve([0, 0.45, 0], [0, 0.51, 0], 0.67, 0, edges);
   for (let i = 0; i < 6; i += 1) {
     const angle = i * tau / 6;
-    const x = 0.69 * Math.cos(angle);
-    const z = 0.69 * Math.sin(angle);
-    tube([x, 0.18, z], [x, 0.22, z], 0.043, 0, rim, 6);
+    const x = 0.70 * Math.cos(angle), z = 0.70 * Math.sin(angle);
+    sleeve([x, 0.15, z], [x, 0.185, z], 0.043, 0, edges, { segments: 6 });
   }
-  tube([shoulder[0], shoulder[1], -0.59], [shoulder[0], shoulder[1], 0.60], 0.52, 0, iron);
-  const upperRing = (t, halfHeight, halfWidth) => [
-    upper.at(t, -halfHeight * 0.78, -halfWidth), upper.at(t, halfHeight * 0.78, -halfWidth),
-    upper.at(t, halfHeight, -halfWidth * 0.68), upper.at(t, halfHeight, halfWidth * 0.68),
-    upper.at(t, halfHeight * 0.78, halfWidth), upper.at(t, -halfHeight * 0.78, halfWidth),
-    upper.at(t, -halfHeight, halfWidth * 0.68), upper.at(t, -halfHeight, -halfWidth * 0.68),
-  ];
-  const start = upperRing(0.04, 0.40, 0.46);
-  const mid = upperRing(0.48, 0.35, 0.38);
-  const neck = upperRing(0.81, 0.29, 0.37);
-  join(start, mid, shell);
-  join(mid, neck, shell);
-  face(neck, rim);
-  tube([shoulder[0], shoulder[1], 0.52], [shoulder[0], shoulder[1], 0.65], 0.44, 0, rim);
-  tube([shoulder[0], shoulder[1], 0.65], [shoulder[0], shoulder[1], 0.69], 0.33, 0, iron);
-
-  // Fork cheeks, two bearing seats and the driven hub between them.
-  const elbowAxis = (z) => [elbow[0], elbow[1], z];
-  for (const side of [-1, 1]) {
-    const z0 = side * 0.39;
-    const z1 = side * 0.53;
-    block(upper, 0.73, 0.88, -0.28, 0.28, Math.min(z0, z1), Math.max(z0, z1), shell);
-    tube(elbowAxis(z0), elbowAxis(z1), 0.39, 0.30, shell);
-    tube(elbowAxis(z0 + side * 0.02), elbowAxis(z1 + side * 0.018), 0.298, 0.21, cutaway ? bronze : iron);
+  for (const seat of [shoulderPack.rearSeat, shoulderPack.frontSeat]) {
+    box(vertical, 0, 0.82, -shoulderPack.radius * 0.57, shoulderPack.radius * 0.57,
+      Math.min(seat, 0) - 0.05, Math.max(seat, 0) + 0.05, shell, true);
   }
-  tube(elbowAxis(-0.44), elbowAxis(0.46), 0.20, 0, steel);
-  tube(elbowAxis(-0.36), elbowAxis(0.37), 0.33, 0.21, iron);
-  tube(elbowAxis(0.52), elbowAxis(0.58), cutaway ? 0.20 : 0.36, 0, rim);
-  tube(elbowAxis(-0.63), elbowAxis(-0.54), 0.31, 0, iron);
 
-  // Remesh the shell at the bulkheads and the inspection-window edges.
-  const bulkheadStations = Array.from({ length: model.bulkheads }, (_, i) => (i + 1) / (model.bulkheads + 1));
-  const subdivisions = Array.from({ length: 13 }, (_, i) => i / 12);
-  const stations = [...new Set([...subdivisions, ...bulkheadStations])].sort((a, b) => a - b);
-  const openStart = 1 / 12;
-  const openEnd = 11 / 12;
-  const exposed = (a, b) => cutaway && a >= openStart && b <= openEnd;
-  for (let i = 1; i < stations.length; i += 1) {
-    const a = stations[i - 1];
-    const b = stations[i];
-    block(forearm, a, b, -h, h, -w, -w + wall, inside);
-    block(forearm, a, b, h - wall, h, -w + wall, w - wall, shell);
-    block(forearm, a, b, -h, -h + wall, -w + wall, w - wall, shell);
-    if (!exposed(a, b)) {
-      block(forearm, a, b, -h, h, w - wall, w, shell);
-    } else {
-      block(forearm, a, b, h - wall, h, w - wall, w, rim);
-      block(forearm, a, b, -h, -h + wall, w - wall, w, rim);
+  link("upper_arm", shoulder, elbow, 0.12, 0.13);
+  link("forearm", elbow, wrist, 0.10, 0.06);
+  const upper = sectionFrame(shoulder, elbow);
+  // The two elbow cheeks follow their bearing seats and leave the hub between them.
+  for (const seat of [elbowPack.rearSeat, elbowPack.frontSeat]) {
+    box(upper, 0.78, 0.94, -elbowPack.radius * 0.62, elbowPack.radius * 0.62,
+      seat - 0.065, seat + 0.065, shell, true);
+  }
+
+  for (const [name, pack] of Object.entries({ shoulder: shoulderPack, elbow: elbowPack, wrist: wristPack })) {
+    const { at, start, end, frontSeat, rearSeat, radius, inside, shaft } = pack;
+    const isWrist = name === "wrist";
+    const sector = cutaway
+      ? { angle: isWrist ? 0.13 : 0.48, sweep: isWrist ? 3.30 : 4.55, lattice: true }
+      : { lattice: true };
+    sleeve(at(start), at(end), radius, inside, shell, sector);
+    if (cutaway) {
+      const shellWidth = geometry[name].wall_mm * mm;
+      const seatWidth = Math.min(0.04, shellWidth);
+      for (const position of [rearSeat, frontSeat]) {
+        sleeve(at(position - seatWidth), at(position + seatWidth), inside, shaft + 0.008, bronze);
+      }
+      sleeve(at(start - 0.03), at(end + 0.09), shaft, isWrist ? shaft * 0.55 : 0, steel);
     }
-  }
-  if (cutaway) {
-    const thickness = armSearch.bulkheadThickness / armSearch.length;
-    for (const t of bulkheadStations) {
-      const a = t - thickness / 2;
-      const b = t + thickness / 2;
-      block(forearm, a, b, -h + wall, h - wall, -w + wall, -w + wall + lip, bronze);
-      block(forearm, a, b, h - wall - lip, h - wall, -w + wall + lip, w - wall, bronze);
-      block(forearm, a, b, -h + wall, -h + wall + lip, -w + wall + lip, w - wall, bronze);
-      block(forearm, a, b, -h + wall + lip, h - wall - lip, w - wall - lip, w - wall, bronze);
+    if (!isWrist) {
+      const cap = cutaway ? shaft * 1.12 : radius * 0.86;
+      sleeve(at(end), at(end + 0.045), cap, 0, edges);
     }
-    tube(forearm.at(0.025, -0.04, -0.12), forearm.at(1.04, -0.04, -0.12), 0.027, 0, steel, 8);
+    mark.push({ name });
   }
 
-  // Wrist roll cartridge: hollow spindle on two axially separated bearings.
-  tube(forearm.at(0.975), forearm.at(1.36), 0.116, 0.070, steel);
-  for (const t of [1.045, 1.24]) {
-    tube(forearm.at(t - 0.024), forearm.at(t + 0.024), 0.212, 0.118, iron);
-    tube(forearm.at(t - 0.025), forearm.at(t + 0.025), 0.181, 0.121, bronze);
-  }
-  if (cutaway) {
-    // Keep the back of the housing so both bearing seats have a load path.
-    for (let i = 0; i < 12; i += 1) {
-      const a = Math.PI * (1 + i / 12);
-      const b = Math.PI * (1 + (i + 1) / 12);
-      const wallPoint = (t, angle) => forearm.at(t, 0.242 * Math.cos(angle), 0.242 * Math.sin(angle));
-      face([wallPoint(0.99, a), wallPoint(0.99, b), wallPoint(1.31, b), wallPoint(1.31, a)], shell);
-    }
-  } else {
-    tube(forearm.at(0.99), forearm.at(1.31), 0.242, 0.218, shell);
-  }
-  tube(forearm.at(1.31), forearm.at(1.38), 0.188, 0.074, rim);
-  tube(forearm.at(1.37), forearm.at(1.43), 0.124, 0.069, iron);
-
-  const top = (t, z = w) => forearm.at(t, h, z);
-  const bottom = (t) => forearm.at(t, -h, w);
-  const meshPanels = [];
-  for (let i = 1; i < stations.length; i += 1) {
-    const a = stations[i - 1];
-    const b = stations[i];
-    meshPanels.push([top(a), top(a, -w), top(b, -w), top(b)]);
-    if (!exposed(a, b)) meshPanels.push([top(a), bottom(a), bottom(b), top(b)]);
-  }
-
-  const baseDepth = armCandidates[0].depth * factor / 2;
-  const frontProfile = (halfDepth, z = w) => [
-    forearm.at(0, halfDepth, z), forearm.at(1, halfDepth, z),
-    forearm.at(1, -halfDepth, z), forearm.at(0, -halfDepth, z),
-  ];
-
-  return {
-    faces,
-    meshPanels,
-    profile: frontProfile(h),
-    baseline: frontProfile(baseDepth),
-    markers: [
-      { point: elbowAxis(0.42), offset: [-0.27, -0.64] },
-      { point: forearm.at(0.53, h * 0.72, w), offset: [0.10, -0.63] },
-      { point: forearm.at(1.22, 0.07, 0.12), offset: [0.15, 0.63] },
-    ],
-  };
+  // This flange stays fixed in space with the wrist-roll axis.
+  sleeve(add(flange, mul(rollAxis, -0.105)), flange, 0.195, 0.059, edges);
+  return { faces, casing, mark };
 }
 
-export function drawArmSearch(ctx, width, height, model, cutaway, showMesh) {
-  const size = Math.min(width / 6.55, height / 4.74);
-  const centerX = width / 2 - 2.02 * size;
-  const centerY = height / 2 + 1.62 * size;
-  const project = (p) => [centerX + dot(p, right) * size, centerY - dot(p, up) * size];
+function guidePath(ctx, project, points, close = false) {
+  ctx.beginPath();
+  ctx.moveTo(...project(points[0]));
+  for (const point of points.slice(1)) ctx.lineTo(...project(point));
+  if (close) ctx.closePath();
+  ctx.stroke();
+}
+
+export function drawArmSearch(ctx, width, height, model, cutaway, showMesh, focus) {
+  const full = focus === "arm";
+  const centers = { shoulder, elbow, wrist };
+  const target = full ? [1.84, 1.51, 0] : centers[focus];
+  const camera = unit(full ? [0.27, 0.24, 1] : [0.55, 0.28, 1]);
+  const right = unit(cross([0, 1, 0], camera));
+  const up = cross(camera, right);
+  const size = full ? Math.min(width / 5.95, height / 4.2) :
+    Math.min(width / 2.25, height / 1.88);
+  const project = (p) => [
+    width / 2 + dot(sub(p, target), right) * size,
+    height / 2 - dot(sub(p, target), up) * size,
+  ];
   ctx.clearRect(0, 0, width, height);
 
-  const ground = project([0, 0, 0]);
-  const shadow = ctx.createRadialGradient(ground[0], ground[1], 0, ground[0], ground[1], size * 1.2);
-  shadow.addColorStop(0, "rgba(0,0,0,.62)");
-  shadow.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.save();
-  ctx.translate(...ground);
-  ctx.scale(1, 0.34);
-  ctx.translate(-ground[0], -ground[1]);
-  ctx.fillStyle = shadow;
-  ctx.fillRect(ground[0] - size * 1.3, ground[1] - size * 1.3, size * 2.6, size * 2.6);
-  ctx.restore();
-
-  const { faces, meshPanels, profile, baseline, markers } = armMesh(model, cutaway);
-  const ranked = faces.map(({ points, material }) => ({
-    points, material, depth: points.reduce((sum, p) => sum + dot(p, camera), 0) / points.length,
-  })).sort((a, b) => a.depth - b.depth);
-
-  for (const { points, material } of ranked) {
+  const { faces, casing, mark } = makeMesh(model.geometry, cutaway);
+  for (const face of faces) {
+    face.depth = face.points.reduce((sum, p) => sum + dot(p, camera), 0) / face.points.length;
+  }
+  faces.sort((a, b) => a.depth - b.depth);
+  for (const { points, material, lattice } of faces) {
     const [a, b, c] = points;
     let normal = unit(cross(sub(b, a), sub(c, a)));
-    if (dot(normal, camera) < 0) normal = scale(normal, -1);
-    const lighting = 0.40 + 0.61 * Math.max(0, dot(normal, light));
-    const color = material.map((channel) => Math.round(channel * lighting));
+    if (dot(normal, camera) < 0) normal = mul(normal, -1);
+    const shading = 0.38 + 0.66 * Math.max(0, dot(normal, light));
+    const color = material.map((channel) => Math.min(255, Math.round(channel * shading)));
     ctx.fillStyle = "rgb(" + color.join(" ") + ")";
     ctx.strokeStyle = ctx.fillStyle;
-    ctx.lineWidth = 0.48;
+    ctx.lineWidth = 0.55;
     ctx.beginPath();
     ctx.moveTo(...project(a));
     for (const point of points.slice(1)) ctx.lineTo(...project(point));
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+    if (lattice && showMesh) {
+      ctx.strokeStyle = "rgba(24, 58, 61, .48)";
+      ctx.stroke();
+      guidePath(ctx, project, [a, c]);
+    }
   }
 
   if (showMesh) {
+    ctx.lineWidth = 0.85;
+    ctx.strokeStyle = "#a2ccc6";
+    for (const path of casing) guidePath(ctx, project, path);
     ctx.save();
-    const wire = (points, close = false) => {
-      ctx.beginPath();
-      ctx.moveTo(...project(points[0]));
-      for (const point of points.slice(1)) ctx.lineTo(...project(point));
-      if (close) ctx.closePath();
-      ctx.stroke();
-    };
-
-    ctx.strokeStyle = "rgba(34, 77, 77, .88)";
-    ctx.lineWidth = 0.9;
-    for (const panel of meshPanels) {
-      wire(panel, true);
-      wire([panel[0], panel[2]]);
-    }
-
-    ctx.strokeStyle = "#9fd3c7";
-    ctx.lineWidth = 1.2;
-    // Guide both live shell edges without covering the bearings at either end.
-    wire(profile.slice(0, 2));
-    wire(profile.slice(2));
-
-    if (Math.abs(model.depth - armCandidates[0].depth) > 0.0005) {
-      ctx.strokeStyle = "#dfb779";
-      ctx.setLineDash([4, 4]);
-      wire(baseline.slice(0, 2));
-      wire(baseline.slice(2));
+    ctx.strokeStyle = "#e6bc7d";
+    ctx.setLineDash([4, 4]);
+    for (const { name } of mark.filter(({ name }) => full || name === focus)) {
+      const baseline = armStudy.candidates[0].geometry[name];
+      if (model.geometry[name].diameter_mm === baseline.diameter_mm) continue;
+      const former = cartridge(name, baseline);
+      const plane = former.at(former.end);
+      const radial = name === "wrist" ? unit(cross(pivotAxis, rollAxis)) : [1, 0, 0];
+      const tangent = cross(former.axis, radial);
+      const path = Array.from({ length: 41 }, (_, i) => {
+        const t = tau * i / 40;
+        return add(plane, add(mul(radial, former.radius * Math.cos(t)), mul(tangent, former.radius * Math.sin(t))));
+      });
+      guidePath(ctx, project, path);
     }
     ctx.restore();
   }
 
-  if (!cutaway) return;
-
-  markers.forEach(({ point, offset }, i) => {
-    const [x, y] = project(point);
-    const lx = x + offset[0] * size;
-    const ly = y + offset[1] * size;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(lx, ly);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = "#b8a485";
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(lx, ly, 8.5, 0, tau);
-    ctx.fillStyle = "#202a2c";
-    ctx.fill();
-    ctx.stroke();
-    ctx.font = "600 10px ui-monospace, monospace";
-    ctx.fillStyle = "#f5dbaf";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(String(i + 1), lx, ly + 0.5);
-  });
+  if (full) {
+    const offsets = [[-0.51, 0.36], [-0.40, 0.52], [0.40, -0.17]];
+    mark.forEach(({ name }, i) => {
+      const center = centers[name];
+      const [x, y] = project(center);
+      const [lx, ly] = project(add(center, [...offsets[i], 0]));
+      ctx.strokeStyle = "#d8b882";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(lx, ly);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(lx, ly, 8.5, 0, tau);
+      ctx.fillStyle = "#233034";
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = "600 10px ui-monospace, monospace";
+      ctx.fillStyle = "#f7dfb8";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(i + 1), lx, ly + 0.5);
+    });
+  }
 }

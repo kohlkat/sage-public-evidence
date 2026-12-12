@@ -31,6 +31,7 @@ const requiredFiles = [
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
   "data/SHA256SUMS.txt",
+  "data/sage-public-arm-geometry-study-v1.json",
   "media/sage-isaac-capture-manifest-v4.json",
   "media/sage-simulation-replay-captions-v4.vtt",
   "media/sage-simulation-replay-manifest-v4.json",
@@ -1048,6 +1049,18 @@ for (const line of checksumLines) {
     `Public simulation checksum mismatch: ${fileName || "unknown file"}.`,
   );
 }
+
+const armStudyFile = "sage-public-arm-geometry-study-v1.json";
+const exportedArmStudy = read("data/" + armStudyFile);
+const armStudy = JSON.parse(exportedArmStudy);
+assert(
+  sha256(exportedArmStudy) === sha256(fs.readFileSync(path.join(sourceDataDirectory, armStudyFile))) &&
+    armStudy.schema === "sage-public-arm-geometry-study/v1" &&
+    armStudy.evidence_class === "SIMULATED" &&
+    armStudy.physical_authority === "non-actuating" &&
+    armStudy.candidates[armStudy.best_index]?.fits_mass_cap === true,
+  "The exported fixed-pose arm study must match the synthetic SAGE record.",
+);
 
 const publicText = [
   home,
