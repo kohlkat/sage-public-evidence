@@ -5,6 +5,7 @@ import { SageMark } from "./site-chrome";
 import { ReplayStage } from "./replay-stage";
 import { PlanComparison } from "./plan-comparison";
 import { FleetTransfer } from "./fleet-transfer";
+import { CutCycle } from "./cut-cycle";
 import styles from "./exhibit.module.css";
 
 const structuredData = {
@@ -107,22 +108,12 @@ export default function Home() {
       </header>
 
       <ReplayStage>
-        <section className={styles.factory} id="factory" aria-labelledby="factory-heading">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.kicker}>PROPOSED · SIMULATED</p>
-              <h2 id="factory-heading">From cell to shared model</h2>
-            </div>
-            <a className={styles.textLink} href="/media/sage-warehouse-fleet-manifest-v1.json" download>Capture record <span aria-hidden="true">↓</span></a>
-          </div>
-          <div className={styles.factoryFlow} aria-label="Proposed data path">
-            <div><strong>Robot and CNC cells</strong><span>Load, vibration and joint state</span></div>
-            <span aria-hidden="true">→</span>
-            <div><strong>Cell edge NPUs</strong><span>Local feature windows</span></div>
-            <span aria-hidden="true">→</span>
-            <div><strong>SAGE sensor fusion</strong><span>Cross-cell comparison</span></div>
-          </div>
-          <FleetTransfer />
+        <section className={styles.factory} id="factory" aria-label="Factory · PROPOSED · SIMULATED">
+          <CutCycle />
+          <details className={styles.fleetDetails}>
+            <summary>Six-cell fleet transfer benchmark</summary>
+            <FleetTransfer />
+          </details>
         </section>
       </ReplayStage>
       <PlanComparison study={{

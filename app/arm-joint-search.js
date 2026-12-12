@@ -170,12 +170,29 @@ function JointBench({ record, linkData }) {
   const [active, setActive] = useState(record.selections.balanced);
   const [joint, setJoint] = useState("elbow");
   const [mode, setMode] = useState("section");
-  const [cut, setCut] = useState("worst");
+  const [requested] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const operation = params.get("cut");
+    const sample = params.has("sample") ? Number(params.get("sample")) : -1;
+    return { cut: Object.hasOwn(cuts, operation) ? operation : "worst", sample: Number.isInteger(sample) && sample >= 0 ? sample : -1 };
+  });
+  const [cut, setCut] = useState(requested.cut);
   const index = record.pareto.findIndex(({ id }) => id === active);
   const result = record.pareto[index];
   const pack = record.packages[result.package_ids[joint]];
   const operation = cut === "worst" ? result.peak_operation : cut;
   const response = result.operations[operation];
+  const sample = cut === requested.cut ? requested.sample : -1;
+  const force = linkData?.operations.find(({ id }) => id === operation)?.forces_n[sample];
+  const structure = linkData?.designs.find(({ id }) => id === result.link_design)?.results
+    .find(({ operation: name }) => name === operation)?.flange_displacement_mm[sample];
+  const exact = force && structure && cut !== "worst";
+  const total = exact ? result.total_flange_compliance_mm_per_n.map((row) =>
+    row.reduce((value, coefficient, axis) => value + coefficient * force[axis], 0)) : null;
+  const displayed = total ? {
+    total: Math.hypot(...total), structure: Math.hypot(...structure),
+    joints: Math.hypot(...total.map((value, axis) => value - structure[axis])),
+  } : { total: response.peak_mm, structure: response.peak_structure_mm, joints: response.peak_joints_mm };
 
   function choose(id) {
     const next = record.pareto.find((layout) => layout.id === id);
@@ -302,14 +319,13 @@ function JointBench({ record, linkData }) {
               ))}
             </select>
           </label>
-          <div className={styles.peak}>
+          <div className={styles.peak} data-load-sample={exact ? sample : undefined}>
             <div>
-              <span>{cuts[operation]} peak</span>
-              <strong>{formatMicrons(response.peak_mm)}</strong>
+              <span>{cuts[operation]} {exact ? `· sample ${sample + 1}` : "peak"}</span>
+              <strong>{formatMicrons(displayed.total)}</strong>
             </div>
             <p>
-              At that sample: links {formatMicrons(response.peak_structure_mm)}{" "}
-              · joints {formatMicrons(response.peak_joints_mm)}
+              Links {formatMicrons(displayed.structure)}{" "}· joints {formatMicrons(displayed.joints)}
             </p>
           </div>
         </div>

@@ -479,25 +479,9 @@
   text-underline-offset: 4px;
 }
 
-.factoryFlow {
-  display: flex;
-  align-items: stretch;
-  border-block: 1px solid var(--line);
-  min-width: 0;
-}
-
-.factoryFlow div { flex: 1; padding: 17px 12px 17px 0; }
-.factoryFlow > span { align-self: center; padding-right: clamp(12px, 3vw, 30px); color: var(--accent); }
-.factoryFlow strong, .factoryFlow div span { display: block; }
-.factoryFlow strong { font-size: 15px; }
-.factoryFlow div span { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.fleetDetails { margin-top: 18px; border-bottom: 1px solid var(--line); }
+.fleetDetails summary { cursor: pointer; padding: 11px 0 14px; color: var(--accent); font-size: 13px; }
 @media (max-width: 590px) {
-  .factory .sectionHeading h2 { font-size: clamp(28px, 7.2vw, 46px); }
-  .factory .sectionHeading { gap: 12px; }
   .factoryChapters { gap: 3px; }
   .factoryChapters button { padding-inline: 6px; font-size: 11px; }
-  .factoryFlow strong { font-size: 12px; }
-  .factoryFlow div span { font-size: 11px; }
-  .factoryFlow div { padding: 14px 6px 14px 0; }
-  .factoryFlow > span { padding-right: 6px; }
 }

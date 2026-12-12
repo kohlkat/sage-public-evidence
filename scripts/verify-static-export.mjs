@@ -32,6 +32,7 @@ const requiredFiles = [
   "data/sage-public-fusion-worldsim-v1.json",
   "data/sage-public-fleet-transfer-v1.json",
   "data/sage-public-fleet-online-v1.json",
+  "data/sage-public-cut-cycle-learning-v1.json",
   "data/sage-public-distributed-learning-v1.json",
   "data/sage-public-distributed-learning-v2.json",
   "data/sage-public-distributed-learning-v3.json",
@@ -1171,6 +1172,70 @@ const armCapture = JSON.parse(read("media/sage-whole-arm-gpu-capture-v1.json"));
 const gpuArmSolve = JSON.parse(read("data/sage-public-whole-arm-topology-v1.json"));
 const cuttingLoadText = read("data/sage-public-arm-cutting-loads-v1.json");
 const cuttingLoads = JSON.parse(cuttingLoadText);
+const cutCyclePath = "data/sage-public-cut-cycle-learning-v1.json";
+const cutCycle = JSON.parse(read(cutCyclePath));
+const cycle = cutCycle.representative;
+const cycleForecasts = ["persistence", "phase", "loadModel", "equalBlend", "adaptive", "feedbackEma"];
+const forceSamples = cuttingLoads.operations.flatMap(({ parameters, samples_n }) =>
+  samples_n.map((forceN, sample) => ({ operation: parameters.id, sample, forceN })));
+assert(
+  home.includes('id="cut-cycle"') && home.includes(`/${cutCyclePath}`) &&
+    cutCycle.schema === "sage-public-cut-cycle-learning/v1" && cutCycle.evidenceClass === "SIMULATED" &&
+    cutCycle.physicalAuthority === "non-actuating" && cutCycle.observedSampleCount === 0 &&
+    cutCycle.hashes.sourceLoadsSha256 === sha256(cuttingLoadText) &&
+    cutCycle.hashes.traceSha256 === sha256(JSON.stringify(cycle.rows)) &&
+    cutCycle.observation.unit === "g RMS" && cutCycle.reviewThreshold.unit === "g RMS" &&
+    cutCycle.reviewThreshold.value > 0 && cycle.rows.length === forceSamples.length &&
+    cycle.rows[cycle.shiftTick]?.operation === "slot-clearing" &&
+    JSON.stringify(cutCycle.caseIds) === JSON.stringify(cuttingLoads.cases.map(({ id }) => id)) &&
+    cuttingLoads.cases.every(({ id, operation, sample, force_n }, index) => {
+      const external = cutCycle.cases[index];
+      return external?.id === id && external.operation === operation && external.sample === sample &&
+        JSON.stringify(external.forceN) === JSON.stringify(force_n);
+    }),
+  "The simulated cut cycle must reference the same reviewed force trace and six source cases as the arm study.",
+);
+const cycleSeen = new Set();
+const cycleLosses = Object.fromEntries(cycleForecasts.map((key) => [key, 0]));
+const cycleCounts = { matched: 0, duplicate: 0, invalid: 0, noForecast: 0, dropped: 0 };
+function verifyCycleDelivery(event, tick) {
+  const target = cycle.rows[event.sourceTick];
+  assert(target && event.arrivalTick === tick && target.tick <= tick &&
+    event.operation === target.operation && event.sample === target.sample,
+  "Cycle delivery must retain its source identity and actual arrival tick.");
+  const status = cycleSeen.has(target.tick) ? "duplicate" : !event.valid ? "invalid" :
+    target.forecasts.phase === null ? "noForecast" : "matched";
+  assert(event.status === status, "Cycle feedback status must follow source identity, quality, and prior forecast availability.");
+  cycleSeen.add(target.tick);
+  cycleCounts[status]++;
+  if (status !== "matched") return;
+  assert(Number.isFinite(event.value), "Matched cycle feedback must be a finite observation.");
+  for (const key of cycleForecasts) cycleLosses[key] += (target.forecasts[key] - event.value) ** 2;
+}
+for (const [tick, row] of cycle.rows.entries()) {
+  const { operation, sample, forceN } = forceSamples[tick];
+  const caseIds = cuttingLoads.cases.filter((item) => item.operation === operation && item.sample === sample).map(({ id }) => id);
+  assert(row.tick === tick && row.operation === operation && row.sample === sample &&
+    JSON.stringify(row.forceN) === JSON.stringify(forceN) && JSON.stringify(row.caseIds) === JSON.stringify(caseIds) &&
+    row.matchesBeforeIssue === cycleCounts.matched && row.loadWeight >= 0 && row.loadWeight <= 1 &&
+    cycleForecasts.every((key) => row.forecasts[key] === null || Number.isFinite(row.forecasts[key])),
+  "The cycle must issue at the exact reviewed arm sample before applying that tick’s sensor deliveries.");
+  for (const event of row.deliveries) verifyCycleDelivery(event, tick);
+}
+for (const event of cycle.tailDeliveries) {
+  assert(event.arrivalTick >= cycle.rows.length, "Tail feedback must arrive after the final cut sample.");
+  verifyCycleDelivery(event, event.arrivalTick);
+}
+cycleCounts.dropped = cycle.rows.length - cycleSeen.size;
+assert(
+  cycle.score.targets === cycle.rows.length && cycle.score.matched === cycleCounts.matched &&
+    Object.entries(cycleCounts).every(([key, count]) => cycle.score.feedback[key] === count) &&
+    cycleForecasts.every((key) => Math.abs(cycle.score.rmse[key] - Math.sqrt(cycleLosses[key] / cycleCounts.matched)) < 0.000002) &&
+    cutCycle.aggregate.targets === cycle.rows.length * cutCycle.holdoutEpisodes &&
+    cutCycle.aggregate.matched === cutCycle.byRegime.beforeShift.matched + cutCycle.byRegime.afterShift.matched &&
+    cycleForecasts.every((key) => Number.isFinite(cutCycle.aggregate.rmse[key]) && Number.isFinite(cutCycle.byRegime.afterShift.rmse[key])),
+  "Cycle forecast scores must use the same matched delivery targets for all methods.",
+);
 assert(
   armCapture.schema === "sage-public-whole-arm-gpu-capture/v1" &&
     armCapture.evidence_class === "SIMULATED" &&

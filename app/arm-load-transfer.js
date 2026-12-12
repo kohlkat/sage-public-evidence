@@ -23,7 +23,7 @@ function measure(canvas) {
   return { width, height };
 }
 
-function Mesh({ design, color, hardpoints, force, camera, sampleDisplacement, material }) {
+export function ArmDesignMesh({ design, color, hardpoints, force, camera, sampleDisplacement, material }) {
   const ref = useRef(null);
   const stage = useRef(null);
   const renderer = useRef(null);
@@ -143,10 +143,22 @@ function peakSample(record, id) {
   return result.compliance_n_mm.indexOf(Math.max(...result.compliance_n_mm));
 }
 
+function initialLoad(record) {
+  const params = new URLSearchParams(window.location.search);
+  const operation = record.operations.find(({ id }) => id === params.get("cut")) ?? record.operations.find(({ id }) => id === "wall-finishing");
+  const rawSample = params.get("sample");
+  const sample = rawSample === null ? -1 : Number(rawSample);
+  return {
+    operation: operation.id,
+    sample: Number.isInteger(sample) && sample >= 0 && sample < operation.forces_n.length ? sample : peakSample(record, operation.id),
+  };
+}
+
 function Comparison({ record }) {
-  const [operationId, setOperationId] = useState("wall-finishing");
+  const [initial] = useState(() => initialLoad(record));
+  const [operationId, setOperationId] = useState(initial.operation);
   const [camera, setCamera] = useState("oblique");
-  const [sample, setSample] = useState(() => peakSample(record, "wall-finishing"));
+  const [sample, setSample] = useState(initial.sample);
   const [playing, setPlaying] = useState(false);
   const operation = record.operations.find(({ id }) => id === operationId);
   const { forces_n: forces } = operation;
@@ -173,7 +185,7 @@ function Comparison({ record }) {
         </div>
       </div>
       <div className={styles.meshPair}>
-        {record.designs.map((design, i) => <Mesh key={design.id} design={design} color={palette[i]} hardpoints={record.hardpoints_mm} force={force} camera={camera} sampleDisplacement={values[i][sample]} material={traces[i]} />)}
+        {record.designs.map((design, i) => <ArmDesignMesh key={design.id} design={design} color={palette[i]} hardpoints={record.hardpoints_mm} force={force} camera={camera} sampleDisplacement={values[i][sample]} material={traces[i]} />)}
       </div>
       <div className={styles.traceArea}>
         <div className={styles.traceHeader}>
