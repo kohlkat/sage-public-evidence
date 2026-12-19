@@ -1,0 +1,476 @@
+{
+  "schema": "sage-codesign-validation/v1",
+  "title": "Days 31-90 arm and cutter co-design validation (checkpoint)",
+  "recordedOn": "2026-12-18",
+  "evidenceClass": "SIMULATED ONLY",
+  "observedSampleCount": 0,
+  "physicalAuthority": "NONE",
+  "decision": "HOLD",
+  "surrogateExpansion": "BLOCKED",
+  "promoted": false,
+  "summary": "Joint optimization of arm housing, joint interface and cutter did not beat optimizing the arm and cutter separately by the required margin on held-out synthetic histories. Modelling compliance at the housing-to-cartridge interface changed which design ranked first. The result is held for review; nothing was promoted and no physical claim is made.",
+  "design": {
+    "splits": {
+      "cal": 8,
+      "held_out": 24,
+      "train": 24
+    },
+    "families": [
+      "edge_entry",
+      "interrupted_boss_exit",
+      "pocket_corner",
+      "slot_clearing",
+      "thin_rib_contour",
+      "wall_finishing"
+    ],
+    "unseenHeldOutFamilies": [
+      "thin_rib_contour",
+      "interrupted_boss_exit"
+    ],
+    "unseenHeldOutPoses": [
+      "extended_reach",
+      "high_overhead",
+      "yawed_3d"
+    ],
+    "unseenHeldOutMaterial": "Ti6Al4V",
+    "candidatePackages": 40,
+    "referenceSolver": "Independent fine mesh (8 mm), third-order quadrature, fixed 24 mm smoothing radius, compliant housing-to-cartridge interface",
+    "metric": "Mean over held-out histories of per-history P95 dynamic tool-point displacement (um); lower is better",
+    "equalConstraints": "Equal material volume and equal material-removal duty across candidate packages"
+  },
+  "policiesIndependentReference": {
+    "fixed_alternate": {
+      "packageId": "h_alternate_clocked__c4_baseline",
+      "meanDynamicP95Um": 8364.854,
+      "medianDynamicP95Um": 8557.548,
+      "worstDynamicP95Um": 13312.503,
+      "meanStaticP95Um": 12265.287,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 4341.47
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 8936.958
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 8625.322
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 7875.136
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 9562.821
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 9077.349
+        }
+      }
+    },
+    "fixed_baseline": {
+      "packageId": "h_baseline__c4_baseline",
+      "meanDynamicP95Um": 8670.731,
+      "medianDynamicP95Um": 8768.763,
+      "worstDynamicP95Um": 12764.528,
+      "meanStaticP95Um": 12604.098,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 4342.104
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 9175.881
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 9251.754
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 8505.915
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 9820.298
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 9273.719
+        }
+      }
+    },
+    "independent_opt": {
+      "packageId": "h_alternate_clocked__c2_slotting",
+      "meanDynamicP95Um": 6627.456,
+      "medianDynamicP95Um": 6724.096,
+      "worstDynamicP95Um": 10084.463,
+      "meanStaticP95Um": 17966.179,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 3598.937
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 7367.485
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 6823.331
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 6004.21
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 7582.883
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 6692.436
+        }
+      }
+    },
+    "local_single_cut": {
+      "packageId": "h_wide_span_y__c2_slotting",
+      "meanDynamicP95Um": 6736.666,
+      "medianDynamicP95Um": 6987.125,
+      "worstDynamicP95Um": 10830.537,
+      "meanStaticP95Um": 18546.017,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 3744.594
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 7555.629
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 6717.236
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 5910.269
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 7745.729
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 6918.515
+        }
+      }
+    },
+    "neg_ctrl_mean_vector": {
+      "packageId": "h_alternate_clocked__c6_high_core",
+      "meanDynamicP95Um": 10432.145,
+      "medianDynamicP95Um": 10432.563,
+      "worstDynamicP95Um": 16669.071,
+      "meanStaticP95Um": 12332.983,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 5346.81
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 11231.016
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 10717.128
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 9977.19
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 11842.99
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 11268.015
+        }
+      }
+    },
+    "neg_ctrl_phase_shuffled": {
+      "packageId": "h_compact_span_thick_seat__c6_high_core",
+      "meanDynamicP95Um": 10636.991,
+      "medianDynamicP95Um": 10966.267,
+      "worstDynamicP95Um": 14482.024,
+      "meanStaticP95Um": 12448.824,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 4939.458
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 11177.247
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 11776.876
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 11233.315
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 11831.986
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 11127.812
+        }
+      }
+    },
+    "reduced_order_surrogate": {
+      "packageId": "h_compact_span_thick_seat__c2_slotting",
+      "meanDynamicP95Um": 6549.791,
+      "medianDynamicP95Um": 6421.616,
+      "worstDynamicP95Um": 9440.71,
+      "meanStaticP95Um": 17370.597,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 3341.904
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 7113.401
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 7228.098
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 6381.541
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 7441.797
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 6336.386
+        }
+      }
+    },
+    "robust_joint_opt": {
+      "packageId": "h_compact_span_thick_seat__c2_slotting",
+      "meanDynamicP95Um": 6549.791,
+      "medianDynamicP95Um": 6421.616,
+      "worstDynamicP95Um": 9440.71,
+      "meanStaticP95Um": 17370.597,
+      "constraintsFeasible": true,
+      "byFamilyMeanDynamicP95Um": {
+        "edge_entry": {
+          "count": 3,
+          "meanDynamicP95Um": 3341.904
+        },
+        "interrupted_boss_exit": {
+          "count": 6,
+          "meanDynamicP95Um": 7113.401
+        },
+        "pocket_corner": {
+          "count": 3,
+          "meanDynamicP95Um": 7228.098
+        },
+        "slot_clearing": {
+          "count": 3,
+          "meanDynamicP95Um": 6381.541
+        },
+        "thin_rib_contour": {
+          "count": 6,
+          "meanDynamicP95Um": 7441.797
+        },
+        "wall_finishing": {
+          "count": 3,
+          "meanDynamicP95Um": 6336.386
+        }
+      }
+    }
+  },
+  "hindsightOracleDiagnosticMeanDynamicP95Um": 6041.395,
+  "comparisons": {
+    "jointVsStrongestSeparate": {
+      "comparator": "independent_opt",
+      "resamples": 10000,
+      "blocks": 6,
+      "blockNames": [
+        "edge_entry",
+        "interrupted_boss_exit",
+        "pocket_corner",
+        "slot_clearing",
+        "thin_rib_contour",
+        "wall_finishing"
+      ],
+      "improvementPct": 1.172,
+      "ci95Pct": [
+        -3.085,
+        3.994
+      ],
+      "improvementUm": 77.666,
+      "ci95Um": [
+        -170.449,
+        252.063
+      ]
+    },
+    "jointVsFixedBaseline": {
+      "resamples": 10000,
+      "blocks": 6,
+      "blockNames": [
+        "edge_entry",
+        "interrupted_boss_exit",
+        "pocket_corner",
+        "slot_clearing",
+        "thin_rib_contour",
+        "wall_finishing"
+      ],
+      "improvementPct": 24.461,
+      "ci95Pct": [
+        22.661,
+        27.402
+      ],
+      "improvementUm": 2120.941,
+      "ci95Um": [
+        1697.78,
+        2463.259
+      ]
+    }
+  },
+  "advanceCriteria": {
+    "required": "At least 10% P95 improvement over the strongest feasible fixed or separate design, lower 95% bound above the solver discrepancy budget, mesh sensitivity below 5%, and no broken constraint",
+    "checks": {
+      "footprint_distinguishable": true,
+      "lower_95_bound_exceeds_discrepancy_budget": false,
+      "mesh_sensitivity_lt_5pct": true,
+      "negation_invariance_pass": true,
+      "no_kill_triggered": true,
+      "p95_improvement_ge_10pct_vs_strongest": false,
+      "zero_constraint_violations": true
+    },
+    "killReasons": []
+  },
+  "meshAndSolver": {
+    "meshSensitivity": {
+      "cell_proportional": {
+        "meanDynamicP95UmByMesh": {
+          "12mm": 6549.808,
+          "16mm": 6549.816,
+          "8mm": 6549.801
+        },
+        "meshSensitivityPct": 0.00023
+      },
+      "fixed_mm": {
+        "meanDynamicP95UmByMesh": {
+          "12mm": 6549.806,
+          "16mm": 6549.816,
+          "8mm": 6549.791
+        },
+        "meshSensitivityPct": 0.00038
+      }
+    },
+    "solverDiscrepancyBudgetUm": 0.0471,
+    "designVsReferenceKendallTau": 1.0,
+    "topDesignFlippedDesignVsReference": false,
+    "surrogateVsReferenceKendallTau": 0.8461538461538461
+  },
+  "interfaceComplianceAblation": {
+    "idealMeanDynamicP95Um": 3721.896,
+    "compliantMeanDynamicP95Um": 6549.791,
+    "increaseUm": 2827.895,
+    "increasePct": 75.98,
+    "kendallTauIdealVsCompliant": 0.7385,
+    "topDesignFlipped": true,
+    "topDesignIdeal": "h_wide_span_y__c2_slotting",
+    "topDesignCompliant": "h_compact_span_thick_seat__c2_slotting"
+  },
+  "negativeControls": {
+    "linearLoadNegation": {
+      "maxReversalErrorM": 0.0,
+      "pass": true
+    },
+    "equalResultantDifferentFootprint": {
+      "absoluteDifferenceUm": 732.039,
+      "relativeDifferencePct": 6.36,
+      "distinguishesFootprint": true
+    },
+    "gainMatchedConstantFeedbackPlacebo": {
+      "rejectedForRemovalDutyViolation": true
+    }
+  },
+  "axialLatticeReplay": {
+    "tape24Frames": {
+      "cadenceFrames": 24,
+      "reconnectGapFrames": [
+        240,
+        312
+      ],
+      "updatesApplied": 20,
+      "reconnectStepsDropped": 4,
+      "scoredLoads": 138,
+      "meanComplianceNmm": {
+        "generic_priors": 5.8032,
+        "own_history": 5.4111,
+        "shared_multiload": 5.6313,
+        "shuffled_history": 6.3074,
+        "uniform": 13.9672
+      },
+      "ownVsGenericImprovementPct": 6.756,
+      "sharedVsGenericImprovementPct": 2.963
+    },
+    "tape72Frames": {
+      "cadenceFrames": 72,
+      "reconnectGapFrames": [
+        216,
+        288
+      ],
+      "updatesApplied": 6,
+      "reconnectStepsDropped": 2,
+      "scoredLoads": 42,
+      "meanComplianceNmm": {
+        "generic_priors": 9.4477,
+        "own_history": 9.2614,
+        "shared_multiload": 9.3655,
+        "shuffled_history": 10.0254,
+        "uniform": 14.5603
+      },
+      "ownVsGenericImprovementPct": 1.973,
+      "sharedVsGenericImprovementPct": 0.87
+    },
+    "dropCellSpecificSizing": false,
+    "note": "Cell-specific sizing beat the equally iterated generic control on both tapes in this replay, so it was not dropped. These tapes were newly generated; they are not a replay of the released lattice record."
+  },
+  "limitations": [
+    "Beam and elliptical-housing section model with a modal dynamic surrogate; no full three-dimensional solid finite-element analysis, rolling-bearing contact, buckling or physical measurement.",
+    "Six geometry families is a sparse block count, so bootstrap intervals are provisional.",
+    "Cutting forces come from an assumed mechanistic model with assumed coefficients, not measured forces."
+  ],
+  "provenance": {
+    "sourceResultsSha256": "bd02e0f1a2a680f2086d662c77e07ba5a365cbd511e8070df3c3fead5bc73ab7",
+    "sourceSummarySha256": "71a2b990d36624ba59f940cf785622771e66f53b018b46d9128860f884e64f89",
+    "execution": "CPU only"
+  }
+}

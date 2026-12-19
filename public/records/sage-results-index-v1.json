@@ -5919,6 +5919,11 @@
       "sha256": "f3556d285194f1f55424beea7c3add848897d4a2eefb7370ddfe5e73f7f92cd7"
     },
     {
+      "url": "/records/sage-codesign-validation-v1.json",
+      "bytes": 13939,
+      "sha256": "15927380e29c23b4eac8bdb70c1e741d9dfc48b783bef6b53fd76ac3192baff6"
+    },
+    {
       "url": "/records/sage-execution-v1.json",
       "bytes": 16677,
       "sha256": "48cf1b07d8e4930685b164a1c681b19a19e2df059a024e9da5c738b9c3fc88a9"
