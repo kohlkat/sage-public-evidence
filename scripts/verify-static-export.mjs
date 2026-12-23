@@ -98,6 +98,20 @@ const requiredFiles = [
   "media/sage-warehouse-fusion-manifest-v3.json",
   "media/sage-warehouse-fusion-poster-v3.jpg",
   "media/sage-warehouse-fusion-captions-v3.vtt",
+  "media/sage-latenterra-warehouse-full-telemetry-uhd-v1.mp4",
+  "media/sage-latenterra-warehouse-overview-uhd-v1.mp4",
+  "media/sage-latenterra-warehouse-wrist-cam-uhd-v1.mp4",
+  "media/sage-latenterra-warehouse-preview-uhd-v1.png",
+  "media/sage-latenterra-warehouse-telemetry-poster-v1.jpg",
+  "media/sage-latenterra-warehouse-overview-poster-v1.jpg",
+  "media/sage-latenterra-warehouse-wrist-poster-v1.jpg",
+  "media/sage-latenterra-warehouse-full-telemetry-captions-v1.vtt",
+  "media/sage-latenterra-warehouse-overview-captions-v1.vtt",
+  "media/sage-latenterra-warehouse-wrist-captions-v1.vtt",
+  "media/sage-latenterra-warehouse-full-telemetry-manifest-v1.json",
+  "media/sage-latenterra-warehouse-overview-manifest-v1.json",
+  "media/sage-latenterra-warehouse-wrist-manifest-v1.json",
+  "data/sage-public-latenterra-warehouse-cutting-v1.json",
   "media/third-party/noirlab-machine-shop-360-4096.jpg",
   "media/third-party/noirlab-machine-shop-credit.md",
   "sitemap.xml",
@@ -282,9 +296,13 @@ for (const station of ["#live-factory", "#cell-signal-field", "#cell-load-study"
 }
 assert(homeLinks.some((href) => href.endsWith("#paired-factory-trial")), "Missing entry to factory trial.");
 const filmIds = [...home.matchAll(/<a\b[^>]*\bdata-record="([^"]+)"/g)].map(match => match[1]);
-assert(filmIds.length === 9 && ["replay-v5", "replay-v4", "warehouse", "warehouse-original", "warehouse-overview",
-    "arm", "distributed-v1", "distributed-v2", "distributed-v3"].every(id => filmIds.includes(id)),
-  "Film library must link all nine distinct captures.");
+assert(filmIds.length === 12 && ["replay-v5", "replay-v4", "warehouse", "warehouse-original", "warehouse-overview",
+    "arm", "distributed-v1", "distributed-v2", "distributed-v3",
+    "latenterra-telemetry", "latenterra-overview", "latenterra-wrist"].every(id => filmIds.includes(id)),
+  "Film library must link all twelve distinct captures.");
+assert(home.includes("Latenterra") && home.includes("SIMULATED") &&
+    home.includes("/data/sage-public-latenterra-warehouse-cutting-v1.json"),
+  "Homepage must keep the Latenterra warehouse films labeled SIMULATED with the telemetry record.");
 const warehouse = JSON.parse(read("media/sage-warehouse-fleet-manifest-v1.json"));
 assert(warehouse.evidence_class === "SIMULATED" && warehouse.authority === "non-actuating" &&
     warehouse.status === "proposed teaching visualization", "Factory record lacks its simulation boundary.");

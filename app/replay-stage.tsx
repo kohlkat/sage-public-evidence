@@ -7,6 +7,7 @@ import { FactorySignalField } from "./factory-signal-field";
 import { PairedFactoryTrial } from "./paired-factory-trial";
 import { CellLoadStudy } from "./cell-load-study";
 import { FactoryReplayContext, PartReadout } from "./factory-replay";
+import latenterra from "../public/data/sage-public-latenterra-warehouse-cutting-v1.json";
 import styles from "./exhibit.module.css";
 
 const LiveFactory = dynamic(() => import("./live-factory").then(module => module.LiveFactory), {
@@ -81,6 +82,41 @@ const warehouse: Film = {
   captions: "/media/sage-warehouse-fusion-captions-v3.vtt",
   record: "/media/sage-warehouse-fusion-manifest-v3.json",
 };
+const latenterraChapters: readonly Chapter[] = [
+  [0, "Approach cell A"], [25 / 18, "Cut cell A"], [50 / 18, "Inspect"],
+  [75 / 18, "Retract and tool change"], [100 / 18, "Transfer to cell B"],
+  [125 / 18, "Cut cell B"], [150 / 18, "Inspect and place"],
+];
+const latenterraTelemetry: Film = {
+  id: "latenterra-telemetry", title: "Latenterra full telemetry composite", renderer: "NVIDIA Isaac Sim 6.3.0",
+  heading: "Latenterra warehouse telemetry",
+  detail: "1440p · 175 steps · SIMULATED",
+  src: "/media/sage-latenterra-warehouse-full-telemetry-uhd-v1.mp4",
+  poster: "/media/sage-latenterra-warehouse-preview-uhd-v1.png",
+  captions: "/media/sage-latenterra-warehouse-full-telemetry-captions-v1.vtt",
+  record: "/media/sage-latenterra-warehouse-full-telemetry-manifest-v1.json",
+  chapters: latenterraChapters,
+};
+const latenterraOverview: Film = {
+  id: "latenterra-overview", title: "Latenterra 4K warehouse overview", renderer: "NVIDIA Isaac Sim 6.3.0",
+  heading: "Six-cell warehouse bay",
+  detail: "4K UHD · ABB IRB 7600 · SIMULATED",
+  src: "/media/sage-latenterra-warehouse-overview-uhd-v1.mp4",
+  poster: "/media/sage-latenterra-warehouse-overview-poster-v1.jpg",
+  captions: "/media/sage-latenterra-warehouse-overview-captions-v1.vtt",
+  record: "/media/sage-latenterra-warehouse-overview-manifest-v1.json",
+  chapters: latenterraChapters,
+};
+const latenterraWrist: Film = {
+  id: "latenterra-wrist", title: "Latenterra 4K offset wrist camera", renderer: "NVIDIA Isaac Sim 6.3.0",
+  heading: "Offset wrist RGB camera",
+  detail: "4K UHD · Cell 02 · SIMULATED",
+  src: "/media/sage-latenterra-warehouse-wrist-cam-uhd-v1.mp4",
+  poster: "/media/sage-latenterra-warehouse-wrist-poster-v1.jpg",
+  captions: "/media/sage-latenterra-warehouse-wrist-captions-v1.vtt",
+  record: "/media/sage-latenterra-warehouse-wrist-manifest-v1.json",
+  chapters: latenterraChapters,
+};
 const arm: Film = {
   id: "arm", title: "Fixed-pose topology search", renderer: "RTX capture",
   heading: "Structure follows load",
@@ -97,7 +133,9 @@ const distributedFilms = [
 ];
 const archive = replay("v4", "CNC + robot replay v4");
 
-const films = [showcase, warehouse, arm, ...distributedFilms, archive, warehouseOriginal, warehouseOverview];
+const films = [showcase, warehouse, arm, ...distributedFilms, archive, warehouseOriginal, warehouseOverview, latenterraTelemetry, latenterraOverview, latenterraWrist];
+const latenterraFilmIds = new Set([latenterraTelemetry.id, latenterraOverview.id, latenterraWrist.id]);
+const latenterraRecord = "/data/sage-public-latenterra-warehouse-cutting-v1.json";
 const studyViews = [
   ["live", "Live line", "live-factory"],
   ["live", "Live arm", "live-arm"],
@@ -177,6 +215,7 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
   const reducedMotion = useSyncExternalStore(subscribeToMotion, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => true);
   const detail = film.chapters?.[chapter]?.[1] ?? film.title;
   const followsFactory = film === warehouse || film === warehouseOriginal;
+  const followsLatenterra = latenterraFilmIds.has(film.id);
   const compact = scene === "signals" || scene === "arm" || scene === "fusion" || (scene === "benchmarks" && followsFactory);
   const visibleFilm = scene === "films" || compact;
   const navFilm = followsFactory ? film : warehouse;
@@ -352,6 +391,7 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
     <div className={styles.frameLayout} data-scene={scene}>
     <section className={compact ? styles.reference : styles.stage} hidden={!visibleFilm}
       id="simulation" data-wide={film !== showcase || undefined} aria-label="Simulation replay">
+      {followsLatenterra && scene === "films" && <span className={styles.simBadge}>SIMULATED</span>}
       <video key={film.id} className={styles.video} data-film={film.id} ref={videoRef}
         autoPlay={visibleFilm && route.frame === null && (explicitPlayback.current ?? !reducedMotion)} muted loop playsInline disablePictureInPicture disableRemotePlayback
         preload="metadata" poster={film.poster} aria-label={`SIMULATED ${film.title}`}
@@ -378,7 +418,7 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
       <div className={styles.filmDeck}>
       <div className={styles.transport}>
         <div className={styles.nowPlaying}>
-          <p className={styles.provenance}>SIMULATED <span aria-hidden="true">/</span> {film.renderer}</p>
+          <p className={styles.provenance}>{followsLatenterra ? <b className={styles.simBadgeInline}>SIMULATED</b> : "SIMULATED"} <span aria-hidden="true">/</span> {film.renderer}{followsLatenterra ? " · Vast.ai RTX PRO 6000 Blackwell WS · 175 steps · 7 phases · seed 0" : ""}</p>
           <p className={styles.filmTitle}>{film.heading ?? film.title}</p>
           <span className={styles.timecode}>{clock(clockTime)} <span>/</span> {duration ? clock(duration) : "–:––"}</span>
         </div>
@@ -410,11 +450,26 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
             <span className={styles.filmAction}>{film === record ? "Selected" : "Play"}</span>
           </a>)}
         </div>
-        <div className={styles.filmFiles}><a href={film.src} download>Current film ↓</a><a href={film.record} download>Capture record ↓</a><a href={film.captions} download>English captions ↓</a></div>
+        <div className={styles.filmFiles}><a href={film.src} download>Current film ↓</a><a href={film.record} download>Capture record ↓</a><a href={film.captions} download>English captions ↓</a>{followsLatenterra && <a href={latenterraRecord} download>Latenterra telemetry JSON ↓</a>}</div>
       </details>
       </div>
       {failed && <p className={styles.mediaError} role="status">This replay could not play. <a href={film.src} download>Download the film</a>.</p>}
       {followsFactory && <div className={styles.partBar}><PartReadout frame={factoryFrame} /></div>}
+      {followsLatenterra && <section className={styles.telemetryCallouts} aria-labelledby="latenterra-telemetry-heading">
+        <div className={styles.telemetryHead}>
+          <p className={styles.provenance}><b className={styles.simBadgeInline}>SIMULATED</b> · Latenterra · ABB IRB 7600 · NVIDIA Isaac Sim {latenterra.isaac_sim_tag}</p>
+          <h2 id="latenterra-telemetry-heading">Warehouse cell-to-cell cutting telemetry</h2>
+          <p>175-step, seven-phase run on Vast.ai RTX PRO 6000 Blackwell WS, seed {latenterra.seed}. These figures are simulated. They are not physical hardware execution.</p>
+        </div>
+        <dl>
+          <div><dt>Cutting force</dt><dd>mean {latenterra.display.mean_force_N}</dd><small>peak {latenterra.display.peak_force_N}</small></div>
+          <div><dt>Chatter velocity RMS</dt><dd>mean {latenterra.display.mean_chatter_vel_rms}</dd><small>peak {latenterra.display.peak_chatter_vel_rms}</small></div>
+          <div><dt>Vision/LiDAR track error</dt><dd>mean {latenterra.display.mean_tracking_error_mm}</dd><small>mean standoff {latenterra.display.mean_standoff_mm} · mount clearance ok (min {latenterra.display.min_clearance_mm})</small></div>
+          <div><dt>PhysicsConsistencyGate</dt><dd>{latenterra.display.gate_trips}</dd><small>fail-closed</small></div>
+        </dl>
+        <p className={styles.edgeCompare}>Advisory edge comparison: <span>fp32_host ({latenterra.display.fp32_host})</span> vs <span>edge_npu_int8 ({latenterra.display.edge_npu_int8})</span> vs <span>memristor_crossbar ({latenterra.display.memristor_crossbar})</span></p>
+        <p className={styles.telemetryLinks}><a href={latenterraRecord} download>Telemetry JSON ↓</a><a href="/media/sage-latenterra-warehouse-preview-uhd-v1.png">Poster frame · step 146 cut_cell_b</a><a href="/?film=factory-original#simulation">Original cell 02 part cycle</a></p>
+      </section>}
       <section className={styles.finding} aria-labelledby="factory-question">
         <div className={styles.question}>
           <h1 id="factory-question">What can one machining cell learn from another?</h1>
@@ -451,7 +506,7 @@ export function ReplayStage({ benchmarks, adaptation, paired }: { benchmarks: Re
       </FactoryReplayContext.Provider>
     </div>
     <div hidden={scene !== "adaptation"}>{adaptation}</div>
-    <noscript><p className={styles.mediaError}><a href={showcase.src}>Watch the machining replay (MP4)</a> · <a id="downloads" href="/evidence/#downloads">Browse reviewed downloads</a></p></noscript>
+    <noscript><p className={styles.mediaError}><a href={showcase.src}>Watch the machining replay (MP4)</a> · <a href={latenterraTelemetry.src}>Watch the SIMULATED Latenterra warehouse telemetry film (MP4)</a> · <a href={latenterraRecord}>Latenterra telemetry JSON</a> · <a id="downloads" href="/evidence/#downloads">Browse reviewed downloads</a></p></noscript>
     </div>
   </div>;
 }

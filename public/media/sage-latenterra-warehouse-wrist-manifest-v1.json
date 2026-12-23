@@ -1,0 +1,50 @@
+{
+  "schema": "sage-public-latenterra-warehouse-capture/v1",
+  "brand": "Latenterra",
+  "evidence_class": "SIMULATED",
+  "authority": "non-actuating",
+  "physical_authority": "closed",
+  "status": "simulated warehouse cell-to-cell cutting capture",
+  "title": "Latenterra 4K offset wrist camera",
+  "robot": "ABB IRB 7600",
+  "cells": 6,
+  "seed": 0,
+  "n_steps": 175,
+  "phases": 7,
+  "duration_seconds": 9.722222,
+  "render": {
+    "renderer": "NVIDIA Isaac Sim",
+    "isaac_sim_tag": "6.3.0",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "provider": "Vast.ai",
+    "fps": 18,
+    "frames": 175,
+    "resolution": [
+      3840,
+      2160
+    ]
+  },
+  "telemetry": {
+    "path": "/data/sage-public-latenterra-warehouse-cutting-v1.json",
+    "bytes": 3941,
+    "sha256": "31c4c099846b319d54164c455a32b482100014a8df537b690b680fe0b1ac58b4"
+  },
+  "files": {
+    "video": {
+      "path": "/media/sage-latenterra-warehouse-wrist-cam-uhd-v1.mp4",
+      "bytes": 14276065,
+      "sha256": "97955e16f476a1f4cbac054aa4adddf592f63f9d368e4cdc7998d125064987a4"
+    },
+    "poster": {
+      "path": "/media/sage-latenterra-warehouse-wrist-poster-v1.jpg",
+      "bytes": 277126,
+      "sha256": "f8b55e0add9045eaf4c5fc540677ade346d62d8bcbba08d6eb8083f91405a93e"
+    },
+    "captions": {
+      "path": "/media/sage-latenterra-warehouse-wrist-captions-v1.vtt",
+      "bytes": 694,
+      "sha256": "5a7d7572df4e082171493b7557ddb5fc675e3890689132a39c4d0a4b60e6824a"
+    }
+  },
+  "plain_language": "SIMULATED NVIDIA Isaac Sim 6.3.0 warehouse footage. Not physical hardware execution."
+}

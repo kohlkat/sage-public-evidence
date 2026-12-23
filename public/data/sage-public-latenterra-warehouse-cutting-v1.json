@@ -1,0 +1,121 @@
+{
+  "schema": "sage-public-latenterra-warehouse-cutting/v1",
+  "source_schema": "sage-full-cell-cutting-sim/v1",
+  "brand": "Latenterra",
+  "evidence_class": "SIMULATED",
+  "authority": "non-actuating",
+  "physical_authority": "closed",
+  "backend": "isaac",
+  "isaac_sim_tag": "6.3.0",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "provider": "Vast.ai",
+  "scene": "factory_usd_abb_irb7600_warehouse",
+  "robot": "ABB IRB 7600",
+  "cells": 6,
+  "seed": 0,
+  "n_steps": 175,
+  "fps": 18,
+  "duration_seconds": 9.722222,
+  "phases": [
+    "approach_cell_a",
+    "cut_cell_a",
+    "inspect",
+    "retract_and_tool_change",
+    "transfer_to_cell_b",
+    "cut_cell_b",
+    "inspect_and_place"
+  ],
+  "obs_dim": 16,
+  "obs_channels_frozen": true,
+  "canonical_all_or_abstain": true,
+  "adr_r1_non_actuating": true,
+  "physics_gate_fail_closed": true,
+  "render_resolution": [3840, 2160],
+  "render_elapsed_s": 452.03,
+  "cutting": {
+    "mean_force_N": 22.739969925253245,
+    "peak_force_N": 97.48320055157147,
+    "mean_chatter_vel_rms": 0.0007757730209185719,
+    "peak_chatter_vel_rms": 0.0039543418959341395
+  },
+  "vision_lidar": {
+    "mean_tracking_error_mm": 0.00031255066445584975,
+    "mean_standoff_mm": 29.373911074439174
+  },
+  "mount_clearance": {
+    "ok": true,
+    "violations": [],
+    "min_clearance_mm": 44.0,
+    "evidence_class": "SIMULATED"
+  },
+  "gate": {
+    "checks": 175,
+    "trips": 25,
+    "trip_rate": 0.14285714285714285,
+    "fail_closed": true
+  },
+  "edge_comparison": {
+    "fp32_host": {
+      "n": 175,
+      "mean_latency_ms": 0.1291306957600804,
+      "mean_jitter_ms": 0.00912877576008041,
+      "mean_power_w": 65.0,
+      "mean_energy_mj": 8.393495224405228,
+      "mean_drift_error": 0.0,
+      "mean_advisory_divergence": 0.0,
+      "max_temperature_c": 45.0,
+      "throttle_steps": 0,
+      "evidence_class": "SIMULATED"
+    },
+    "edge_npu_int8": {
+      "n": 175,
+      "mean_latency_ms": 0.37004952494605114,
+      "mean_jitter_ms": 0.020049505746051254,
+      "mean_power_w": 7.8515625,
+      "mean_energy_mj": 2.90546697320923,
+      "mean_drift_error": 0.0,
+      "mean_advisory_divergence": 0.009773535760683355,
+      "max_temperature_c": 40.703125,
+      "throttle_steps": 0,
+      "evidence_class": "SIMULATED"
+    },
+    "memristor_crossbar": {
+      "n": 175,
+      "mean_latency_ms": 0.014509620877800826,
+      "mean_jitter_ms": 0.0009670582935804193,
+      "mean_power_w": 3.976887495662627e-06,
+      "mean_energy_mj": 5.76e-08,
+      "mean_drift_error": 0.09101529204547305,
+      "mean_advisory_divergence": 0.9501492567687693,
+      "max_temperature_c": 25.000000011523728,
+      "throttle_steps": 0,
+      "evidence_class": "SIMULATED"
+    }
+  },
+  "conformal": {
+    "mean_p": 0.40709956709956713,
+    "min_p": 0.030303030303030304,
+    "calibration_n": 32,
+    "validity": "unverified"
+  },
+  "display": {
+    "mean_force_N": "22.74 N",
+    "peak_force_N": "97.48 N",
+    "mean_chatter_vel_rms": "0.000776 m/s",
+    "peak_chatter_vel_rms": "0.003954 m/s",
+    "mean_tracking_error_mm": "0.000313 mm",
+    "mean_standoff_mm": "29.37 mm",
+    "min_clearance_mm": "44.0 mm",
+    "gate_trips": "25/175 (14.29%)",
+    "fp32_host": "0.1291 ms · 65.0 W · 8.3935 mJ",
+    "edge_npu_int8": "0.3700 ms · 7.85 W · 2.9055 mJ",
+    "memristor_crossbar": "14.51 us · 3.98 uW · 5.76e-8 mJ"
+  },
+  "media": {
+    "full_telemetry": "/media/sage-latenterra-warehouse-full-telemetry-uhd-v1.mp4",
+    "overview": "/media/sage-latenterra-warehouse-overview-uhd-v1.mp4",
+    "wrist_cam": "/media/sage-latenterra-warehouse-wrist-cam-uhd-v1.mp4",
+    "preview": "/media/sage-latenterra-warehouse-preview-uhd-v1.png"
+  },
+  "plain_language": "This 175-step, seven-phase ABB IRB 7600 warehouse cell-to-cell cutting run was captured in NVIDIA Isaac Sim 6.3.0. Every figure is SIMULATED. It is not physical hardware execution, measured machining, or machine authority."
+}

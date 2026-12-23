@@ -20,3 +20,16 @@ distributed-learning v2 remain immutable predecessor artifacts.
 
 See `sage-distributed-learning-manifest-v3.json` for hashes and the linked
 Isaac capture manifest.
+
+## Latenterra warehouse 4K v1
+
+- `sage-latenterra-warehouse-full-telemetry-uhd-v1.mp4` — 9.72 s silent (2560×1440, 18 fps; 175 frames)
+- `sage-latenterra-warehouse-overview-uhd-v1.mp4` — 9.72 s silent (3840×2160, 18 fps; 175 frames)
+- `sage-latenterra-warehouse-wrist-cam-uhd-v1.mp4` — 9.72 s silent (3840×2160, 18 fps; 175 frames)
+- Six-cell ABB IRB 7600 warehouse cell-to-cell cutting, seven phases, seed 0
+- Captured in NVIDIA Isaac Sim 6.3.0 on Vast.ai RTX PRO 6000 Blackwell WS
+- Evidence class: **SIMULATED** · non-actuating · gate closed
+- Not physical hardware execution
+
+See `sage-latenterra-warehouse-*-manifest-v1.json` and
+`/data/sage-public-latenterra-warehouse-cutting-v1.json` for hashes and telemetry.

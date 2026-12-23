@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.389
+SIMULATED Latenterra warehouse composite. The ABB IRB 7600 approaches cell A. NVIDIA Isaac Sim 6.3.0, seed 0.
+
+00:00:01.389 --> 00:00:02.778
+SIMULATED cut at cell A. The telemetry charts show cutting force, gate trips, and advisory edge comparison.
+
+00:00:02.778 --> 00:00:04.167
+SIMULATED inspect. Wrist RGB and Inferno metric depth remain on the composite.
+
+00:00:04.167 --> 00:00:05.556
+SIMULATED retract and tool change. Cutting force returns toward zero.
+
+00:00:05.556 --> 00:00:06.944
+SIMULATED transfer to cell B across the warehouse bay.
+
+00:00:06.944 --> 00:00:08.333
+SIMULATED cut at cell B. Force and conformal traces rise again.
+
+00:00:08.333 --> 00:00:09.722
+SIMULATED inspect and place. This is software simulation, not physical hardware execution.

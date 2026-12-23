@@ -20,7 +20,13 @@
 .exhibit button { color: inherit; font: inherit; cursor: pointer; }
 .exhibit :is(a,button,select,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.stage { display: grid; overflow: hidden; background: #080908; }
+.stage { display: grid; overflow: hidden; background: #080908; position: relative; }
+.simBadge {
+  position: absolute; z-index: 2; top: 14px; left: var(--gutter);
+  padding: 5px 9px; background: #101211; color: var(--accent);
+  font: 650 11px/1.2 var(--mono); letter-spacing: .08em;
+}
+.simBadgeInline { color: var(--accent); font-weight: 650; letter-spacing: .06em; }
 .stage .video { grid-area: 1/1; display: block; width: 100%; height: clamp(360px,51svh,790px); object-fit: cover; object-position: 50% 52%; }
 .stage[data-wide] .video { object-fit: contain; }
 .video::cue { color: white; background: #101211; font-size: clamp(13px,1.4vw,22px); }
@@ -52,6 +58,17 @@
 .chapterSelect > span { color: var(--muted); font-size: 12px; }
 .chapterSelect select { max-width: 165px; background: var(--surface); }
 .partBar { padding: 0 var(--gutter); }
+.telemetryCallouts { padding: 18px var(--gutter) 8px; border-bottom: 1px solid var(--line); }
+.telemetryHead h2 { margin: 4px 0 0; font: 550 clamp(18px,1.8vw,26px)/1.15 var(--sage-sans); letter-spacing: -.03em; }
+.telemetryHead > p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 72ch; }
+.telemetryCallouts dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px 18px; margin: 16px 0 0; }
+.telemetryCallouts dt { color: var(--muted); font: 11px/1.4 var(--mono); }
+.telemetryCallouts dd { margin: 4px 0 0; font: 550 16px/1.25 var(--sage-sans); letter-spacing: -.02em; }
+.telemetryCallouts small { display: block; margin-top: 4px; color: var(--muted); font: 12px/1.4 var(--mono); }
+.edgeCompare { margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.edgeCompare span { color: var(--type); }
+.telemetryLinks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 8px; }
+.telemetryLinks a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .mediaError { margin: 0; padding: 12px var(--gutter); color: var(--type); }
 .mediaError a { text-decoration: underline; }
 .finding {
@@ -174,6 +191,8 @@
   .continueStudy { padding-inline: var(--gutter); }
   .partReadout { flex-wrap: wrap; }
   .partReadout dl { grid-template-columns: repeat(2,minmax(0,1fr)); flex-basis: 100%; }
+  .telemetryCallouts dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .simBadge { top: 10px; }
 }
 @media (max-width: 400px) {
   .timecode { font-size: 10px; }

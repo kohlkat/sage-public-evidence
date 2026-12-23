@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.389
+SIMULATED 4K warehouse overview. Six ABB IRB 7600 cells share the Latenterra bay. NVIDIA Isaac Sim 6.3.0.
+
+00:00:01.389 --> 00:00:02.778
+SIMULATED cut at cell A. The overview stays on the six-cell line.
+
+00:00:02.778 --> 00:00:04.167
+SIMULATED inspect after the first cut.
+
+00:00:04.167 --> 00:00:05.556
+SIMULATED retract and tool change.
+
+00:00:05.556 --> 00:00:06.944
+SIMULATED transfer from cell A toward cell B.
+
+00:00:06.944 --> 00:00:08.333
+SIMULATED cut at cell B.
+
+00:00:08.333 --> 00:00:09.722
+SIMULATED inspect and place. No physical robot or machine was run.

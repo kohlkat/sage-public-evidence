@@ -1,0 +1,55 @@
+{
+  "schema": "sage-public-latenterra-warehouse-capture/v1",
+  "brand": "Latenterra",
+  "evidence_class": "SIMULATED",
+  "authority": "non-actuating",
+  "physical_authority": "closed",
+  "status": "simulated warehouse cell-to-cell cutting capture",
+  "title": "Latenterra full telemetry composite",
+  "robot": "ABB IRB 7600",
+  "cells": 6,
+  "seed": 0,
+  "n_steps": 175,
+  "phases": 7,
+  "duration_seconds": 9.722222,
+  "render": {
+    "renderer": "NVIDIA Isaac Sim",
+    "isaac_sim_tag": "6.3.0",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "provider": "Vast.ai",
+    "fps": 18,
+    "frames": 175,
+    "resolution": [
+      2560,
+      1440
+    ]
+  },
+  "telemetry": {
+    "path": "/data/sage-public-latenterra-warehouse-cutting-v1.json",
+    "bytes": 3941,
+    "sha256": "31c4c099846b319d54164c455a32b482100014a8df537b690b680fe0b1ac58b4"
+  },
+  "files": {
+    "video": {
+      "path": "/media/sage-latenterra-warehouse-full-telemetry-uhd-v1.mp4",
+      "bytes": 2869307,
+      "sha256": "4bc39fe4ccbd59bbbcaaca2566c1dc829f6266ba433cba8853321e7947b19197"
+    },
+    "poster": {
+      "path": "/media/sage-latenterra-warehouse-preview-uhd-v1.png",
+      "bytes": 886931,
+      "sha256": "44a2e5223d75bfc3077739caa6ac47b1862296631b59da88fbb6463f1ab53762"
+    },
+    "captions": {
+      "path": "/media/sage-latenterra-warehouse-full-telemetry-captions-v1.vtt",
+      "bytes": 801,
+      "sha256": "3e5105498129676ba6f03792d50df0fac9770f156cbe0a5888094d05ae4e57d1"
+    },
+    "catalog_poster": {
+      "path": "/media/sage-latenterra-warehouse-telemetry-poster-v1.jpg",
+      "bytes": 401785,
+      "sha256": "f8bee358c7aea53454ee2cda038bbd660deafd8c8e2a3eb64b0207e362250b2f"
+    }
+  },
+  "plain_language": "SIMULATED NVIDIA Isaac Sim 6.3.0 warehouse footage. Not physical hardware execution."
+}

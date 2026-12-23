@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.389
+SIMULATED 4K offset wrist RGB camera, mounted just before the ABB IRB 7600 end effector.
+
+00:00:01.389 --> 00:00:02.778
+SIMULATED cut at cell A. The wrist camera looks down on the virtual cutter and stock.
+
+00:00:02.778 --> 00:00:04.167
+SIMULATED inspect. The C-shaped teaching cut remains in view.
+
+00:00:04.167 --> 00:00:05.556
+SIMULATED retract and tool change.
+
+00:00:05.556 --> 00:00:06.944
+SIMULATED transfer toward cell B.
+
+00:00:06.944 --> 00:00:08.333
+SIMULATED cut at cell B. The wrist camera follows the second virtual cut.
+
+00:00:08.333 --> 00:00:09.722
+SIMULATED inspect and place. This wrist view is Isaac Sim footage, not a physical camera.
