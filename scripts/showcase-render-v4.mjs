@@ -48,7 +48,8 @@ function sha256File(filePath) {
 }
 
 function findFfmpeg() {
-  const which = spawnSync("where.exe", ["ffmpeg"], { encoding: "utf8" });
+  const locator = process.platform === "win32" ? "where.exe" : "which";
+  const which = spawnSync(locator, ["ffmpeg"], { encoding: "utf8" });
   if (which.status === 0) {
     const line = which.stdout.split(/\r?\n/).find(Boolean);
     if (line) return line.trim();
