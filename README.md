@@ -7,12 +7,19 @@ time.
 
 ## Local development
 
+Use Node.js 22 or later. The same commands work on macOS, Linux, and
+Windows 10/11 in PowerShell or cmd.exe. Git Bash is optional.
+
 ```powershell
 npm install
 npm run generate:simulation
 npm run generate:replay
 npm run dev
 ```
+
+`npm run verify` builds the offline evidence archive and checks the public
+records. On Windows, clone with Git so `.gitattributes` keeps reviewed text
+files on LF line endings.
 
 ## Product journey
 
@@ -30,9 +37,14 @@ The replay checks projected link and pedestal triangles against the bearing enve
 
 Reproduce the separate Vast run from this checkout with Node 22+ and a CUDA-enabled PyTorch installation.
 
+These CUDA housing and lattice checks are optional research reproduction.
+Building, testing, and running the public site on Windows or macOS uses the
+npm commands above. Write scratch output to a local directory such as
+`./sage-housing-study`.
+
 ```sh
-node --experimental-strip-types scripts/run-live-housing-validation.mjs /tmp/sage-housing-study
-python scripts/verify-live-housing-cuda.py /tmp/sage-housing-study --device cuda --output /tmp/sage-housing-study/record.json
+node --experimental-strip-types scripts/run-live-housing-validation.mjs ./sage-housing-study
+python scripts/verify-live-housing-cuda.py ./sage-housing-study --device cuda --output ./sage-housing-study/record.json
 ```
 
 The public housing record links the run to its source hashes and reports changes in exterior and cutaway geometry under controlled load directions. The earlier axial-member lattice study and its CUDA record are in the simulation archive.

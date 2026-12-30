@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:archive": "node scripts/build-archive.mjs",
     "generate:simulation": "node scripts/generate-public-simulation.mjs",
     "generate:replay": "node scripts/render-public-replay.mjs",
     "check:simulation": "node scripts/generate-public-simulation.mjs --check",
@@ -17,7 +18,7 @@
     "check:fleet-transfer": "node scripts/generate-fleet-transfer.mjs --check",
     "check:fleet-online": "node scripts/generate-fleet-online.mjs --check",
     "check:seo": "node scripts/verify-static-export.mjs",
-    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run check:arm-joints && npm run check:fleet-transfer && npm run check:fleet-online && npm run check:live && npm run check:results && SAGE_ARCHIVE_CHECK=1 npm run build && npm run check:seo && npm run check:export-integrity",
+    "verify": "npm run check:simulation && npm run check:showcase-path && npm run check:replay && npm run check:proprietary && npm run check:morphology && npm run check:arm-joints && npm run check:fleet-transfer && npm run check:fleet-online && npm run check:live && npm run check:results && npm run build:archive && npm run check:seo && npm run check:export-integrity",
     "check:export-integrity": "node scripts/test-export-integrity.mjs",
     "check:live": "node --test scripts/test-live-factory.mjs scripts/test-live-morphology.mjs scripts/test-live-relay.mjs scripts/test-live-arm-solver.mjs scripts/test-live-arm-housing.mjs",
     "check:results": "node scripts/generate-results-index.mjs --check"

@@ -1,3 +1,17 @@
+# Reviewed source hashes and public evidence receipts are byte-exact.
+# Force LF on Windows checkouts so Git's CRLF conversion cannot change them.
+* text=auto eol=lf
+
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.mp4 binary
+*.ttf binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
 /.gitattributes text eol=lf
 /scripts/generate-public-simulation.mjs text eol=lf
 /public/data/sage-public-simulation-v1.csv text eol=lf

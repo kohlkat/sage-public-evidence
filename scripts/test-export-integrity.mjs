@@ -53,7 +53,7 @@ for (const fileName of files) {
   assert.ok(fs.readFileSync(path.join(sourceDirectory, fileName)).equals(sourceBytes),
     `Reviewed source changed: ${fileName}`);
 }
-const pairedFile = path.resolve("out/records/sage-paired-factory-v1.json");
+const pairedFile = path.resolve("out", "records", "sage-paired-factory-v1.json");
 const pairedOriginal = fs.readFileSync(pairedFile);
 try {
   const altered = JSON.parse(pairedOriginal);

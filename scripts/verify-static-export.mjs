@@ -159,7 +159,7 @@ for (const relativePath of requiredFiles) {
   );
 }
 assert(
-  !fs.existsSync(path.join(outputDirectory, ".well-known/tdmrep.json")),
+  !fs.existsSync(path.join(outputDirectory, ".well-known", "tdmrep.json")),
   "The retired text-and-data-mining reservation remains in the static export.",
 );
 
@@ -267,8 +267,14 @@ const links = (page) => [...page.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/gi)].map((
 for (const route of new Set(links(published).filter(href => href.startsWith("/")))) {
   const { pathname } = new URL(route, siteOrigin);
   if (pathname === "/api/factory/state/") continue; // Served by the production API.
-  const requested = pathname.endsWith("/") ? pathname + "index.html" : pathname;
-  assert(fs.existsSync(path.join(outputDirectory, requested)), `Broken site link: ${route}.`);
+  const requested = (pathname.endsWith("/") ? pathname + "index.html" : pathname).replace(
+    /^\//,
+    "",
+  );
+  assert(
+    fs.existsSync(path.join(outputDirectory, ...requested.split("/"))),
+    `Broken site link: ${route}.`,
+  );
 }
 const homeLinks = links(home);
 for (const href of ["/evidence/", "/research/", "/pilot/", "/evidence/#downloads", "/simulation/"]) {
@@ -432,11 +438,11 @@ if (measurementId) {
     "NEXT_PUBLIC_GA_MEASUREMENT_ID has an invalid format.",
   );
   const javascript = fs
-    .readdirSync(path.join(outputDirectory, "_next/static/chunks"))
+    .readdirSync(path.join(outputDirectory, "_next", "static", "chunks"))
     .filter((fileName) => fileName.endsWith(".js"))
     .map((fileName) =>
       fs.readFileSync(
-        path.join(outputDirectory, "_next/static/chunks", fileName),
+        path.join(outputDirectory, "_next", "static", "chunks", fileName),
         "utf8",
       ),
     )
@@ -939,7 +945,7 @@ assert(
   "Public simulation advisory states do not match the disclosed demo rule.",
 );
 
-const csvLines = simulationCsvText.trimEnd().split("\n");
+const csvLines = simulationCsvText.trimEnd().split(/\r?\n/);
 const csvHeader = csvLines[0].split(",");
 const raIndex = csvHeader.indexOf("surface_roughness_ra_um");
 const evidenceIndex = csvHeader.indexOf("evidence_label");
@@ -1134,7 +1140,9 @@ for (const group of execution.groups) {
   assert(group.name && group.backend && group.scope && group.releaseFiles.length, "Missing execution evidence");
   for (const output of group.releaseFiles) {
     assert(/^\/(?:data|media)\/[a-zA-Z0-9-]+\.(?:json|csv|mp4|webp|txt)$/.test(output.path), "Invalid execution asset path");
-    const bytes = fs.readFileSync(path.join(outputDirectory, output.path.slice(1)));
+    const bytes = fs.readFileSync(
+      path.join(outputDirectory, ...output.path.slice(1).split("/")),
+    );
     assert(sha256(bytes) === output.sha256, `Execution asset digest differs: ${output.path}`);
     if (["byte-exact-rerun", "prior-replay"].includes(group.stage)) {
       assert(output.rerunSha256 === output.sha256, "Rerun digest differs from release");
@@ -1156,7 +1164,7 @@ assert(read("data/sage-public-record-checksums-v1.txt") === recordHashes.join("\
 const checksumLines = fs
   .readFileSync(path.join(sourceDataDirectory, "SHA256SUMS.txt"), "utf8")
   .trim()
-  .split("\n");
+  .split(/\r?\n/);
 for (const line of checksumLines) {
   const [expectedHash, fileName] = line.split(/\s{2}/);
   assert(
@@ -1435,7 +1443,9 @@ assert(
   "The whole-arm RTX capture, cutting-load trace, and CUDA topology must match the same non-actuating study.",
 );
 for (const file of Object.values(armCapture.files)) {
-  const exported = fs.readFileSync(path.join(outputDirectory, file.path.slice(1)));
+  const exported = fs.readFileSync(
+    path.join(outputDirectory, ...file.path.slice(1).split("/")),
+  );
   assert(
     exported.length === file.bytes && sha256(exported) === file.sha256,
     "Whole-arm GPU export checksum mismatch: " + file.path,
@@ -1668,7 +1678,9 @@ for (const [file, hash] of Object.entries(liveSample.sourceSha256)) {
   assert(sha256(fs.readFileSync(file)) === hash, "Unexpected live runtime revision: " + file);
 }
 for (const file of resultsIndex.assets) {
-  const bytes = fs.readFileSync(path.join(outputDirectory, file.url.slice(1)));
+  const bytes = fs.readFileSync(
+    path.join(outputDirectory, ...file.url.slice(1).split("/")),
+  );
   assert(bytes.length === file.bytes && sha256(bytes) === file.sha256, "Results index integrity failure: " + file.url);
 }
 
